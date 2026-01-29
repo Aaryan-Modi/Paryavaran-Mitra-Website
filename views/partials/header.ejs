@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paryavaran Mitra | <%= title %></title>
+    <link href="https://fonts.googleapis.com/css2?family=Hepta+Slab:wght@300;500;700&family=Host+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'forest': '#1b3322',
+                        'leaf': '#2e7d32', // Richer Green
+                        'moss': '#f0f4f0',
+                        'paper': '#fdfcf8',
+                    },
+                    fontFamily: { serif: ['Hepta Slab'], sans: ['Host Grotesk'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        .nav-link { position: relative; transition: color 0.3s; }
+        .nav-link::after { content: ''; position: absolute; width: 0; height: 1px; bottom: -2px; left: 0; background-color: #2e7d32; transition: width 0.3s; }
+        .nav-link:hover::after { width: 100%; }
+        .blob-hero { clip-path: url(#blob); }
+    </style>
+</head>
+<body class="bg-paper text-forest font-sans selection:bg-leaf selection:text-white">
+    <nav class="fixed top-0 w-full bg-paper/90 backdrop-blur-md border-b border-forest/10 z-50">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center h-20">
+            <a href="/" class="flex items-center space-x-3 group">
+                <div class="w-10 h-10 bg-forest flex items-center justify-center text-paper font-serif text-xl group-hover:bg-leaf transition-colors">P</div>
+                <span class="font-serif text-xl tracking-tight uppercase">Paryavaran Mitra</span>
+            </a>
+            <div class="hidden md:flex items-center space-x-10 text-sm font-semibold tracking-wide">
+                <a href="/" class="nav-link">HOME</a>
+                <a href="/about" class="nav-link">ABOUT US</a>
+                <a href="/publications" class="nav-link">PUBLICATIONS</a>
+                <a href="/contribute" class="nav-link">CONTRIBUTE</a>
+                <a href="/donate" class="px-6 py-2 border-2 border-forest hover:bg-forest hover:text-white transition-all">DONATE</a>
+            </div>
+        </div>
+    </nav>
+    <div class="pt-20"></div>
