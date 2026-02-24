@@ -5,6 +5,15 @@
     top: 0;
     z-index: 1000;
     padding: 0.5rem 0;
+    transition: background-color 0.3s ease, backdrop-filter 0.3s ease;
+}
+
+/* Applied ONLY when the user scrolls down (from our previous steps) */
+.navbar.translucent {
+    background-color: rgba(255, 255, 255, 0.4); 
+    backdrop-filter: blur(12px); 
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
 .navbar-container {
@@ -44,10 +53,12 @@
     position: relative;
 }
 
+/* UPDATED: Increased font-size and made font-weight bold (700) */
 .nav-link {
     color: var(--color-text-black);
     text-decoration: none;
-    font-weight: 500;
+    font-size: 1.1rem; /* Added to increase text size */
+    font-weight: 700; /* Changed from 500 to 700 for bold text */
     padding: 0.5rem 0;
     transition: color 0.3s;
     display: block;
@@ -86,7 +97,8 @@
     padding: 0.75rem 1rem;
     color: var(--color-text-black);
     text-decoration: none;
-    font-size: 0.9rem;
+    font-size: 1rem; /* Slightly increased dropdown text size to match */
+    font-weight: 500;
     transition: background-color 0.2s;
     white-space: nowrap;
 }
@@ -96,14 +108,16 @@
     color: var(--color-primary-green);
 }
 
+/* UPDATED: Increased padding, font-size, and font-weight */
 .donate-btn {
     background-color: var(--color-donate-red);
     color: white;
-    padding: 0.5rem 1.5rem;
+    padding: 0.6rem 1.8rem; /* Increased padding to make the button bigger */
+    font-size: 1.1rem; /* Added to increase text size */
     border-radius: 4px;
-    font-weight: 600;
+    font-weight: 700; /* Changed from 600 to 700 for bolder text */
     border: none;
-    transition: background-color 0.3s transform 0.2s;
+    transition: background-color 0.3s, transform 0.2s; /* Added missing comma here */
 }
 
 .donate-btn:hover {

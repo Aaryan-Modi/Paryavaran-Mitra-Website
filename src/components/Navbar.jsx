@@ -1,11 +1,29 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import './Navbar.css';
 import logo from '../assets/logo.png';
 
 const Navbar = ({ openDonate }) => {
     const [activeTab, setActiveTab] = useState(null);
+    const [isScrolled, setIsScrolled] = useState(false);
     const location = useLocation();
+
+    // Track when the user scrolls down
+    useEffect(() => {
+        const handleScroll = () => {
+            if (window.scrollY > 20) {
+                setIsScrolled(true);
+            } else {
+                setIsScrolled(false);
+            }
+        };
+
+        window.addEventListener('scroll', handleScroll);
+        // Check scroll position on mount
+        handleScroll();
+        
+        return () => window.removeEventListener('scroll', handleScroll);
+    }, []);
 
     const tabs = [
         { name: 'Home', path: '/', subtabs: [] },
@@ -24,7 +42,7 @@ const Navbar = ({ openDonate }) => {
     };
 
     return (
-        <nav className="navbar">
+        <nav className={`navbar ${isScrolled ? 'translucent' : ''}`}>
             <div className="navbar-container">
                 <Link to="/" className="navbar-logo">
                     <img src={logo} alt="Paryavaran Mitra Logo" />
