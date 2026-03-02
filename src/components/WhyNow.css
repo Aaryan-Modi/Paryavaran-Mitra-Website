@@ -1,0 +1,42 @@
+.whynow {
+  background-color: var(--sand);
+  padding: 8rem 2rem;
+}
+
+.whynow__inner {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.whynow__eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-bottom: 2.5rem;
+}
+
+.whynow__body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+
+.whynow__line {
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 1.8vw, 1.25rem);
+  font-weight: 400;
+  color: var(--text-mid);
+  line-height: 1.75;
+}
+
+.whynow__line--emphasis {
+  font-size: clamp(1.15rem, 2.5vw, 1.55rem);
+  color: var(--text-dark);
+  font-weight: 500;
+  border-left: 2px solid var(--green-soft);
+  padding-left: 1.4rem;
+  margin: 0.5rem 0;
+}

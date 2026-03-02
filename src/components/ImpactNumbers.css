@@ -1,0 +1,76 @@
+.impact {
+  position: relative;
+  background-color: var(--green-numbers);
+  padding: 7rem 2rem;
+  overflow: hidden;
+}
+
+.impact__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.impact__eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin-bottom: 4rem;
+}
+
+.impact__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 3.5rem 3rem;
+}
+
+.impact__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.impact__number {
+  display: flex;
+  align-items: baseline;
+  gap: 0.1em;
+  line-height: 1;
+}
+
+.impact__num-value {
+  font-family: var(--font-serif);
+  font-size: clamp(2.8rem, 5vw, 4rem);
+  font-weight: 500;
+  color: var(--green-deep);
+  letter-spacing: -0.02em;
+}
+
+.impact__num-suffix {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 400;
+  color: var(--green-mid);
+}
+
+.impact__label {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-mid);
+  letter-spacing: 0.01em;
+}
+
+.impact__micro {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 300;
+  color: var(--text-light);
+  line-height: 1.6;
+  max-width: 22ch;
+}
+
+/* Grain texture via grain-texture class in index.css */

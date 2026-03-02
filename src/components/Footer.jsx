@@ -1,94 +1,96 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import './Footer.css';
-import logo from '../assets/logo.png'; // Assuming you have a logo file here
+import "./Footer.css";
 
-const Footer = () => {
-    return (
-        <footer className="footer">
-            <div className="footer-top">
-                <div className="footer-container">
-                    
-                    {/* Column 1: Brand & About */}
-                    <div className="footer-col brand-col">
-                        <Link to="/" className="footer-logo">
-                            <img src={logo} alt="Paryavaran Mitra Logo" />
-                            <h2>Paryavaran Mitra</h2>
-                        </Link>
-                        <p className="footer-mission">
-                            Dedicated to environmental conservation, waste management, and sustainable development for a greener tomorrow.
-                        </p>
-                        <div className="ngo-registration">
-                            <span className="registration-badge">80G & 12A Certified</span>
-                            <p>All donations are tax-exempted under section 80G of the Income Tax Act.</p>
-                        </div>
-                    </div>
+export default function Footer() {
+  return (
+    <footer className="footer" id="footer">
+      <div className="footer__inner">
+        {/* Top: Wordmark + human line */}
+        <div className="footer__top">
+          <div className="footer__brand">
+            <span className="footer__brand-name">Paryavaran Mitra</span>
+            <span className="footer__brand-tagline">
+              Environmental Education Trust
+            </span>
+          </div>
+          <p className="footer__human-line">
+            "We're always open to classrooms, collaborations, and
+            conversations."
+          </p>
+        </div>
 
-                    {/* Column 2: Quick Links */}
-                    <div className="footer-col links-col">
-                        <h3>Quick Links</h3>
-                        <ul>
-                            <li><Link to="/about-us">About Us</Link></li>
-                            <li><Link to="/about-us#mission">Our Mission</Link></li>
-                            <li><Link to="/publications">Publications & Reports</Link></li>
-                            <li><Link to="/contribute">Get Involved</Link></li>
-                        </ul>
-                    </div>
+        <div className="footer__divider" />
 
-                    {/* Column 3: Contact Info */}
-                    <div className="contact-col">
-                        <h3>Contact Us</h3>
-                        <ul className="contact-info">
-                            <li>
-                                <strong>Address:</strong><br />
-                                502, Raj Avenue, Bhaikakanagar, Thaltej,<br />
-                                Ahmedabad, Gujarat 380059
-                            </li>
-                            <li>
-                                <strong>Email:</strong><br />
-                                <a href="mailto:info@paryavaranmitra.org">info@paryavaranmitra.org</a>
-                            </li>
-                            <li>
-                                <strong>Phone:</strong><br />
-                                <a href="tel:+919825000000">+91 98250 00000</a>
-                            </li>
-                        </ul>
-                    </div>
+        {/* Main grid */}
+        <div className="footer__grid">
+          {/* Registration */}
+          <div className="footer__col">
+            <h4 className="footer__col-label">Registration</h4>
+            <p>Registered under the Societies Registration Act, 1860</p>
+            <p>Registration No.: MH/892/1997/Pune</p>
+            <p>80G Certificate: AACTP2344LF20214</p>
+            <p>FCRA: 083780245</p>
+          </div>
 
-                    {/* Column 4: Newsletter */}
-                    <div className="footer-col newsletter-col">
-                        <h3>Stay Updated</h3>
-                        <p>Subscribe to our newsletter for the latest environmental updates and reports.</p>
-                        <form className="newsletter-form" onSubmit={(e) => e.preventDefault()}>
-                            <input type="email" placeholder="Enter your email" required />
-                            <button type="submit">Subscribe</button>
-                        </form>
-                        <div className="social-links">
-                            {/* Replace # with your actual social media links */}
-                            <a href="#" aria-label="Facebook"><i className="fab fa-facebook-f"></i> Facebook</a>
-                            <a href="#" aria-label="Twitter"><i className="fab fa-twitter"></i> Twitter</a>
-                            <a href="#" aria-label="LinkedIn"><i className="fab fa-linkedin-in"></i> LinkedIn</a>
-                        </div>
-                    </div>
+          {/* Address */}
+          <div className="footer__col">
+            <h4 className="footer__col-label">Address</h4>
+            <address className="footer__address">
+              Paryavaran Mitra Trust
+              <br />
+              14, Shivaji Nagar, Lane 3<br />
+              Pune – 411 005
+              <br />
+              Maharashtra, India
+            </address>
+          </div>
 
-                </div>
-            </div>
+          {/* Contact */}
+          <div className="footer__col">
+            <h4 className="footer__col-label">Contact</h4>
+            <p>
+              <a
+                href="mailto:connect@paryavaranmitra.org"
+                className="footer__link"
+              >
+                connect@paryavaranmitra.org
+              </a>
+            </p>
+            <p>
+              <a href="tel:+912025531234" className="footer__link">
+                +91 20 2553 1234
+              </a>
+            </p>
+            <p className="footer__office-hours">
+              Office hours: Mon–Fri, 9 am – 5 pm
+            </p>
+          </div>
+        </div>
 
-            {/* Bottom Bar: Copyright & Legal */}
-            <div className="footer-bottom">
-                <div className="footer-container bottom-container">
-                    <p>&copy; {new Date().getFullYear()} Paryavaran Mitra. All Rights Reserved.</p>
-                    <div className="legal-links">
-                        <Link to="/privacy-policy">Privacy Policy</Link>
-                        <span className="divider">|</span>
-                        <Link to="/terms">Terms & Conditions</Link>
-                        <span className="divider">|</span>
-                        <Link to="/refund-policy">Cancellation & Refund</Link>
-                    </div>
-                </div>
-            </div>
-        </footer>
-    );
-};
+        {/* Map */}
+        <div className="footer__map-wrap">
+          <iframe
+            className="footer__map"
+            title="Paryavaran Mitra location"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3782.736637987791!2d73.85497931489654!3d18.52043058741168!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2c07f61e49109%3A0xa89085fe5c7b4eef!2sShivaji%20Nagar%2C%20Pune%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1706168000000!5m2!1sen!2sin"
+            allowFullScreen=""
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          />
+        </div>
 
-export default Footer;
+        <div className="footer__divider" />
+
+        {/* Bottom */}
+        <div className="footer__bottom">
+          <p className="footer__copy">
+            © 1997–2024 Paryavaran Mitra Environmental Education Trust. All
+            rights reserved.
+          </p>
+          <p className="footer__legal">
+            Not-for-profit · Registered in India · FCRA Compliant
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}
