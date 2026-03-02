@@ -42,11 +42,7 @@ export default function Hero() {
 
   return (
     <section className="hero" aria-label="Hero">
-      {/* Wordmark */}
-      <div className="hero__wordmark">
-        <span className="hero__wordmark-name">Paryavaran Mitra</span>
-        <span className="hero__wordmark-since">Est. 1997</span>
-      </div>
+      
 
       {/* Blob */}
       <div className="hero__blob-wrap">

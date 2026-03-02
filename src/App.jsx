@@ -1,3 +1,4 @@
+import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import ImpactNumbers from "./components/ImpactNumbers";
 import Timeline from "./components/Timeline";
@@ -9,6 +10,7 @@ import InfoButton from "./components/InfoButton";
 export default function App() {
   return (
     <>
+      <Navbar />
       <Hero />
       <ImpactNumbers />
       <Timeline />
