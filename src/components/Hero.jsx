@@ -19,12 +19,14 @@ const slides = [
 export default function Hero() {
   const [active, setActive] = useState(0);
   const [animating, setAnimating] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(true);
   const timerRef = useRef(null);
 
   const goTo = (idx) => {
     if (animating || idx === active) return;
     setAnimating(true);
     setActive(idx);
+    setIsPlaying(false); // Pause on manual interaction
     setTimeout(() => setAnimating(false), 900);
   };
 
@@ -32,47 +34,29 @@ export default function Hero() {
   const next = () => goTo((active + 1) % slides.length);
 
   useEffect(() => {
+    if (!isPlaying) {
+      clearInterval(timerRef.current);
+      return;
+    }
+
     timerRef.current = setInterval(() => {
       setAnimating(true);
       setActive((a) => (a + 1) % slides.length);
       setTimeout(() => setAnimating(false), 900);
     }, 7000);
     return () => clearInterval(timerRef.current);
-  }, []);
+  }, [isPlaying]);
 
   return (
-    <section className="hero" aria-label="Hero">
-      
-
+    <section className="hero" id="home" aria-label="Hero">
       {/* Blob */}
       <div className="hero__blob-wrap">
-        <div className="hero__blob">
-          <svg
-            className="hero__blob-svg"
-            viewBox="0 0 600 600"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <clipPath id="blob-clip">
-              <path d="M300,60 C420,60 540,160 540,300 C540,430 440,540 300,540 C170,540 60,440 60,300 C60,160 180,60 300,60 Z" />
-            </clipPath>
-          </svg>
-
-          {/* Slide images inside blob */}
+        <div className="hero__slider-container">
+          {/* Slide images */}
           <div
             className="hero__slides"
-            style={{ clipPath: "url(#blob-clip-inline)" }}
+            style={{ transform: `translateX(-${active * 100}%)` }}
           >
-            <svg width="0" height="0" style={{ position: "absolute" }}>
-              <defs>
-                <clipPath
-                  id="blob-clip-inline"
-                  clipPathUnits="objectBoundingBox"
-                >
-                  <path d="M0.5,0.1 C0.7,0.1 0.9,0.267 0.9,0.5 C0.9,0.717 0.733,0.9 0.5,0.9 C0.283,0.9 0.1,0.733 0.1,0.5 C0.1,0.267 0.3,0.1 0.5,0.1 Z" />
-                </clipPath>
-              </defs>
-            </svg>
-
             {slides.map((slide, i) => (
               <div
                 key={i}
@@ -86,40 +70,55 @@ export default function Hero() {
                 />
               </div>
             ))}
-
-            {/* Overlay tint */}
-            <div className="hero__slide-overlay" />
           </div>
 
-          {/* Blob breathing ring */}
-          <div className="hero__blob-ring" />
-        </div>
+          {/* Overlay tint */}
+          <div className="hero__slide-overlay" />
 
-        {/* Slide text — OUTSIDE blob, below */}
-        <div className="hero__caption-wrap">
-          {slides.map((slide, i) => (
-            <p
-              key={i}
-              className={`hero__caption ${i === active ? "hero__caption--active" : ""}`}
-              aria-live={i === active ? "polite" : undefined}
-            >
-              {slide.text}
-            </p>
-          ))}
-        </div>
-
-        {/* Dots */}
-        <div className="hero__dots" role="tablist" aria-label="Slides">
-          {slides.map((_, i) => (
+          {/* Slide text — INSIDE slider, overlaying image */}
+          <div className="hero__caption-wrap">
+            {slides.map((slide, i) => (
+              <p
+                key={i}
+                className={`hero__caption ${i === active ? "hero__caption--active" : ""}`}
+                aria-live={i === active ? "polite" : undefined}
+              >
+                {slide.text}
+              </p>
+            ))}
+          </div>
+          {/* Slider Controls (Dots + Play/Pause) */}
+          <div className="hero__controls">
             <button
-              key={i}
-              role="tab"
-              aria-selected={i === active}
-              className={`hero__dot ${i === active ? "hero__dot--active" : ""}`}
-              onClick={() => goTo(i)}
-              aria-label={`Slide ${i + 1}`}
-            />
-          ))}
+              className="hero__play-pause"
+              onClick={() => setIsPlaying(!isPlaying)}
+              aria-label={isPlaying ? "Pause slider" : "Play slider"}
+            >
+              {isPlaying ? (
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                  <rect x="6" y="4" width="4" height="16" />
+                  <rect x="14" y="4" width="4" height="16" />
+                </svg>
+              ) : (
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              )}
+            </button>
+
+            <div className="hero__dots" role="tablist" aria-label="Slides">
+              {slides.map((_, i) => (
+                <button
+                  key={i}
+                  role="tab"
+                  aria-selected={i === active}
+                  className={`hero__dot ${i === active ? "hero__dot--active" : ""}`}
+                  onClick={() => goTo(i)}
+                  aria-label={`Slide ${i + 1}`}
+                />
+              ))}
+            </div>
+          </div>
         </div>
       </div>
 
@@ -164,31 +163,6 @@ export default function Hero() {
           />
         </svg>
       </button>
-
-      {/* Scroll cue */}
-      <div className="hero__scroll-cue" aria-hidden="true">
-        <span>Scroll</span>
-        <svg width="16" height="24" viewBox="0 0 16 24" fill="none">
-          <rect
-            x="6"
-            y="4"
-            width="4"
-            height="8"
-            rx="2"
-            fill="currentColor"
-            opacity="0.5"
-          />
-          <line
-            x1="8"
-            y1="17"
-            x2="8"
-            y2="22"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-          />
-        </svg>
-      </div>
-    </section>
+    </section >
   );
 }

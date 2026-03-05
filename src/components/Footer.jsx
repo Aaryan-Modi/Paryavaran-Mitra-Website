@@ -35,12 +35,13 @@ export default function Footer() {
           <div className="footer__col">
             <h4 className="footer__col-label">Address</h4>
             <address className="footer__address">
-              Paryavaran Mitra Trust
+              Paryavaran Mitra
               <br />
-              14, Shivaji Nagar, Lane 3<br />
-              Pune – 411 005
+              502, Raj Avenue, Bhaikakanagar,
               <br />
-              Maharashtra, India
+              Thaltej, Ahmedabad – 380059
+              <br />
+              Gujarat, India
             </address>
           </div>
 
@@ -56,8 +57,8 @@ export default function Footer() {
               </a>
             </p>
             <p>
-              <a href="tel:+912025531234" className="footer__link">
-                +91 20 2553 1234
+              <a href="tel:+917926851321" className="footer__link">
+                +91 79 2685 1321
               </a>
             </p>
             <p className="footer__office-hours">
@@ -71,7 +72,7 @@ export default function Footer() {
           <iframe
             className="footer__map"
             title="Paryavaran Mitra location"
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3782.736637987791!2d73.85497931489654!3d18.52043058741168!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2c07f61e49109%3A0xa89085fe5c7b4eef!2sShivaji%20Nagar%2C%20Pune%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1706168000000!5m2!1sen!2sin"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3671.4947934444!2d72.5152862!3d23.0422956!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e84cc7a32fd57%3A0xeab5d50ba9965d1d!2sParyavaran%20Mitra!5e0!3m2!1sen!2sin!4v1706168000000!5m2!1sen!2sin"
             allowFullScreen=""
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
