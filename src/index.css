@@ -5,18 +5,33 @@
   --green-deep: #3a5a40;
   --green-mid: #588157;
   --green-soft: #a3b18a;
-  --green-pale: #d8e8c8;
+  --green-pale: #e9ecd2;
   --green-bg: #4a7c59;
   --green-numbers: #dde8d0;
-  --off-white: #f7f4ef;
-  --sand: #ede8dc;
-  --text-dark: #1e2a1e;
-  --text-mid: #3d4f3d;
+
+  /* New Muted Accents */
+  --accent-terracotta: #c87965;
+  --accent-olive: #8b9973;
+
+  --off-white: #faf9f6;
+  --sand: #f0ebe1;
+  --text-dark: #2c362c;
+  --text-mid: #4a5c4a;
   --text-light: #6b7c6b;
   --text-faint: #9aaa9a;
 
   --font-serif: "Lora", Georgia, serif;
   --font-sans: "Inter", system-ui, sans-serif;
+
+  /* Spacing System */
+  --spacing-section: 120px;
+  --spacing-block: 48px;
+  --spacing-text-sm: 16px;
+  --spacing-text-md: 24px;
+
+  /* Layout constraints for large screens */
+  --container-max-width: 1200px;
+  --container-padding: 5%;
 
   --ease-gentle: cubic-bezier(0.25, 0.46, 0.45, 0.94);
   --ease-slow: cubic-bezier(0.16, 1, 0.3, 1);

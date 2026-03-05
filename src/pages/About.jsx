@@ -1,4 +1,4 @@
-import WhyNow from "../components/WhyNow";
+import WhyNow from "../components/WhyNow/WhyNow";
 
 export default function About() {
     return (

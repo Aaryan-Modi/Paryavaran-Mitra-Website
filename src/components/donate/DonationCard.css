@@ -1,0 +1,59 @@
+.donation-card {
+  background: white;
+  padding: 2.5rem 2rem;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.donation-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.donation-card__title {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--text-mid);
+  line-height: 1.4;
+  font-style: italic;
+  min-height: 3.2rem;
+}
+
+.donation-card__amount {
+  font-size: 2.5rem;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  color: var(--green-deep);
+}
+
+.donation-card__btn {
+  background: var(--accent-terracotta);
+  color: var(--off-white);
+  border: none;
+  padding: 0.75rem 2rem;
+  border-radius: 4px;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition:
+    opacity 0.3s ease,
+    transform 0.2s ease;
+  width: 100%;
+  margin-top: auto;
+}
+
+.donation-card__btn:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}

@@ -30,16 +30,8 @@
 /* Track wrapper */
 .timeline__track-wrap {
   position: relative;
-  overflow-x: scroll;
-  overflow-y: visible;
-  scroll-behavior: smooth;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
+  overflow: hidden; /* Hide overflow, GSAP will move the inner track */
   padding: 4rem 3rem 5rem;
-}
-
-.timeline__track-wrap::-webkit-scrollbar {
-  display: none;
 }
 
 /* SVG line */

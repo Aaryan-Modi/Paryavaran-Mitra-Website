@@ -1,0 +1,63 @@
+.donate-page {
+  padding-top: 80px;
+  background-color: var(--off-white);
+  min-height: 100vh;
+}
+
+.donate-hero {
+  background-color: var(--green-bg);
+  color: var(--off-white);
+  padding: 6rem 2rem 5rem;
+  text-align: center;
+}
+
+.donate-hero__title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 500;
+  margin-bottom: 1rem;
+}
+
+.donate-hero__subtitle {
+  font-family: var(--font-sans);
+  font-size: 1.1rem;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.8);
+  font-style: italic;
+}
+
+.donate-section {
+  padding: 5rem 2rem;
+}
+
+.donate-section--events {
+  background-color: var(--sand);
+}
+
+.donate-section__inner {
+  max-width: var(--container-max-width, 1200px);
+  margin: 0 auto;
+}
+
+.donate-section__heading {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 500;
+  color: var(--green-deep);
+  margin-bottom: 3rem;
+  text-align: center;
+}
+
+.donate-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.donate-events-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  max-width: 800px;
+  margin: 0 auto;
+}

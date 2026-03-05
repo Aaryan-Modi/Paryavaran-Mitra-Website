@@ -1,0 +1,124 @@
+.donation-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(22, 42, 26, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.donation-modal-content {
+  background: var(--off-white);
+  padding: 3rem 2.5rem;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 600px;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+.donation-modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1.5rem;
+  background: none;
+  border: none;
+  font-size: 2rem;
+  color: var(--text-mid);
+  cursor: pointer;
+  line-height: 1;
+  padding: 0;
+  transition: color 0.2s;
+}
+
+.donation-modal-close:hover {
+  color: var(--text-dark);
+}
+
+.donation-form__title {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  font-weight: 500;
+  color: var(--green-deep);
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.donation-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.donation-form__row {
+  display: flex;
+  gap: 1rem;
+}
+
+.donation-form__row .donation-form__group {
+  flex: 1;
+}
+
+.donation-form__group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.donation-form__group label {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-mid);
+}
+
+.donation-form__group input,
+.donation-form__group textarea {
+  padding: 0.75rem;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 4px;
+  background: white;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  color: var(--text-dark);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.donation-form__group input:focus,
+.donation-form__group textarea:focus {
+  outline: none;
+  border-color: var(--green-mid);
+  box-shadow: 0 0 0 3px rgba(88, 129, 87, 0.1);
+}
+
+.donation-form__submit {
+  margin-top: 1rem;
+  background: var(--green-deep);
+  color: white;
+  border: none;
+  padding: 1rem;
+  border-radius: 4px;
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.donation-form__submit:hover {
+  background: var(--green-mid);
+}
+
+@media (max-width: 600px) {
+  .donation-form__row {
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+}

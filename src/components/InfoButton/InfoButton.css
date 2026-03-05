@@ -13,9 +13,10 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: rgba(58, 90, 64, 0.12);
-  border: 1px solid rgba(58, 90, 64, 0.18);
-  color: rgba(58, 90, 64, 0.55);
+  background: rgba(58, 90, 64, 0.25); /* slightly higher opacity */
+  backdrop-filter: blur(8px); /* frosted background blur */
+  border: 1px solid rgba(58, 90, 64, 0.35); /* subtle border */
+  color: rgba(58, 90, 64, 0.8);
   font-size: 1rem;
   display: flex;
   align-items: center;
@@ -23,14 +24,16 @@
   cursor: pointer;
   transition:
     background 0.25s ease,
-    color 0.25s ease;
+    color 0.25s ease,
+    border-color 0.25s ease;
   line-height: 1;
   padding: 0;
 }
 
 .info-btn:hover {
-  background: rgba(58, 90, 64, 0.2);
-  color: rgba(58, 90, 64, 0.85);
+  background: rgba(58, 90, 64, 0.4);
+  color: var(--green-deep);
+  border-color: rgba(58, 90, 64, 0.5);
 }
 
 .info-btn__tooltip {
