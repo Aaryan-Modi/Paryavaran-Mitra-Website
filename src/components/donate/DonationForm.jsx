@@ -37,6 +37,7 @@ export default function DonationForm({
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-modal="true"
+        aria-labelledby="donation-modal-title"
       >
         <button
           className="donation-modal-close"
@@ -46,7 +47,7 @@ export default function DonationForm({
           &times;
         </button>
 
-        <h2 className="donation-form__title">
+        <h2 id="donation-modal-title" className="donation-form__title">
           {eventId ? "Support this Event" : "Make your Donation"}
         </h2>
 
@@ -62,6 +63,7 @@ export default function DonationForm({
               required
               min="100"
               placeholder="Enter amount"
+              aria-required="true"
             />
           </div>
 
@@ -75,6 +77,7 @@ export default function DonationForm({
                 value={formData.name}
                 onChange={handleChange}
                 required
+                aria-required="true"
               />
             </div>
 
@@ -87,6 +90,7 @@ export default function DonationForm({
                 value={formData.phone}
                 onChange={handleChange}
                 required
+                aria-required="true"
               />
             </div>
           </div>
@@ -112,6 +116,7 @@ export default function DonationForm({
                 value={formData.age}
                 onChange={handleChange}
                 min="18"
+                aria-label="Age"
               />
             </div>
           </div>

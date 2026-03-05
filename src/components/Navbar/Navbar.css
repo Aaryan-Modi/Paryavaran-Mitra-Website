@@ -3,7 +3,7 @@
   top: 0;
   left: 0;
   width: 100%;
-  padding: 1rem 3rem; /* reduced initial height via padding */
+  padding: 0.6rem 3rem; /* reduced vertical padding */
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -14,10 +14,10 @@
 }
 
 .navbar--scrolled {
-  background-color: rgba(250, 249, 246, 0.85); /* Off-white with opacity */
-  backdrop-filter: blur(10px);
+  background-color: rgba(255, 255, 250, 0.65);
+  backdrop-filter: blur(6px);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-  padding: 0.75rem 3rem; /* Further reduced height when scrolled */
+  padding: 0.45rem 3rem;
 }
 
 .navbar__brand {
@@ -71,7 +71,7 @@
 }
 
 .navbar__donate {
-  background: var(--accent-terracotta);
+  background: var(--primary-donate, #2e6b42);
   color: var(--off-white);
   border: none;
   padding: 0.5rem 1.25rem;

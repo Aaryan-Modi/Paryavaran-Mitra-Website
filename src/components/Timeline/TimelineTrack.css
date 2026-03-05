@@ -1,0 +1,70 @@
+.timeline-container {
+  position: relative;
+  width: 100%;
+  background-color: var(--sand);
+  /* The height is set inline to N * 100vh */
+}
+
+.timeline-sticky-wrap {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: var(--spacing-section);
+}
+
+.timeline__head {
+  padding: 0 5%;
+  margin-bottom: var(--spacing-block);
+  flex-shrink: 0;
+}
+
+.timeline__hint {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin-bottom: 0.5rem;
+}
+
+.timeline__heading {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 500;
+  color: var(--text-dark);
+}
+
+.timeline-track {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  padding: 0 5vw;
+  width: max-content; /* Ensure the track is as wide as its contents */
+  will-change: transform;
+  transition: transform 0.6s cubic-bezier(0.22, 0.9, 0.3, 1);
+  /* Translate inline via React */
+}
+
+.timeline-card--closing {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  width: 30vw;
+  min-width: 250px;
+  opacity: 1; /* Override card default */
+  transform: none; /* Override card default */
+  transition: opacity 0.5s ease;
+}
+
+.timeline-card--closing.fade-out {
+  opacity: 0;
+}

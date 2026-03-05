@@ -57,8 +57,8 @@ function StatItem({ stat, shouldStart }) {
   const count = useCountUp(stat.number, 2200, shouldStart);
   return (
     <div className="impact__stat">
-      <div className="impact__number">
-        <span className="impact__num-value">
+      <div className="impact__number stat">
+        <span className="impact__num-value count">
           {count.toLocaleString("en-IN")}
         </span>
         <span className="impact__num-suffix">{stat.suffix}</span>

@@ -13,9 +13,9 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: rgba(58, 90, 64, 0.25); /* slightly higher opacity */
-  backdrop-filter: blur(8px); /* frosted background blur */
-  border: 1px solid rgba(58, 90, 64, 0.35); /* subtle border */
+  background: rgba(255, 255, 250, 0.55);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(0, 0, 0, 0.06);
   color: rgba(58, 90, 64, 0.8);
   font-size: 1rem;
   display: flex;

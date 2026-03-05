@@ -1,7 +1,7 @@
 .event-donation {
   background: white;
-  padding: 2rem;
-  border-radius: 8px;
+  padding: 1.5rem;
+  border-radius: 10px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
   display: flex;
   justify-content: space-between;
@@ -54,10 +54,10 @@
 }
 
 .event-donation__btn {
-  background: var(--green-deep);
+  background: var(--primary-donate, #2e6b42);
   color: white;
   border: none;
-  padding: 0.75rem 1.5rem;
+  padding: 0.6rem 1.25rem;
   border-radius: 4px;
   font-family: var(--font-sans);
   font-size: 0.95rem;

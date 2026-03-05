@@ -14,12 +14,12 @@
 
 .impact__eyebrow {
   font-family: var(--font-sans);
-  font-size: 0.85rem; /* slightly larger */
-  font-weight: 500; /* slightly bolder */
+  font-size: 0.85rem;
+  font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--green-deep); /* higher contrast */
-  margin-bottom: 3.5rem; /* reduced from 4rem */
+  color: var(--text-dark); /* darker contrast */
+  margin-bottom: 3.5rem;
 }
 
 .impact__grid {
@@ -51,6 +51,12 @@
   font-weight: 500;
   color: var(--green-deep);
   letter-spacing: -0.02em;
+}
+
+.stat .count {
+  font-variant-numeric: tabular-nums;
+  display: inline-block;
+  transition: none;
 }
 
 .impact__num-suffix {
