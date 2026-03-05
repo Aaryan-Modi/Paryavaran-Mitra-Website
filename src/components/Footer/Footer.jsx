@@ -65,18 +65,41 @@ export default function Footer() {
               Office hours: Mon–Fri, 9 am – 5 pm
             </p>
           </div>
+
+          {/* Newsletter */}
+          <div className="footer__col footer__col--newsletter">
+            <h4 className="footer__col-label">Newsletter</h4>
+            <p>Subscribe to get updates on our environmental initiatives.</p>
+            <form className="footer__newsletter-form" onSubmit={(e) => e.preventDefault()}>
+              <input type="email" placeholder="Email address" required />
+              <button type="submit">Subscribe</button>
+            </form>
+          </div>
         </div>
 
         {/* Map */}
-        <div className="footer__map-wrap">
-          <iframe
-            className="footer__map"
-            title="Paryavaran Mitra location"
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3671.4947934444!2d72.5152862!3d23.0422956!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e84cc7a32fd57%3A0xeab5d50ba9965d1d!2sParyavaran%20Mitra!5e0!3m2!1sen!2sin!4v1706168000000!5m2!1sen!2sin"
-            allowFullScreen=""
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-          />
+        <div className="footer__map-container">
+          <div className="footer__map-wrap">
+            <iframe
+              className="footer__map"
+              title="Paryavaran Mitra location"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3671.4947934444!2d72.5152862!3d23.0422956!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e84cc7a32fd57%3A0xeab5d50ba9965d1d!2sParyavaran%20Mitra!5e0!3m2!1sen!2sin!4v1706168000000!5m2!1sen!2sin"
+              allowFullScreen=""
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+            {/* Overlay to catch clicks and open map link */}
+            <a
+              href="https://maps.app.goo.gl/xxx"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer__map-overlay"
+              title="Open in Google Maps"
+              aria-label="Open location in Google Maps"
+            >
+              <span className="visually-hidden">Open in Google Maps</span>
+            </a>
+          </div>
         </div>
 
         <div className="footer__divider" />
