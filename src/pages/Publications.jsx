@@ -88,38 +88,6 @@ export default function Publications() {
         </div>
       </section>
 
-      <section className="pub-books">
-        <div className="pub-section-inner">
-          <h2 className="pub-section-heading">Books & Field Guides</h2>
-
-          <div
-            className="pub-books__scroll-area"
-            tabIndex="0"
-            aria-label="Books scroll area"
-          >
-            <div className="pub-books__grid">
-              {MOCK_BOOKS.map((book) => (
-                <div key={book.id} className="pub-card">
-                  <img
-                    src={book.cover}
-                    alt={`Cover for ${book.title}`}
-                    className="pub-card__img"
-                    loading="lazy"
-                  />
-                  <div className="pub-card__content">
-                    <h3 className="pub-card__title">{book.title}</h3>
-                    <p className="pub-card__blurb">{book.blurb}</p>
-                    <a href={book.link} className="pub-card__cta">
-                      Purchase
-                    </a>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
       <section className="pub-magazines">
         <div className="pub-section-inner">
           <h2 className="pub-section-heading">Monthly Magazine Archive</h2>
@@ -202,6 +170,38 @@ export default function Publications() {
                   No magazines found for this selection.
                 </p>
               )}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="pub-books">
+        <div className="pub-section-inner">
+          <h2 className="pub-section-heading">Books & Field Guides</h2>
+
+          <div
+            className="pub-books__scroll-area"
+            tabIndex="0"
+            aria-label="Books scroll area"
+          >
+            <div className="pub-books__grid">
+              {MOCK_BOOKS.map((book) => (
+                <div key={book.id} className="pub-card">
+                  <img
+                    src={book.cover}
+                    alt={`Cover for ${book.title}`}
+                    className="pub-card__img"
+                    loading="lazy"
+                  />
+                  <div className="pub-card__content">
+                    <h3 className="pub-card__title">{book.title}</h3>
+                    <p className="pub-card__blurb">{book.blurb}</p>
+                    <a href={book.link} className="pub-card__cta">
+                      Purchase
+                    </a>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </div>
