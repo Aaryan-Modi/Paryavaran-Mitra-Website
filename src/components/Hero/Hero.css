@@ -132,8 +132,7 @@
 .hero__play-pause {
   background: none;
   border: none;
-  color: rgba(255, 255, 255, 0.5);
-  /* Lower contrast */
+  color: rgba(255, 255, 255, 0.8);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -145,7 +144,7 @@
 }
 
 .hero__play-pause:hover {
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(255, 255, 255, 1);
   transform: scale(1.05);
 }
 
@@ -178,14 +177,24 @@
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  color: rgba(255, 255, 255, 0.35);
-  padding: 0.75rem;
-  transition: color 0.3s ease;
+  color: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: all 0.3s ease;
   z-index: 4;
 }
 
 .hero__arrow:hover {
-  color: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-50%) scale(1.05);
 }
 
 .hero__arrow--prev {

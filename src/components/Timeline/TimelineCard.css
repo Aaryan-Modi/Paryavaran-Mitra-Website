@@ -1,6 +1,7 @@
 .timeline-card {
   width: 45vw;
-  min-width: 300px; /* fallback bounds */
+  min-width: 300px;
+  /* fallback bounds */
   max-width: 500px;
   background: var(--off-white);
   border: 1px solid rgba(0, 0, 0, 0.04);
@@ -8,6 +9,7 @@
   padding: 3rem;
   flex-shrink: 0;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+  scroll-snap-align: center;
 
   /* Initial state for slide-up reveal */
   opacity: 0;

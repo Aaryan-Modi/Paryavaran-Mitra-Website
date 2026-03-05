@@ -35,9 +35,11 @@
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  background: var(--green-bg);
+  background: rgba(74, 124, 89, 0.65);
+  /* translucent var(--green-bg) */
+  backdrop-filter: blur(8px);
   color: var(--off-white, #fff);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
   border-radius: 50%;
   width: 56px;
   height: 56px;
@@ -52,7 +54,8 @@
 
 .timeline__arrow-btn:hover {
   transform: translateY(-50%) scale(1.05);
-  background: var(--green-deep);
+  background: rgba(58, 90, 64, 0.85);
+  /* translucent var(--green-deep) */
 }
 
 .timeline__arrow-btn--left {
