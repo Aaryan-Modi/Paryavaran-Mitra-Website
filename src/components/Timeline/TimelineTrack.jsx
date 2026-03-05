@@ -42,79 +42,87 @@ const milestones = [
 ];
 
 export default function TimelineTrack() {
-  const containerRef = useRef(null);
   const trackRef = useRef(null);
-  const [scrollProgress, setScrollProgress] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
+  const [startX, setStartX] = useState(0);
+  const [scrollLeftPos, setScrollLeftPos] = useState(0);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      if (!containerRef.current) return;
-      const rect = containerRef.current.getBoundingClientRect();
-      const containerTop = rect.top;
-      const containerHeight = rect.height;
-      const windowHeight = window.innerHeight;
+  const scrollLeftBtn = () => {
+    if (trackRef.current) {
+      trackRef.current.scrollBy({ left: -400, behavior: "smooth" });
+    }
+  };
 
-      // When containerTop is 0, we are at the start of the pinned section.
-      // When containerTop is -(containerHeight - windowHeight), we are at the end.
+  const scrollRightBtn = () => {
+    if (trackRef.current) {
+      trackRef.current.scrollBy({ left: 400, behavior: "smooth" });
+    }
+  };
 
-      const maxScroll = containerHeight - windowHeight;
-      let progress = -containerTop / maxScroll;
+  const onMouseDown = (e) => {
+    setIsDragging(true);
+    setStartX(e.pageX - trackRef.current.offsetLeft);
+    setScrollLeftPos(trackRef.current.scrollLeft);
+  };
 
-      if (progress < 0) progress = 0;
-      if (progress > 1) progress = 1;
+  const onMouseLeave = () => {
+    setIsDragging(false);
+  };
 
-      setScrollProgress(progress);
-    };
+  const onMouseUp = () => {
+    setIsDragging(false);
+  };
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    // Initial calculation
-    handleScroll();
-
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  const onMouseMove = (e) => {
+    if (!isDragging) return;
+    e.preventDefault();
+    const x = e.pageX - trackRef.current.offsetLeft;
+    const walk = (x - startX) * 2; // scroll-fast multiplier
+    trackRef.current.scrollLeft = scrollLeftPos - walk;
+  };
 
   return (
-    <section
-      className="timeline-container"
-      ref={containerRef}
-      // Container height = cards.length * 100vh to map vertical scroll.
-      style={{ height: `${milestones.length * 100}vh` }}
-    >
+    <section className="timeline-container">
       <div className="timeline-sticky-wrap">
         <div className="timeline__head">
-          <p className="timeline__hint">Scroll to move through time</p>
-          <h2 className="timeline__heading">Our History</h2>
+          <div>
+            <p className="timeline__hint">Swipe, drag, or use buttons to move through time</p>
+            <h2 className="timeline__heading">Our History</h2>
+          </div>
         </div>
 
-        {/* Track translation based on progress */}
-        <div
-          className="timeline-track"
-          ref={trackRef}
-          // The CSS handles the smooth transition of this transform
-          style={{
-            transform: `translateX(-${scrollProgress * 100}%)`,
-            // We want to translate up to (track width - viewport width), not a full 100% of the track.
-            // A better way is to translate `-scrollProgress * (track width - window width)`.
-            // Let's rely on calculating the exact px in JS, or we can use:
-            // transform: `translateX(calc(-${scrollProgress} * (100% - 100vw + 6rem)))`
-          }}
-        >
-          {milestones.map((m, i) => (
-            <TimelineCard
-              key={i}
-              index={i}
-              total={milestones.length}
-              year={m.year}
-              title={m.title}
-              description={m.description}
-            />
-          ))}
-          {/* Closing Card */}
+        <div className="timeline-track-wrapper">
+          <button className="timeline__arrow-btn timeline__arrow-btn--left" onClick={scrollLeftBtn} aria-label="Previous timeline item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 18l-6-6 6-6" /></svg>
+          </button>
+
           <div
-            className={`timeline-card timeline-card--closing ${scrollProgress > 0.9 ? "fade-out" : ""}`}
+            className={`timeline-track ${isDragging ? "is-dragging" : ""}`}
+            ref={trackRef}
+            onMouseDown={onMouseDown}
+            onMouseLeave={onMouseLeave}
+            onMouseUp={onMouseUp}
+            onMouseMove={onMouseMove}
           >
-            <h3 className="timeline-card__title">The journey continues...</h3>
+            {milestones.map((m, i) => (
+              <TimelineCard
+                key={i}
+                index={i}
+                total={milestones.length}
+                year={m.year}
+                title={m.title}
+                description={m.description}
+              />
+            ))}
+            {/* Closing Card */}
+            <div className="timeline-card timeline-card--closing">
+              <h3 className="timeline-card__title">The journey continues...</h3>
+            </div>
           </div>
+
+          <button className="timeline__arrow-btn timeline__arrow-btn--right" onClick={scrollRightBtn} aria-label="Next timeline item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 18l6-6-6-6" /></svg>
+          </button>
         </div>
       </div>
     </section>

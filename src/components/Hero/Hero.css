@@ -2,9 +2,6 @@
   position: relative;
   width: 100%;
   height: 100vh;
-  padding-top: 80px;
-  /* Offset for fixed navbar */
-  background-color: var(--green-bg);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -24,11 +21,8 @@
 /* Slider Container */
 .hero__slider-container {
   position: relative;
-  width: calc(100vw - 3rem);
-  height: calc(100vh - 80px - 3rem);
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  width: 100vw;
+  height: 100vh;
   overflow: hidden;
   transition: all 0.5s ease;
 }
@@ -69,11 +63,9 @@
 .hero__slide-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    160deg,
-    rgba(42, 74, 46, 0.1) 0%,
-    rgba(42, 74, 46, 0.02) 100%
-  );
+  background: linear-gradient(160deg,
+      rgba(42, 74, 46, 0.1) 0%,
+      rgba(42, 74, 46, 0.02) 100%);
   box-shadow: inset 0 0 20px 5px rgba(42, 74, 46, 0.2);
   pointer-events: none;
   z-index: 3;
@@ -99,7 +91,8 @@
   font-size: clamp(1.1rem, 2.2vw, 1.55rem);
   font-weight: 400;
   color: rgba(255, 255, 255, 0.95);
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4); /* Add text shadow for legibility over low contrast */
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  /* Add text shadow for legibility over low contrast */
   text-align: center;
   line-height: 1.5;
   opacity: 0;
@@ -127,17 +120,20 @@
   align-items: center;
   gap: 1rem;
   z-index: 10;
-  background: rgba(0, 0, 0, 0.15); /* Lower contrast */
+  background: rgba(0, 0, 0, 0.15);
+  /* Lower contrast */
   padding: 0.5rem 1rem;
   border-radius: 30px;
   backdrop-filter: blur(4px);
-  border: 1px solid rgba(255, 255, 255, 0.05); /* Lower contrast */
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  /* Lower contrast */
 }
 
 .hero__play-pause {
   background: none;
   border: none;
-  color: rgba(255, 255, 255, 0.5); /* Lower contrast */
+  color: rgba(255, 255, 255, 0.5);
+  /* Lower contrast */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -160,7 +156,8 @@
 }
 
 .hero__dot {
-  width: 4px; /* Smaller dots */
+  width: 4px;
+  /* Smaller dots */
   height: 4px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.15);
@@ -172,7 +169,8 @@
 
 .hero__dot--active {
   background: rgba(255, 255, 255, 0.6);
-  transform: scale(1.1); /* Reduced active scale */
+  transform: scale(1.1);
+  /* Reduced active scale */
 }
 
 /* Arrows */
@@ -199,10 +197,6 @@
 }
 
 @media (max-width: 600px) {
-  .hero__slider-container {
-    width: calc(100vw - 1.5rem);
-    height: calc(100vh - 80px - 1.5rem);
-  }
 
   .hero__arrow--prev {
     left: 0.5rem;

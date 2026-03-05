@@ -2,25 +2,65 @@
   position: relative;
   width: 100%;
   background-color: var(--sand);
-  /* The height is set inline to N * 100vh */
+  padding: var(--spacing-section) 0;
 }
 
 .timeline-sticky-wrap {
-  position: sticky;
-  top: 0;
-  height: 100vh;
   width: 100%;
-  overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding-top: var(--spacing-section);
 }
 
 .timeline__head {
-  padding: 0 5%;
+  padding: 0 5vw;
   margin-bottom: var(--spacing-block);
   flex-shrink: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.timeline__controls {
+  display: none;
+  /* Just in case */
+}
+
+.timeline-track-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.timeline__arrow-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--green-bg);
+  color: var(--off-white, #fff);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.3s;
+  z-index: 10;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.timeline__arrow-btn:hover {
+  transform: translateY(-50%) scale(1.05);
+  background: var(--green-deep);
+}
+
+.timeline__arrow-btn--left {
+  left: 2vw;
+}
+
+.timeline__arrow-btn--right {
+  right: 2vw;
 }
 
 .timeline__hint {
@@ -42,13 +82,34 @@
 
 .timeline-track {
   display: flex;
-  align-items: center;
+  align-items: stretch;
   gap: 48px;
-  padding: 0 5vw;
-  width: max-content; /* Ensure the track is as wide as its contents */
-  will-change: transform;
-  transition: transform 0.6s cubic-bezier(0.22, 0.9, 0.3, 1);
-  /* Translate inline via React */
+  padding: 2rem 5vw;
+  width: 100%;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  /* Hide scrollbar for a cleaner look */
+  scrollbar-width: none;
+  /* Firefox */
+  -ms-overflow-style: none;
+  /* IE and Edge */
+}
+
+.timeline-track::-webkit-scrollbar {
+  display: none;
+  /* Chrome, Safari and Opera */
+}
+
+.timeline-track.is-dragging {
+  scroll-behavior: auto;
+  scroll-snap-type: none;
+  cursor: grabbing;
+}
+
+.timeline-track.is-dragging>* {
+  pointer-events: none;
 }
 
 .timeline-card--closing {
@@ -60,9 +121,7 @@
   box-shadow: none;
   width: 30vw;
   min-width: 250px;
-  opacity: 1; /* Override card default */
-  transform: none; /* Override card default */
-  transition: opacity 0.5s ease;
+  scroll-snap-align: center;
 }
 
 .timeline-card--closing.fade-out {
