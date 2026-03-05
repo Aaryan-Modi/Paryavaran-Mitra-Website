@@ -4,40 +4,34 @@ import "./TimelineTrack.css";
 
 const milestones = [
   {
+    year: "1989",
+    title: "GFL Pollution Crisis",
+    description:
+      "Gujarat Fluorochemicals Ltd. released excessive fluoride in Ranjitnagar, Panchmahal district, damaging crops and contaminating groundwater, threatening the livelihood of local villagers.",
+  },
+  {
+    year: "1995",
+    title: "Public Interest Litigation",
+    description:
+      "The marginalized communities approached the Gujarat High Court with a PIL (SCA 5280/1995) seeking justice against the environmental damage.",
+  },
+  {
     year: "1997",
-    title: "Founded in Pune",
+    title: "Birth of Paryavaran Mitra",
     description:
-      "Paryavaran Mitra began as a two-person initiative focused on environmental curriculum for municipal schools.",
+      "In light of the deprivation of their right to healthy living, Paryavaran Mitra was born to provide scientific, legal, and organizational support to defend the rights of the affected villagers.",
   },
   {
-    year: "2002",
-    title: "First State Partnership",
+    year: "2001",
+    title: "An Independent Entity",
     description:
-      "Formal collaboration with the Maharashtra education board. Programs reached 80 schools in the first year.",
+      "Paryavaran Mitra became an independent entity, carrying forward its mission of systematically working towards environmental issues, supporting legal actions, and raising public awareness.",
   },
   {
-    year: "2008",
-    title: "Community Outreach Expands",
+    year: "2015",
+    title: "Autonomous Trust",
     description:
-      "Work extended beyond classrooms into rural communities. Launched the first village watershed education program.",
-  },
-  {
-    year: "2013",
-    title: "Research Wing Established",
-    description:
-      "A dedicated research and policy team formed, publishing findings that informed state environmental syllabi.",
-  },
-  {
-    year: "2018",
-    title: "National Recognition",
-    description:
-      "Received the National Environment Award. Programs now active across 12 states, 320 partner schools.",
-  },
-  {
-    year: "2024",
-    title: "Still Here. Still Learning.",
-    description:
-      "Continuing quiet, consistent work — with schools, communities, and policy spaces across India.",
+      "The organization became a fully autonomous trust (Regd no. E/20934/Ahmedabad) with its own governance and financial structures to further a movement for environmental justice in Gujarat.",
   },
 ];
 

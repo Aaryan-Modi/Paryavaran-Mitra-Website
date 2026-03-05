@@ -1,0 +1,133 @@
+.contribute-page {
+    padding-top: 80px;
+    min-height: 100vh;
+    background-color: var(--off-white);
+}
+
+.contribute-container {
+    max-width: var(--container-max-width, 1200px);
+    margin: 0 auto;
+    padding: 0 var(--container-padding, 5%);
+}
+
+.contribute-hero {
+    padding: 4rem 0;
+    background-color: var(--green-deep);
+    color: var(--off-white);
+    text-align: center;
+}
+
+.contribute-title {
+    font-family: var(--font-serif);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    margin-bottom: 1rem;
+}
+
+.contribute-subtitle {
+    font-family: var(--font-sans);
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+.contribute-section {
+    padding: 5rem 0;
+}
+
+.contribute-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+}
+
+@media (min-width: 900px) {
+    .contribute-grid {
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+    }
+}
+
+.contribute-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 3rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    height: 100%;
+}
+
+.contribute-card h2 {
+    font-family: var(--font-serif);
+    font-size: 2.2rem;
+    color: var(--green-deep);
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid var(--green-pale);
+    padding-bottom: 0.5rem;
+}
+
+.contribute-text {
+    font-family: var(--font-sans);
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: var(--text-dark);
+    margin-bottom: 2rem;
+}
+
+.contribute-list {
+    list-style-type: none;
+    padding: 0;
+    margin-bottom: 2rem;
+}
+
+.contribute-list li {
+    position: relative;
+    padding-left: 2rem;
+    margin-bottom: 1rem;
+    line-height: 1.6;
+}
+
+.contribute-list li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--green-soft);
+    font-weight: bold;
+}
+
+.contribute-list strong {
+    color: var(--green-deep);
+}
+
+.contribute-donate-wrap {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: var(--sand);
+    border-radius: 8px;
+    text-align: center;
+}
+
+.contribute-donate-wrap p {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+/* Internship details */
+.internship-details h3 {
+    font-family: var(--font-sans);
+    color: var(--green-deep);
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+.internship-details p {
+    color: var(--text-mid);
+    line-height: 1.6;
+}
+
+.internship-details a {
+    color: var(--green-soft);
+    text-decoration: underline;
+}
+
+.internship-details a:hover {
+    color: var(--green-deep);
+}

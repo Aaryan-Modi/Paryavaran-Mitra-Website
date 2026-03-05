@@ -2,6 +2,7 @@ import Hero from "../components/Hero/Hero";
 import ImpactNumbers from "../components/ImpactNumbers/ImpactNumbers";
 import TimelineTrack from "../components/Timeline/TimelineTrack";
 import Work from "../components/Work/Work";
+import Projects from "../components/Projects/Projects";
 import WhyNow from "../components/WhyNow/WhyNow";
 
 export default function Home() {
@@ -9,7 +10,10 @@ export default function Home() {
     <main>
       <Hero />
       <ImpactNumbers />
+      <WhyNow />
       <TimelineTrack />
+      <Work />
+      <Projects />
     </main>
   );
 }
