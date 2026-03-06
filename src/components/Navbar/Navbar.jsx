@@ -42,11 +42,9 @@ export default function Navbar() {
         >
           About Us
         </NavLink>
-        <NavLink
-          to="/contribute"
-          className={({ isActive }) =>
-            isActive ? "navbar__link active" : "navbar__link"
-          }
+        <NavLink 
+          to="/contribute" 
+          className={({ isActive }) => isActive ? "active-link" : ""}
         >
           Contribute
         </NavLink>

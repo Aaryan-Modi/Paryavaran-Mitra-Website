@@ -1,6 +1,8 @@
 /* ===================== PARYAVARAN MITRA — GLOBAL STYLES ===================== */
 
 /* CSS Custom Properties */
+
+@import "tailwindcss";
 :root {
   --green-deep: #3a5a40;
   --green-mid: #588157;
