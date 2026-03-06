@@ -63,18 +63,27 @@ const Contribute = () => {
           </div>
         </div>
 
-        {isJoinMenuOpen && (
-          <div className="modal-overlay-blur">
-            <button onClick={() => setIsJoinMenuOpen(false)} className="close-modal-outside"><X size={32} strokeWidth={3} /></button>
-            <div className="modal-container-floating">
-              <div className="modal-top-recruitment">
-                <div className="recruitment-flex-row">
-                  <button onClick={() => setActiveTab('full-time')} className={`recruit-option-btn ft ${activeTab === 'full-time' ? 'active' : ''}`}><Briefcase size={18} /> Full-Time</button>
-                  <button onClick={() => setActiveTab('part-time')} className={`recruit-option-btn pt ${activeTab === 'part-time' ? 'active' : ''}`}><Clock size={18} /> Part-Time</button>
-                  <button onClick={() => setActiveTab('intern')} className={`recruit-option-btn it ${activeTab === 'intern' ? 'active' : ''}`}><GraduationCap size={18} /> Intern</button>
-                </div>
-              </div>
+                    {isJoinMenuOpen && (
+              <div className="modal-overlay-blur">
+                <div className="modal-container-floating">
+                  {/* Moved inside the container for perfect alignment */}
+                  <button onClick={() => setIsJoinMenuOpen(false)} className="close-modal-outside">
+                    <X size={24} strokeWidth={2.5} />
+                  </button>
 
+                  <div className="modal-top-recruitment">
+                    <div className="recruitment-flex-row">
+                      <button onClick={() => setActiveTab('full-time')} className={`recruit-option-btn ft ${activeTab === 'full-time' ? 'active' : ''}`}>
+                        <Briefcase size={18} /> Full-Time
+                      </button>
+                      <button onClick={() => setActiveTab('part-time')} className={`recruit-option-btn pt ${activeTab === 'part-time' ? 'active' : ''}`}>
+                        <Clock size={18} /> Part-Time
+                      </button>
+                      <button onClick={() => setActiveTab('intern')} className={`recruit-option-btn it ${activeTab === 'intern' ? 'active' : ''}`}>
+                        <GraduationCap size={18} /> Intern
+                      </button>
+                    </div>
+              </div>
               <div className="modal-lower-grid">
                 <div className="editorial-layout">
                   <div className="editorial-text">
