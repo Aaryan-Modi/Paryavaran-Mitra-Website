@@ -1,35 +1,54 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
-// Ensure ChevronLeft and ChevronRight are imported here!
-import { Heart, Users, ArrowRight, X, Quote, Briefcase, Clock, GraduationCap, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { 
+  Heart, Users, ArrowRight, X, Quote, Briefcase, 
+  Clock, GraduationCap, ChevronLeft, ChevronRight 
+} from 'lucide-react';
 import './Contribute.css';
 
 const Contribute = () => {
+  const navigate = useNavigate();
+  
   const [isJoinMenuOpen, setIsJoinMenuOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState('full-time');
+  const [currentIdx, setCurrentIdx] = useState(0);
   const [currentSlide, setCurrentSlide] = useState(0);
-
-  const testimonials = [
-    { name: "Aarav Sharma", role: "Ex-Intern", quote: "A life-changing experience.", image: "/work-community.jpg" },
-    { name: "Sanya Gupta", role: "Full-time Member", quote: "Impactful and rewarding.", image: "/work-research.jpg" },
-    { name: "Rahul Verma", role: "Intern", quote: "Learned so much about nature.", image: "/work-education.jpg" }
-  ];
 
   const gcImages = ["/hero1.png", "/hero2.png", "/hero3.png"];
 
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % gcImages.length);
-    }, 3000);
-    return () => clearInterval(timer);
-  }, []);
+  // --- DATA MAPPING ---
+  const staffData = {
+    'full-time': [
+      { id: "ananya-iyer", name: "Ananya Iyer", tag: "Staff Experience", quote: "Impact isn't just a goal; it's our daily culture.", shortExp: "Joining as a Senior Researcher 4 years ago, I've seen our projects grow from workshops to state-wide policy changes...", image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800" },
+      { id: "vikram-mehta", name: "Vikram Mehta", tag: "Staff Experience", quote: "We don't just work; we restore.", shortExp: "Managing the rural reforestation wing has been a rewarding journey. Seeing dry patches turn green is a feeling words can't describe...", image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=800" }
+    ],
+    'part-time': [
+      { id: "rohit-sharma", name: "Rohit Sharma", tag: "Expert Consultant", quote: "Balance is the key to sustainable living.", shortExp: "As a part-time urban planner, I help the NGO integrate green pockets into smart city designs without leaving my day job...", image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800" },
+      { id: "priya-das", name: "Priya Das", tag: "Community Liaison", quote: "Every weekend is an opportunity to heal the earth.", shortExp: "I lead community drives every Saturday. It’s amazing how much a group of dedicated part-timers can achieve in just a few hours...", image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800" }
+    ],
+    'intern': [
+      { id: "sneha-kapoor", name: "Sneha Kapoor", tag: "Student Intern", quote: "This internship changed my career path.", shortExp: "I came here for a certificate but stayed for the cause. Learning about grassroots conservation has been eye-opening...", image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=800" },
+      { id: "arjun-v", name: "Arjun V", tag: "Tech Intern", quote: "Coding for a cause feels different.", shortExp: "Helping build the digital infrastructure for tree tracking was my project. It’s great to see my code making a real-world impact...", image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800" }
+    ]
+  };
 
+  const currentList = staffData[activeTab];
+
+  // Reset index when switching tabs
+  useEffect(() => { setCurrentIdx(0); }, [activeTab]);
+
+  useEffect(() => {
+    const timer = setInterval(() => { setCurrentSlide((prev) => (prev + 1) % gcImages.length); }, 4000);
+    return () => clearInterval(timer);
+  }, [gcImages.length]);
+
+  const handleNext = () => setCurrentIdx((prev) => (prev + 1) % currentList.length);
+  const handlePrev = () => setCurrentIdx((prev) => (prev - 1 + currentList.length) % currentList.length);
   const nextSlide = () => setCurrentSlide((prev) => (prev + 1) % gcImages.length);
   const prevSlide = () => setCurrentSlide((prev) => (prev - 1 + gcImages.length) % gcImages.length);
 
   return (
     <div className="contribute-page-wrapper">
-      
-      {/* SECTION 1: HERO & JOIN NGO */}
       <section className="fullscreen-section hero-bg">
         <div className="hero-content-center">
           <h1 className="main-display-title">Contribute</h1>
@@ -38,51 +57,52 @@ const Contribute = () => {
           
           <div className="join-cta-container">
             <h2 className="cta-heading">Ready to lead the change?</h2>
-            <p className="cta-text">Whether you have hours or years to give, there's a place for you here.</p>
             <button onClick={() => setIsJoinMenuOpen(true)} className="join-us-pulse-btn">
               Join Our Team <Users size={22} />
             </button>
           </div>
         </div>
 
-        {/* MODAL POPUP */}
         {isJoinMenuOpen && (
           <div className="modal-overlay-blur">
+            <button onClick={() => setIsJoinMenuOpen(false)} className="close-modal-outside"><X size={32} strokeWidth={3} /></button>
             <div className="modal-container-floating">
-              <button onClick={() => setIsJoinMenuOpen(false)} className="close-modal-x">
-                <X size={28} />
-              </button>
-
               <div className="modal-top-recruitment">
-                <p className="recruitment-label">Choose Your Engagement</p>
                 <div className="recruitment-flex-row">
-                  <button className="recruit-option-btn"><Briefcase size={18} /> Full-Time</button>
-                  <button className="recruit-option-btn"><Clock size={18} /> Part-Time</button>
-                  <button className="recruit-option-btn"><GraduationCap size={18} /> Intern</button>
+                  <button onClick={() => setActiveTab('full-time')} className={`recruit-option-btn ft ${activeTab === 'full-time' ? 'active' : ''}`}><Briefcase size={18} /> Full-Time</button>
+                  <button onClick={() => setActiveTab('part-time')} className={`recruit-option-btn pt ${activeTab === 'part-time' ? 'active' : ''}`}><Clock size={18} /> Part-Time</button>
+                  <button onClick={() => setActiveTab('intern')} className={`recruit-option-btn it ${activeTab === 'intern' ? 'active' : ''}`}><GraduationCap size={18} /> Intern</button>
                 </div>
               </div>
 
               <div className="modal-lower-grid">
-                <div className="modal-text-content">
-                  <span className="brand-small-tag">Paryavaran Mitra</span>
-                  <h3 className="modal-impact-quote">"We don't just plant trees; we grow future leaders."</h3>
-                  <div className="quote-snippet">
-                    <Quote className="text-emerald-500" size={32} />
-                    <p>Gain hands-on experience in sustainable research, education, and advocacy.</p>
+                <div className="editorial-layout">
+                  <div className="editorial-text">
+                    <span className="experience-tag">{currentList[currentIdx].tag}</span>
+                    <h2 className="editorial-title">{currentList[currentIdx].name}</h2>
+                    <div className="editorial-quote"><Quote size={20} /><p>{currentList[currentIdx].quote}</p></div>
+                    <p className="editorial-lead">{currentList[currentIdx].shortExp}</p>
+                    <button className="view-details-btn" onClick={() => navigate(`/experience/${currentList[currentIdx].id}`)}>View Role Details <ArrowRight size={18} /></button>
                   </div>
-                </div>
 
-                <div className="modal-scroller-area">
-                  <div className="scroller-track animate-loop">
-                    {[...testimonials, ...testimonials].map((t, i) => (
-                      <div key={i} className="scroller-card">
-                        <img src={t.image} alt={t.name} />
-                        <div className="scroller-card-details">
-                          <h4>{t.name}</h4>
-                          <span className="role-tag">{t.role}</span>
-                        </div>
-                      </div>
-                    ))}
+                  <div className="editorial-visual">
+                    <div className="card-stack">
+                      {currentList.map((staff, index) => {
+                        let pos = index === currentIdx ? "active" : (index === (currentIdx + 1) % currentList.length ? "next" : "hidden");
+                        return (
+                          <div key={staff.id} className={`stack-card ${pos}`}>
+                            <img src={staff.image} alt={staff.name} />
+                            {/* Added overlay for better contrast against bright images */}
+                            <div className="card-image-overlay"></div> 
+                            <div className="card-name-label">{staff.name}</div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                    <div className="stack-nav">
+                      <button onClick={handlePrev} className="stack-arrow"><ChevronLeft size={24} /></button>
+                      <button onClick={handleNext} className="stack-arrow"><ChevronRight size={24} /></button>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -90,7 +110,6 @@ const Contribute = () => {
           </div>
         )}
       </section>
-
       {/* SECTION 2: DONATE */}
       <section className="fullscreen-section donate-bg">
         <div className="donate-fullscreen-content">

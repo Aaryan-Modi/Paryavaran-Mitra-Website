@@ -507,13 +507,128 @@
   .gc-modern-btn { margin: 0 auto; }
 }
 
-/* --- Modal & Animations (Retained & Polished) --- */
-.modal-overlay-blur { position: fixed; inset: 0; z-index: 9999; background: rgba(0,0,0,0.85); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; }
-.modal-container-floating { background: white; width: 95%; max-width: 1100px; border-radius: 50px; overflow: hidden; position: relative; }
-.modal-top-recruitment { padding: 40px 20px; background: #f9fafb; text-align: center; border-bottom: 1px solid #eee; }
-.recruitment-flex-row { display: flex; gap: 20px; justify-content: center; margin-top: 15px; }
-.recruit-option-btn { background: #1a472a; color: white; padding: 12px 30px; border-radius: 15px; font-weight: 700; border: none; cursor: pointer; display: flex; gap: 10px; align-items: center; transition: 0.3s; }
-.recruit-option-btn:hover { background: #10b981; transform: translateY(-5px); }
+.modal-overlay-blur {
+  position: fixed; inset: 0; z-index: 9999;
+  background: rgba(0,0,0,0.85); backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: center;
+}
 
-@keyframes scroll-loop { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-.animate-loop { display: flex; gap: 20px; animation: scroll-loop 30s linear infinite; }
+.modal-container-floating {
+  background: white; width: 90%; max-width: 1150px; height: 650px;
+  border-radius: 50px; overflow: hidden; position: relative;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.5); display: flex; flex-direction: column;
+}
+
+.close-modal-outside {
+  position: absolute; top: 40px; right: 40px; background: #ff4d4d;
+  color: white; border: none; width: 50px; height: 50px; border-radius: 50%;
+  cursor: pointer; z-index: 10001; transition: all 0.3s ease;
+  display: flex; align-items: center; justify-content: center;
+}
+.close-modal-outside:hover { transform: rotate(90deg) scale(1.1); }
+
+.modal-top-recruitment { padding: 30px; background: #f9fafb; border-bottom: 1px solid #eee; }
+.recruitment-flex-row { display: flex; gap: 15px; justify-content: center; }
+
+.recruit-option-btn {
+  background: #f3f4f6; color: #1a472a; padding: 12px 30px; border-radius: 15px;
+  font-weight: 700; border: none; cursor: pointer; transition: 0.3s;
+  display: flex; align-items: center; gap: 10px;
+}
+.recruit-option-btn.active { background: #10b981; color: white; }
+
+/* --- EDITORIAL LAYOUT (The Visual Experience) --- */
+.editorial-layout { display: flex; height: 100%; padding: 40px 60px; gap: 60px; align-items: center; }
+
+.editorial-text { flex: 1.2; text-align: left; }
+.experience-tag { color: #10b981; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; font-size: 0.85rem; }
+.editorial-title { font-size: 3.5rem; font-weight: 900; color: #1a472a; margin: 10px 0; }
+
+.editorial-quote { display: flex; gap: 12px; color: #f58233; font-weight: 700; font-size: 1.2rem; margin: 20px 0; }
+.editorial-lead { color: #4b5563; font-size: 1.1rem; line-height: 1.6; margin-bottom: 30px; }
+
+.view-details-btn {
+  background: transparent; border: 2px solid #1a472a; color: #1a472a;
+  padding: 12px 30px; border-radius: 12px; font-weight: 700; cursor: pointer;
+  display: flex; align-items: center; gap: 10px; transition: 0.3s;
+}
+.view-details-btn:hover { background: #1a472a; color: white; }
+
+/* Card Stack Component */
+.editorial-visual { flex: 1; position: relative; display: flex; flex-direction: column; align-items: center; }
+
+.card-stack { position: relative; width: 300px; height: 380px; }
+.stack-card {
+  position: absolute; width: 100%; height: 100%; border-radius: 25px;
+  overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1); opacity: 0;
+}
+.stack-card img { width: 100%; height: 100%; object-fit: cover; }
+
+.stack-card.active { 
+  z-index: 3; transform: translateX(0) scale(1); opacity: 1; 
+}
+.stack-card.next { 
+  z-index: 1; transform: translateX(35px) translateY(25px) scale(0.9); 
+  opacity: 0.5; filter: grayscale(0.3);
+}
+
+.stack-nav { display: flex; gap: 20px; margin-top: 40px; }
+.stack-arrow {
+  width: 55px; height: 55px; border-radius: 50%; border: 1px solid #ddd;
+  background: white; cursor: pointer; display: flex; align-items: center;
+  justify-content: center; transition: 0.3s;
+}
+.stack-arrow:hover { background: #f58233; color: white; border-color: #f58233; }
+
+/* Coming Soon Placeholder */
+.coming-soon-tab { 
+  flex: 1; display: flex; align-items: center; justify-content: center; 
+  font-size: 1.5rem; color: #9ca3af; font-weight: 600; 
+}
+
+/* --- RESPONSIVE ADJUSTMENTS --- */
+@media (max-width: 1024px) {
+  .main-display-title { font-size: 4.5rem; }
+  .donate-main-grid, .gc-flex-container { flex-direction: column; text-align: center; }
+  .editorial-layout { flex-direction: column; padding: 30px; }
+  .editorial-text { text-align: center; }
+  .editorial-visual { height: 350px; margin-top: 20px; }
+  .card-stack { width: 240px; height: 300px; }
+}
+
+
+/* --- ADD THESE COLOR VARIANTS TO YOUR EXISTING CSS --- */
+
+/* Tab-specific Active States */
+.recruit-option-btn.ft.active { background: #10b981; color: white; } /* Emerald */
+.recruit-option-btn.pt.active { background: #0891b2; color: white; } /* Cyan/Teal */
+.recruit-option-btn.it.active { background: #8b5cf6; color: white; } /* Purple */
+
+/* Dynamic Border Color for the View Details Button based on active tab */
+.modal-container-floating:has(.ft.active) .view-details-btn { border-color: #10b981; color: #10b981; }
+.modal-container-floating:has(.pt.active) .view-details-btn { border-color: #0891b2; color: #0891b2; }
+.modal-container-floating:has(.it.active) .view-details-btn { border-color: #8b5cf6; color: #8b5cf6; }
+
+.view-details-btn:hover { background: #1a472a; color: white; border-color: #1a472a; }
+
+/* Ensure the experience tag matches the tab color */
+.modal-container-floating:has(.ft.active) .experience-tag { color: #10b981; }
+.modal-container-floating:has(.pt.active) .experience-tag { color: #0891b2; }
+.modal-container-floating:has(.it.active) .experience-tag { color: #8b5cf6; }
+
+/* Animation for switching cards */
+.stack-card.hidden {
+  opacity: 0;
+  transform: translateX(-50px) scale(0.8);
+  pointer-events: none;
+}
+
+/* Modal text responsiveness for the new data */
+.editorial-title {
+  transition: all 0.4s ease;
+}
+
+/* Ensure the CTA text in Hero looks good */
+.cta-heading { font-size: 2.2rem; font-weight: 800; margin-bottom: 10px; color: white; }
+.cta-text { font-size: 1.1rem; margin-bottom: 30px; opacity: 0.9; }
