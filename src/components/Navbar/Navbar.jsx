@@ -56,6 +56,14 @@ export default function Navbar() {
         >
           Publications
         </NavLink>
+        <NavLink
+          to="/projects"
+          className={({ isActive }) =>
+            isActive ? "navbar__link active" : "navbar__link"
+          }
+        >
+          Projects
+        </NavLink>
       </div>
       <div className="navbar__actions">
         <Link to="/donate" className="navbar__donate">
