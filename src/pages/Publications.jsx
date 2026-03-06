@@ -1,11 +1,25 @@
 import { useState, useMemo } from "react";
 import "./Publications.css";
 
-const MOCK_BOOKS = Array.from({ length: 12 }).map((_, i) => ({
-  id: `book-${i}`,
-  title: `Environmental Studies Part ${i + 1}`,
-  blurb: `A comprehensive guide covering local ecosystems, water management, and sustainable practices tailored for secondary education.`,
-  cover: `https://placehold.co/400x600/3A5A40/F0EBE1?text=Book+Cover+${i + 1}`,
+const NEW_PUBLICATIONS = [
+  { id: "pub-1", title: "Fantastic Grains: The Future of Food and Agriculture" },
+  { id: "pub-2", title: "Dariya Kinara na Udyogo ne Lagta Kayda", author: "Mahesh Pandya & Kinnari Shah" },
+  { id: "pub-3", title: "Paryavaraniy Kayda ni Saral Samjooti", author: "Paryavaran Mitra team" },
+  { id: "pub-4", title: "Pa Paryavaran no Pa Part II", author: "Prof. J. N. Joshi" },
+  { id: "pub-5", title: "Panchayat ni Paryavaran Pothi", author: "Vipin Makwana" },
+  { id: "pub-6", title: "Paryavaran Mitra na Sankalit Ansho (1998 – 2005)" },
+  { id: "pub-7", title: "Environmental Public Hearing", author: "Mahesh Pandya" },
+  { id: "pub-8", title: "Bharat ane Global Warming (Booklet)" },
+  { id: "pub-9", title: "Access to environmental justice in India (Toolkit)" },
+  { id: "pub-10", title: "સર્વસમાવેશક પુનઃપ્રાપ્તિની દિશામાં: અનૌપચારિક રિસાયકલર્સ સાથે ભાગીદારી કરવાના સામાજિક, પર્યાવરણીય અને આર્થિક લાભો" },
+  { id: "pub-11", title: "પ્લાસ્ટિક વેસ્ટ મેનેજમેન્ટ નિયમો અન્વયે સ્થાનિક સંસ્થાઓ તેમજ પ્લાસ્ટિક પ્રોડ્યુસર્સની જવાબદારીઓ" },
+];
+
+const MOCK_BOOKS = NEW_PUBLICATIONS.map((pub, i) => ({
+  id: pub.id,
+  title: pub.title,
+  blurb: pub.author ? `By ${pub.author}` : "Paryavaran Mitra Publication",
+  cover: `https://placehold.co/400x600/3A5A40/F0EBE1?text=Book+${i + 1}`,
   link: "#",
 }));
 
@@ -64,48 +78,12 @@ export default function Publications() {
           </p>
           <div className="pub-hero__intro">
             <p>
-              Paryavaran Mitra's publishing wing has been active for over two
-              decades, producing contextualized learning materials that bridge
-              the gap between complex ecological concepts and classroom reality.
-              Our books are currently used in over 300 schools.
+              Since its inception, Paryavaran Mitra has been actively engaged in
+              environmental awareness and action. We publish books sharing our experiences and insights on environmental protection and industrial pollution.
             </p>
             <p>
-              From field guides on local biodiversity to comprehensive syllabus
-              companions, our materials are designed to be tactile, accessible,
-              and deeply rooted in the Indian environmental context.
+              Our newsletter, "Paryavaran Mitra," has completed over 227 issues, covering policy developments and key environmental concerns, continuing to receive encouraging feedback from readers globally.
             </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="pub-books">
-        <div className="pub-section-inner">
-          <h2 className="pub-section-heading">Books & Field Guides</h2>
-
-          <div
-            className="pub-books__scroll-area"
-            tabIndex="0"
-            aria-label="Books scroll area"
-          >
-            <div className="pub-books__grid">
-              {MOCK_BOOKS.map((book) => (
-                <div key={book.id} className="pub-card">
-                  <img
-                    src={book.cover}
-                    alt={`Cover for ${book.title}`}
-                    className="pub-card__img"
-                    loading="lazy"
-                  />
-                  <div className="pub-card__content">
-                    <h3 className="pub-card__title">{book.title}</h3>
-                    <p className="pub-card__blurb">{book.blurb}</p>
-                    <a href={book.link} className="pub-card__cta">
-                      Purchase
-                    </a>
-                  </div>
-                </div>
-              ))}
-            </div>
           </div>
         </div>
       </section>
@@ -129,12 +107,14 @@ export default function Publications() {
                 {latestMagazine.title}
               </h3>
               <p className="pub-mag-highlight__desc">
-                In this month's issue, we dive into the shifting rainfall
-                patterns affecting dryland agriculture in Maharashtra, and
-                explore simple water-harvesting models schools can build over
-                the summer.
+                “Paryavaran Mitra” is a bi-monthly publication dedicated to critical
+                environmental issues, policy updates, and grassroots perspectives. Each issue
+                reflects our ongoing commitment to informed dialogue and sustainable action.
               </p>
-              <button className="pub-card__cta">Read Now</button>
+              <p className="pub-mag-highlight__desc" style={{ marginTop: '0.5rem', fontStyle: 'italic', fontWeight: 'bold' }}>
+                Support this initiative with a contribution of ₹250 per copy to help us expand our outreach!
+              </p>
+              <button className="pub-card__cta">Contribute & Subscribe</button>
             </div>
           </div>
 
@@ -190,6 +170,38 @@ export default function Publications() {
                   No magazines found for this selection.
                 </p>
               )}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="pub-books">
+        <div className="pub-section-inner">
+          <h2 className="pub-section-heading">Books & Field Guides</h2>
+
+          <div
+            className="pub-books__scroll-area"
+            tabIndex="0"
+            aria-label="Books scroll area"
+          >
+            <div className="pub-books__grid">
+              {MOCK_BOOKS.map((book) => (
+                <div key={book.id} className="pub-card">
+                  <img
+                    src={book.cover}
+                    alt={`Cover for ${book.title}`}
+                    className="pub-card__img"
+                    loading="lazy"
+                  />
+                  <div className="pub-card__content">
+                    <h3 className="pub-card__title">{book.title}</h3>
+                    <p className="pub-card__blurb">{book.blurb}</p>
+                    <a href={book.link} className="pub-card__cta">
+                      Purchase
+                    </a>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </div>
