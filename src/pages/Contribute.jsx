@@ -37,6 +37,13 @@ const Contribute = () => {
   // Reset index when switching tabs
   useEffect(() => { setCurrentIdx(0); }, [activeTab]);
 
+  // 1. Ensure you use the navigate hook (you already have it at the top)
+const handleDonateClick = (amount) => {
+  // We navigate to /donate and pass the amount in the "state" 
+  // so the Donate page can read it using useLocation()
+  navigate('/donate', { state: { selectedAmount: amount } });
+};
+
   useEffect(() => {
     const timer = setInterval(() => { setCurrentSlide((prev) => (prev + 1) % gcImages.length); }, 4000);
     return () => clearInterval(timer);
@@ -52,11 +59,16 @@ const Contribute = () => {
       <section className="fullscreen-section hero-bg">
         <div className="hero-content-center">
           <h1 className="main-display-title">Contribute</h1>
-          <p className="main-display-subtitle">Be the breath of fresh air the world needs.</p>
+          {/* <p className="main-display-subtitle">Be the breath of fresh air the world needs.</p> */}
           <div className="hero-accent-line"></div>
           
           <div className="join-cta-container">
-            <h2 className="cta-heading">Ready to lead the change?</h2>
+            <h2 className="cta-heading">Every small contribution can create a big impact. By supporting our organization, you become a part of a community that is dedicated to bringing positive change to society. Your contributions help us carry out important initiatives such as environmental conservation, community development, education awareness, and sustainable living.</h2>
+            <br />
+            <h2 className="cta-heading">With your support, we can expand our programs, reach more communities, and work towards building a cleaner, healthier, and more sustainable future for everyone.</h2>
+            <br />
+            <h2 className="cta-heading">Whether it is through donations, volunteering, or spreading awareness, every effort matters. Together, we can make a difference and inspire change that lasts for generations.</h2>
+
             <button onClick={() => setIsJoinMenuOpen(true)} className="join-us-pulse-btn">
               Join Our Team <Users size={22} />
             </button>
@@ -146,16 +158,19 @@ const Contribute = () => {
 
             {/* Right: Impact Cards (Visualizing the help) */}
             <div className="donate-impact-grid">
-              <div className="impact-card">
+              <div className="impact-card"
+              onClick={() => handleDonateClick(500)}>
                 <h3>₹500</h3>
                 <p>Plants 5 native saplings and ensures their care for 2 years.</p>
               </div>
-              <div className="impact-card featured">
+              <div className="impact-card featured"
+              onClick={() => handleDonateClick(2000)}>
                 <div className="best-value">Most Popular</div>
                 <h3>₹2,000</h3>
                 <p>Funds a full day of environmental workshops for 50+ students.</p>
               </div>
-              <div className="impact-card">
+              <div className="impact-card"
+              onClick={() => handleDonateClick(5000)}>
                 <h3>₹5,000</h3>
                 <p>Supports a community-led rainwater harvesting project.</p>
               </div>
@@ -165,60 +180,68 @@ const Contribute = () => {
       </section>
       
       {/* SECTION 3: GREEN CATALYST */}
-      <section className="fullscreen-section gc-bg">
-        <div className="gc-flex-container">
-          
-          {/* LEFT SIDE: Your Glass Card */}
-          <div className="gc-card-glass">
-            <div className="gc-text-content">
-              <span className="brand-tag">YOUTH EMPOWERMENT</span>
-              <h2 className="gc-large-title">Green Catalyst</h2>
-              <div className="gc-orange-divider"></div>
-              
-              <p className="gc-main-description">
-                Our flagship youth-led movement. We transform students into environmental 
-                leaders through creative action, eco-clubs, and real-world impact.
-              </p>
+<section className="fullscreen-section gc-bg">
+  <div className="gc-flex-container">
+    
+    {/* LEFT SIDE: The Glass Card */}
+    <div className="gc-card-glass">
+      <div className="gc-text-content">
+        <span className="brand-tag">YOUTH EMPOWERMENT</span>
+        <h2 className="gc-large-title">Green Catalyst</h2>
+        <div className="gc-orange-divider"></div>
+        
+        <p className="gc-main-description">
+          Our flagship youth-led movement. We transform students into environmental 
+          leaders through creative action, eco-clubs, and real-world impact.
+        </p>
 
-              <div className="gc-stats-row">
-                <div className="gc-stat-item">
-                  <span className="stat-value">50+</span>
-                  <span className="stat-name">INSTITUTIONS</span>
-                </div>
-                <div className="gc-stat-item">
-                  <span className="stat-value">5,000+</span>
-                  <span className="stat-name">CATALYSTS</span>
-                </div>
-              </div>
-
-              <button className="gc-discover-btn">
-                Discover More <ArrowRight size={20} />
-              </button>
-            </div>
+        <div className="gc-stats-row">
+          <div className="gc-stat-item">
+            <span className="stat-value">50+</span>
+            <span className="stat-name">INSTITUTIONS</span>
           </div>
-
-          {/* RIGHT SIDE: The Images (Carousel/Stack) */}
-          <div className="gc-image-side">
-            <div className="gc-image-carousel">
-              {gcImages.map((img, idx) => (
-                <div 
-                  key={idx} 
-                  className={`carousel-card ${idx === currentSlide ? 'active' : 'hidden'}`}
-                >
-                  <img src={img} alt="Green Catalyst Activity" />
-                </div>
-              ))}
-              
-              {/* Manual Navigation Arrows */}
-              <div className="carousel-nav">
-                <button onClick={prevSlide} className="nav-arrow"><ChevronLeft size={24} /></button>
-                <button onClick={nextSlide} className="nav-arrow"><ChevronRight size={24} /></button>
-              </div>
-            </div>
+          <div className="gc-stat-item">
+            <span className="stat-value">5,000+</span>
+            <span className="stat-name">CATALYSTS</span>
           </div>
-
         </div>
-      </section>
+
+        <button className="gc-discover-btn">
+          Discover More <ArrowRight size={20} />
+        </button>
+      </div>
+    </div>
+
+    {/* RIGHT SIDE: The Editorial Image Stack (Same as Join Team Modal) */}
+    <div className="gc-image-side">
+      <div className="gc-editorial-visual">
+        <div className="card-stack">
+          {gcImages.map((img, index) => {
+            // Logic: Is it the current slide, the next one peeking, or hidden?
+            let pos = index === currentSlide ? "active" : (index === (currentSlide + 1) % gcImages.length ? "next" : "hidden");
+            return (
+              <div key={index} className={`stack-card ${pos}`}>
+                <img src={img} alt={`Green Catalyst ${index}`} />
+                <div className="card-image-overlay"></div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Navigation Arrows positioned like the Modal */}
+        <div className="stack-nav">
+          <button onClick={prevSlide} className="stack-arrow">
+            <ChevronLeft size={24} />
+          </button>
+          <button onClick={nextSlide} className="stack-arrow">
+            <ChevronRight size={24} />
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
     </div>
   );
 };
