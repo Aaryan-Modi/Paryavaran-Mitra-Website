@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import ThrustTOC from "../../components/ThrustTOC/ThrustTOC";
 import PolicyTimeline from "../../components/PolicyTimeline/PolicyTimeline";
-import ProcessFlow from "../../components/ProcessFlow/ProcessFlow";
 import ContextBox from "../../components/ContextBox/ContextBox";
 import { Link } from "react-router-dom";
 import "./ThrustAreas.css";
@@ -27,37 +26,12 @@ export default function ThrustAreas() {
     {
       year: "1997",
       title: "Public Hearing Introduced",
-      description:
-        "Public hearings became mandatory for specific 29 categories of industries.",
+      description: "Public hearings made mandatory.",
     },
     {
       year: "2006",
       title: "Revised EIA Notification",
-      description:
-        "Decentralized clearance process into Category A (Central) and Category B (State).",
-    },
-  ];
-
-  const ephProcess = [
-    {
-      title: "Review of Draft EIA",
-      description:
-        "Analyzing the Environmental Impact Assessment report in local languages.",
-    },
-    {
-      title: "Community Mobilization",
-      description:
-        "Informing affected locals about the upcoming hearing date and venue.",
-    },
-    {
-      title: "Public Hearing Participation",
-      description:
-        "Assisting locals in presenting their socio-economic and environmental concerns.",
-    },
-    {
-      title: "Post-Hearing Follow Up",
-      description:
-        "Filing objections if procedures were violated and tracking the final clearance conditions.",
+      description: "Decentralized environmental clearance process.",
     },
   ];
 
@@ -78,120 +52,105 @@ export default function ThrustAreas() {
 
   return (
     <main className="thrust-page">
-      <header className="thrust-page__header">
-        <div className="thrust-page__container">
-          <Link to="/about" className="thrust-page__back">
-            &larr; Back to About
-          </Link>
-          <h1 className="thrust-page__title">Thrust Areas</h1>
-          <p className="thrust-page__lead">
-            Our comprehensive approach to ensuring environmental justice through
-            grassroots mobilization, legal action, and policy advocacy.
-          </p>
-        </div>
-      </header>
-
       <section className="thrust-content">
         <div className="thrust-content__layout">
+          {/* LEFT PANEL */}
           <aside className="thrust-content__left">
             <ThrustTOC sections={sections} activeId={activeSection} />
           </aside>
 
+          {/* CENTER PANEL */}
           <div className="thrust-content__center">
+            <header className="thrust-page__header-inline">
+              <h1 className="thrust-page__title">Our Thrust Areas</h1>
+            </header>
+
             <article id="eph" className="thrust-article">
-              <h2>Environmental Public Hearings (EPH)</h2>
+              <h2>Environmental Public Hearings</h2>
               <p>
-                Since 1997, Paryavaran Mitra has actively monitored over 939
-                Environmental Public Hearings (EPH) across Gujarat. We view the
-                EPH not merely as a procedural hurdle, but as a critical
-                democratic space where affected communities can voice their
-                concerns regarding proposed industrial projects.
+                Since 1997 Paryavaran Mitra has monitored more than 939
+                Environmental Public Hearings across Gujarat.
+              </p>
+              <p>
+                Environmental Public Hearings are democratic spaces where
+                communities can raise concerns regarding industrial projects
+                before environmental clearance.
               </p>
 
-              <h3>EIA Regulatory Timeline</h3>
+              <h3 className="thrust-article__sub">EIA Regulatory Timeline</h3>
               <PolicyTimeline events={timelineEvents} />
-
-              <h3>Our Intervention Process</h3>
-              <ProcessFlow steps={ephProcess} />
-
-              <Link to="/projects/eph" className="thrust-article__cta">
-                Read full EPH programme &rarr;
-              </Link>
             </article>
 
             <article id="awareness" className="thrust-article">
-              <h2>Awareness and Environmental Education</h2>
+              <h2>Awareness & Environmental Education</h2>
               <p>
-                We conduct eco-camps, seminars, and distribution campaigns to
-                sensitize students, women, and local leaders about climate
-                change, biodiversity, and local environmental issues. Over
-                50,000 students and citizens have participated in our awareness
-                drives.
+                Programs that promote environmental awareness among youth and
+                communities.
               </p>
+              <ul>
+                <li>eco-clubs</li>
+                <li>workshops</li>
+                <li>school environmental education programs</li>
+              </ul>
             </article>
 
             <article id="advocacy" className="thrust-article">
-              <h2>Advocacy and Enviro-legal Interventions</h2>
-              <p>
-                We believe in a rights-based approach. Our team files Public
-                Interest Litigations (PILs) and applications in the National
-                Green Tribunal (NGT) and High Courts when local environments or
-                livelihoods are threatened by poorly planned industrial
-                activities or negligence.
-              </p>
-              <Link to="/projects/advocacy" className="thrust-article__cta">
-                View legal case studies &rarr;
-              </Link>
+              <h2>Advocacy & Enviro-legal Interventions</h2>
+              <p>Key activities include:</p>
+              <ul>
+                <li>policy advocacy</li>
+                <li>environmental litigation</li>
+                <li>supporting community legal actions</li>
+              </ul>
             </article>
 
             <article id="training" className="thrust-article">
-              <h2>Training and Capacity Building</h2>
-              <p>
-                Knowledge is power. We train civil society organizations,
-                paralegal volunteers, and local panchayat members on
-                environmental laws (e.g., EIA Notification 2006, Forest Rights
-                Act) enabling them to audit industrial activities in their own
-                regions.
-              </p>
+              <h2>Training & Capacity Building</h2>
+              <p>Programs that strengthen local governance. Examples:</p>
+              <ul>
+                <li>community leadership training</li>
+                <li>environmental monitoring workshops</li>
+                <li>policy literacy training</li>
+              </ul>
             </article>
 
             <article id="networking" className="thrust-article">
-              <h2>Networking and Information Dissemination</h2>
-              <p>
-                We publish "Paryavaran Mitra", a Gujarati bi-monthly magazine,
-                keeping thousands informed on regional environmental issues,
-                policy updates, and grassroots struggles. We collaborate
-                actively with national networks like the National Alliance of
-                People’s Movements (NAPM).
-              </p>
+              <h2>Networking & Information</h2>
+              <p>Our core role involves:</p>
+              <ul>
+                <li>connecting grassroots groups</li>
+                <li>sharing environmental information</li>
+                <li>supporting collaborative campaigns</li>
+              </ul>
             </article>
 
             <article id="international" className="thrust-article">
               <h2>International Participation</h2>
-              <p>
-                As an observer to the UNEP and UNFCCC, and with ECOSOC
-                consultative status, we carry grassroots voices to global
-                climate platforms like the COP meetings, ensuring that
-                international agreements reflect local realities and climate
-                justice principles.
-              </p>
+              <ul className="thrust-article__international-list">
+                <li>Observer organization to UNEP</li>
+                <li>Observer organization to UNFCCC</li>
+                <li>Special consultative status with ECOSOC since 2018</li>
+                <li>Participation in global climate negotiations</li>
+              </ul>
             </article>
           </div>
 
+          {/* RIGHT PANEL */}
           <aside className="thrust-content__right">
-            <ContextBox title="The Institutional Space">
+            <ContextBox title="Institutional Space">
               <p>
-                Public hearings remain one of the few institutional spaces in
-                India where marginalized communities can legally challenge or
-                demand modifications to major development projects before they
-                break ground.
+                Public hearings provide one of the few institutional spaces
+                where marginalized communities can legally question industrial
+                development projects.
               </p>
             </ContextBox>
 
             <ContextBox title="Legal Empowerment">
               <p>
-                Over 80% of environmental violations go unreported due to lack
-                of legal knowledge. Our paralegal training bridges this gap.
+                Environmental violations often go unreported because communities
+                lack legal knowledge. Paryavaran Mitra trains local
+                representatives and paralegal volunteers to participate
+                effectively in hearings.
               </p>
             </ContextBox>
           </aside>

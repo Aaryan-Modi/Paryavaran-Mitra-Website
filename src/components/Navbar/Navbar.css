@@ -3,7 +3,8 @@
   top: 0;
   left: 0;
   width: 100%;
-  padding: 0.6rem 3rem;
+  height: 72px; /* strict requirement */
+  padding: 0 3rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -18,7 +19,6 @@
 .navbar--scrolled {
   background-color: var(--off-white);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-  padding: 0.45rem 3rem;
   border-bottom: 1px solid rgba(0, 0, 0, 0.05);
 }
 
@@ -28,7 +28,6 @@
   gap: 1rem;
   font-family: var(--font-serif);
   font-size: 1.4rem;
-  /* reduced from 1.6 */
   font-weight: 600;
   color: var(--green-deep);
   cursor: pointer;
@@ -38,93 +37,60 @@
 
 .navbar__logo {
   height: 48px;
-  /* reduced from 60px */
   width: auto;
   border-radius: 50%;
-  transition: height 0.3s ease;
+  transition: transform 0.3s ease;
 }
 
 .navbar--scrolled .navbar__logo {
-  height: 40px;
+  transform: scale(0.9);
 }
 
 .navbar__links {
   display: flex;
-  gap: 2rem;
+  gap: 0.5rem; /* tight gap for layout, links have padding */
 }
 
 .navbar__link {
   background: transparent;
-  border: none;
+  border: 1px solid transparent;
   color: var(--text-mid);
   font-size: 0.95rem;
   font-family: inherit;
   font-weight: 500;
   cursor: pointer;
-  transition: color 0.3s ease;
+  transition: all 0.3s ease;
   text-decoration: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
 }
 
-.navbar__link:hover,
+.navbar__link:hover {
+  color: var(--green-deep);
+  background-color: rgba(47, 107, 62, 0.05);
+}
+
 .navbar__link.active {
   color: var(--green-deep);
+  background-color: rgba(47, 107, 62, 0.08);
+  border: 1px solid rgba(47, 107, 62, 0.15); /* light rounded outline */
 }
 
-.navbar__breadcrumb {
-  display: flex;
+.navbar__link-content {
+  display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  color: var(--text-mid);
-  font-size: 0.95rem;
-  font-weight: 500;
+  gap: 6px;
+  white-space: nowrap;
 }
 
-.navbar__breadcrumb-title {
-  border: 1px solid var(--green-soft);
-  border-radius: 8px;
-  padding: 0.2rem 0.6rem;
-  color: var(--green-deep);
-  background: rgba(255, 255, 255, 0.5);
+.dropdown-icon {
+  transition: transform 0.3s ease;
+  margin-top: 2px;
 }
 
-.navbar__actions {
-  display: flex;
-}
-
-.navbar__donate {
-  background: var(--primary-donate, #2e6b42);
-  color: var(--off-white);
-  border: none;
-  padding: 0.5rem 1.25rem;
-  border-radius: 4px;
-  font-family: var(--font-sans);
-  font-weight: 600;
-  font-size: 0.9rem;
-  cursor: pointer;
-  text-decoration: none;
-  transition:
-    opacity 0.3s ease,
-    transform 0.2s ease;
-}
-
-.navbar__donate:hover {
-  opacity: 0.9;
-  transform: translateY(-1px);
-}
-
-@media (max-width: 768px) {
-  .navbar {
-    padding: 1rem 1.5rem;
-    flex-wrap: wrap;
-    gap: 1rem;
-  }
-
-  .navbar__links {
-    order: 3;
-    width: 100%;
-    justify-content: space-between;
-    gap: 1rem;
-  }
+.navbar__item-with-dropdown:hover .dropdown-icon {
+  transform: rotate(180deg);
+  color: var(--accent-orange, #f08a3c);
 }
 
 .navbar__item-with-dropdown {
@@ -140,8 +106,8 @@
   background: white;
   min-width: 200px;
   box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
-  border-radius: 12px;
-  padding: 10px 0;
+  border-radius: 8px;
+  padding: 8px 0;
   display: flex;
   flex-direction: column;
   opacity: 0;
@@ -157,33 +123,97 @@
 }
 
 .navbar__dropdown a {
-  padding: 12px 20px;
-  color: #1a472a;
+  padding: 10px 16px;
+  color: var(--text-dark);
   text-decoration: none;
-  font-weight: 600;
+  font-weight: 500;
   font-size: 0.9rem;
   transition: 0.2s;
 }
 
 .navbar__dropdown a:hover {
-  background: #f1f5f9;
-  color: #f58233;
+  background: rgba(47, 107, 62, 0.05);
+  color: var(--green-deep);
 }
-.navbar__link-content {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px; /* Space between text and arrow */
-  white-space: nowrap; /* Forces them to stay on one line */
+
+.navbar__actions {
+  display: flex;
 }
-.dropdown-icon {
-  transition: transform 0.3s ease;
-  margin-top: 2px; /* Fine-tune vertical centering if needed */
+
+.navbar__donate {
+  background: var(--primary-donate, #2e6b42);
+  color: var(--off-white);
+  border: none;
+  padding: 0.6rem 1.4rem;
+  border-radius: 6px;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    opacity 0.3s ease,
+    transform 0.2s ease;
 }
-.navbar__item-with-dropdown:hover .dropdown-icon {
-  transform: rotate(180deg);
-  color: #f58233; /* Brand orange */
+
+.navbar__donate:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
 }
-.navbar__item-with-dropdown {
+
+/* Breadcrumbs (outside navbar) */
+.navbar-breadcrumb-bar {
+  position: fixed;
+  top: 72px; /* right below navbar */
+  left: 0;
+  width: 100%;
+  background-color: var(--off-white);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  padding: 0.6rem 3rem;
+  z-index: 999; /* slightly below navbar */
+  transition: all 0.3s ease;
+}
+
+.navbar-breadcrumb-container {
+  max-width: var(--container-max-width);
+  margin: 0 auto;
   display: flex;
   align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+}
+
+.breadcrumb-link {
+  color: var(--text-light);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.breadcrumb-link:hover {
+  color: var(--green-deep);
+}
+
+.breadcrumb-separator {
+  color: var(--text-faint);
+}
+
+.breadcrumb-current {
+  color: var(--green-deep);
+  font-weight: 500;
+}
+
+@media (max-width: 900px) {
+  .navbar__links {
+    display: none; /* In a real app we need a hamburger here */
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0 1.5rem;
+  }
+  .navbar-breadcrumb-bar {
+    padding: 0.6rem 1.5rem;
+  }
 }

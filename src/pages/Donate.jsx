@@ -1,84 +1,166 @@
 import { useState, useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import DonationCard from "../components/donate/DonationCard";
-import EventDonation from "../components/donate/EventDonation";
 import "./Donate.css";
 
-const initialTiers = [
-  { amount: 1000, title: "Chota packet, bada dhamaka" },
-  { amount: 10000, title: "Begani shaadi mein Abdullah deewana" },
-  { amount: 100000, title: "Zindagi ke saath bhi, zindagi ke baad bhi" },
-  { amount: "Custom", title: "Sabka saath, sabka vikas" },
+const impactTiers = [
+  {
+    amount: 500,
+    title: "Plant & Maintain",
+    desc: "Plant and maintain 5 native saplings",
+    icon: "🌱",
+  },
+  {
+    amount: 2000,
+    title: "Environmental Education",
+    desc: "Fund an environmental workshop for 50 students",
+    icon: "📚",
+  },
+  {
+    amount: 5000,
+    title: "Water Conservation",
+    desc: "Support community rainwater harvesting initiative",
+    icon: "💧",
+  },
 ];
 
 export default function Donate() {
   const location = useLocation();
-  const [donationTiers, setDonationTiers] = useState(initialTiers);
-  const [autoOpenAmount, setAutoOpenAmount] = useState(null);
+  const [selectedAmount, setSelectedAmount] = useState(null);
+  const [customAmount, setCustomAmount] = useState("");
 
   useEffect(() => {
     const incomingAmount = location.state?.selectedAmount;
-
     if (incomingAmount) {
-      // Store the amount that needs to trigger the pop-up
-      setAutoOpenAmount(incomingAmount);
-
-      const isExistingTier = initialTiers.some(tier => tier.amount === incomingAmount);
-
-      if (!isExistingTier) {
-        const customSelection = {
-          amount: incomingAmount,
-          title: "Your Selected Contribution",
-          isSpecial: true 
-        };
-        setDonationTiers([customSelection, ...initialTiers]);
+      if (impactTiers.some((t) => t.amount === incomingAmount)) {
+        setSelectedAmount(incomingAmount);
+      } else {
+        setCustomAmount(incomingAmount.toString());
+        setSelectedAmount("custom");
       }
+
+      // Scroll to custom form if custom amount
+      setTimeout(() => {
+        document
+          .getElementById("donate-form")
+          ?.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 300);
     }
   }, [location.state]);
+
+  const handleImpactClick = (amount) => {
+    setSelectedAmount(amount);
+    setCustomAmount("");
+    document
+      .getElementById("donate-form")
+      ?.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
+
+  const currentDonationVal =
+    selectedAmount === "custom" ? customAmount : selectedAmount;
 
   return (
     <main className="donate-page">
       <section className="donate-hero">
         <div className="donate-hero__inner">
-          <h1 className="donate-hero__title">Make a Contribution</h1>
+          <h1 className="donate-hero__title">Support Environmental Justice</h1>
           <p className="donate-hero__subtitle">
-            "The earth is what we all have in common." — Wendell Berry
+            “The earth is what we all have in common.” — Wendell Berry
           </p>
         </div>
       </section>
 
-      <section className="donate-section">
-        <div className="donate-section__inner">
-          <h2 className="donate-section__heading">Direct Donations</h2>
-          <div className="donate-grid">
-            {donationTiers.map((tier, idx) => (
-              <DonationCard 
-                key={idx} 
-                tier={tier} 
-                // CRITICAL: Pass the instruction to open the modal
-                shouldAutoOpen={tier.amount === autoOpenAmount}
-              />
+      <section className="donate-impact-section">
+        <div className="donate-container">
+          <div className="donate-impact-header">
+            <h2>Select Your Impact</h2>
+            <p>Choose how your contribution will fuel grassroots change.</p>
+          </div>
+          <div className="impact-cards-grid">
+            {impactTiers.map((tier) => (
+              <button
+                key={tier.amount}
+                className={`impact-donate-card ${selectedAmount === tier.amount ? "active" : ""}`}
+                onClick={() => handleImpactClick(tier.amount)}
+              >
+                <div className="impact-icon">{tier.icon}</div>
+                <h3 className="impact-price">
+                  ₹{tier.amount.toLocaleString()}
+                </h3>
+                <h4 className="impact-title">{tier.title}</h4>
+                <p className="impact-desc">{tier.desc}</p>
+              </button>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="donate-section donate-section--events">
-        <div className="donate-section__inner">
-          <h2 className="donate-section__heading">Support Upcoming Events</h2>
-          <div className="donate-events-list">
-            <EventDonation
-              title="Annual Tree Plantation Drive"
-              date="Pune, June 5th 2026"
-              description="Help us plant 5000 native saplings in degraded peri-urban areas around Pune."
-              eventId="evt-tree-run"
-            />
-            <EventDonation
-              title="School Eco-Club Equipment Fund"
-              date="Maharashtra State, July 2026"
-              description="Provide water testing kits and compost bins to 50 underfunded municipal schools."
-              eventId="evt-eco-club"
-            />
+      <section className="donate-custom-section" id="donate-form">
+        <div className="donate-container max-w-narrow">
+          <div className="custom-donate-block">
+            <h2>Choose Your Contribution</h2>
+            <p className="custom-donate-text">
+              Every rupee strengthens community voices and environmental
+              protection.
+            </p>
+
+            <form
+              className="donate-form"
+              onSubmit={(e) => {
+                e.preventDefault();
+                alert("Payment Gateway Simulated");
+              }}
+            >
+              <div className="form-group amount-group">
+                <label>Custom Amount (₹)</label>
+                <input
+                  type="number"
+                  min="100"
+                  placeholder="Enter amount"
+                  value={
+                    selectedAmount === "custom"
+                      ? customAmount
+                      : selectedAmount || ""
+                  }
+                  onChange={(e) => {
+                    setSelectedAmount("custom");
+                    setCustomAmount(e.target.value);
+                  }}
+                  required
+                />
+              </div>
+
+              <div className="form-row">
+                <div className="form-group">
+                  <label>Full Name *</label>
+                  <input type="text" placeholder="Your Name" required />
+                </div>
+                <div className="form-group">
+                  <label>Phone Number *</label>
+                  <input type="tel" placeholder="Your Phone" required />
+                </div>
+              </div>
+
+              <div className="form-row">
+                <div className="form-group">
+                  <label>Email Address (Optional)</label>
+                  <input type="email" placeholder="Your Email" />
+                </div>
+              </div>
+
+              <div className="form-group">
+                <label>Postal Address (Optional, for 80G receipt)</label>
+                <textarea placeholder="Enter full address" rows={3}></textarea>
+              </div>
+
+              <button type="submit" className="donate-submit-btn">
+                Donate {currentDonationVal ? `₹${currentDonationVal}` : ""}{" "}
+                Securely
+              </button>
+
+              <p className="donate-security-text">
+                🔒 80G Tax Exempted. Secure Payment Gateway.
+              </p>
+            </form>
           </div>
         </div>
       </section>

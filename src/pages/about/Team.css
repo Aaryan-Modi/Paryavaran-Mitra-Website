@@ -1,5 +1,6 @@
 .team-page {
   background: var(--off-white);
+  padding-top: 72px; /* space for navbar */
 }
 
 .team-page__print-area {
@@ -8,12 +9,12 @@
 
 .team-page__header {
   background-color: var(--green-pale);
-  padding: 8rem var(--container-padding) 4rem;
+  padding: 6rem var(--container-padding) 4rem;
   border-bottom: 1px solid rgba(0, 0, 0, 0.05);
 }
 
 .team-page__container {
-  max-width: 900px;
+  max-width: 1300px;
   margin: 0 auto;
 }
 
@@ -42,131 +43,112 @@
   font-size: 1.2rem;
   color: var(--text-dark);
   line-height: 1.7;
-  max-width: 65ch;
-  margin-bottom: 3rem;
-}
-
-.team-stats {
-  display: flex;
-  gap: 2rem;
-  flex-wrap: wrap;
-}
-
-.team-stats__badge {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  background: rgba(255, 255, 255, 0.5);
-  padding: 0.5rem 1rem;
-  border-radius: 8px;
-  border: 1px solid var(--green-soft);
-}
-
-.team-stats__num {
-  font-family: var(--font-serif);
-  font-size: 2rem;
-  color: var(--green-deep);
-  font-variant-numeric: tabular-nums;
-  line-height: 1;
-}
-
-.team-stats__text {
-  font-size: 0.95rem;
-  color: var(--text-mid);
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  max-width: 80px;
-  line-height: 1.2;
+  max-width: 700px;
 }
 
 .team-content {
-  padding: var(--spacing-section) var(--container-padding);
+  padding: 60px var(--container-padding);
 }
 
-.team-governance {
-  margin-bottom: var(--spacing-section);
-  padding-bottom: var(--spacing-block);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+.team-section {
+  padding: 2rem 0;
+}
+
+.team-divider {
+  border: 0;
+  height: 1px;
+  background-color: var(--green-soft);
+  opacity: 0.3;
+  margin: 3rem 0;
+}
+
+.team-section__title {
+  font-family: var(--font-serif);
+  font-size: 2.2rem;
+  color: var(--green-deep);
+  margin-bottom: 2rem;
 }
 
 .team-governance__header {
   display: flex;
   justify-content: space-between;
-  align-items: flex-end;
+  align-items: center;
   margin-bottom: 2rem;
   flex-wrap: wrap;
   gap: 1rem;
 }
 
-.team-governance__title {
-  font-family: var(--font-serif);
-  font-size: 2rem;
-  color: var(--green-deep);
-}
-
 .team-governance__print {
+  display: inline-block;
   color: var(--primary-donate);
+  background: transparent;
+  border: 1px solid var(--primary-donate);
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
   font-weight: 600;
   font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s;
 }
 
-.team-governance__print:hover,
-.team-governance__print:focus-visible {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+.team-governance__print:hover {
+  background: rgba(240, 138, 60, 0.1);
 }
 
+/* Grids for trustees strictly 3 -> 2 -> 1 */
 .team-trustees__list {
   list-style: none;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: 1.5rem;
   margin-bottom: 2.5rem;
 }
 
 .team-trustees__list li {
   background: white;
-  padding: 1.5rem;
-  border-radius: 8px;
+  padding: 1.5rem 2rem;
+  border-radius: 4px;
   border: 1px solid rgba(0, 0, 0, 0.05);
   font-size: 1.1rem;
   color: var(--text-dark);
+  display: flex;
+  flex-direction: column;
 }
 
 .team-trustees__list li strong {
   color: var(--green-deep);
-  display: block;
   font-family: var(--font-serif);
-  font-size: 1.25rem;
+  font-size: 1.4rem;
   margin-bottom: 0.25rem;
+}
+
+.team-trustees__role {
+  color: var(--text-mid);
+  font-size: 0.95rem;
+  font-family: var(--font-sans);
 }
 
 .team-governance__note {
   font-size: 1.05rem;
   color: var(--text-mid);
   line-height: 1.6;
-  background: var(--sand);
+  background: rgba(47, 107, 62, 0.03);
   padding: 1.5rem;
-  border-radius: 8px;
-  border-left: 4px solid var(--green-mid);
+  border-radius: 4px;
+  border-left: 4px solid var(--green-soft);
+  max-width: 800px;
 }
 
-.team-leadership__title {
-  font-family: var(--font-serif);
-  font-size: 2rem;
-  color: var(--green-deep);
-  margin-bottom: 1rem;
-}
-
-@media (max-width: 768px) {
-  .team-page__header {
-    padding-top: 6rem;
+@media (max-width: 1024px) {
+  .team-trustees__list {
+    grid-template-columns: repeat(2, 1fr);
   }
+}
 
-  .team-page__title {
-    font-size: 2.5rem;
+@media (max-width: 600px) {
+  .team-page__header {
+    padding-top: 4rem;
   }
 
   .team-trustees__list {
@@ -176,7 +158,7 @@
 
 @media print {
   .team-page__header,
-  .team-leadership,
+  .team-divider,
   .team-page__back,
   .team-governance__print,
   .navbar,
@@ -200,9 +182,5 @@
     border: none;
     padding: 0.5rem 0;
     margin-bottom: 0.5rem;
-  }
-
-  .team-trustees__list li strong {
-    display: inline;
   }
 }
