@@ -1,6 +1,9 @@
 import { Routes, Route, useLocation } from "react-router-dom";
 import { useEffect } from "react";
 import Navbar from "./components/Navbar/Navbar";
+import FullTime from './pages/FullTime';
+import PartTime from './pages/PartTime';
+import Internship from "./pages/Internship";
 import Footer from "./components/Footer/Footer";
 import InfoButton from "./components/InfoButton/InfoButton";
 import ScrollToTop from "./components/ScrollToTop";
@@ -25,6 +28,9 @@ export default function App() {
         <Route path="/about/thrust-areas" element={<ThrustAreas />} />
         <Route path="/about/team" element={<Team />} />
         <Route path="/contribute" element={<Contribute />} />
+        <Route path="/contribute/full-time" element={<FullTime />} />
+        <Route path="/contribute/part-time" element={<PartTime />} />
+        <Route path="/contribute/internships" element={<Internship />} />
         <Route path="/publications" element={<Publications />} />
         <Route path="/donate" element={<Donate />} />
       </Routes>
