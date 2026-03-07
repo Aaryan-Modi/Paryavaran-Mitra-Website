@@ -103,7 +103,18 @@ const handleDonateClick = (amount) => {
                     <h2 className="editorial-title">{currentList[currentIdx].name}</h2>
                     <div className="editorial-quote"><Quote size={20} /><p>{currentList[currentIdx].quote}</p></div>
                     <p className="editorial-lead">{currentList[currentIdx].shortExp}</p>
-                    <button className="view-details-btn" onClick={() => navigate(`/experience/${currentList[currentIdx].id}`)}>View Role Details <ArrowRight size={18} /></button>
+                    <button 
+                    className="view-details-btn" 
+                    onClick={() => {
+                      // If activeTab is 'intern', we go to /internships (matching your route)
+                      // Otherwise, it goes to /full-time or /part-time
+                      const path = activeTab === 'intern' ? 'internships' : activeTab;
+                      navigate(`/contribute/${path}`);
+                      setIsJoinMenuOpen(false); // Close modal on navigation
+                    }}
+                  >
+                    View Role Details <ArrowRight size={18} />
+                  </button>
                   </div>
 
                   <div className="editorial-visual">
