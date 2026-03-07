@@ -1,0 +1,24 @@
+.context-box {
+  background-color: var(--sand);
+  border-left: 4px solid var(--green-mid);
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  border-radius: 0 8px 8px 0;
+}
+
+.context-box__title {
+  font-family: var(--font-serif);
+  color: var(--green-deep);
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.context-box__content {
+  font-size: 0.95rem;
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+
+.context-box__content p:not(:last-child) {
+  margin-bottom: 1rem;
+}

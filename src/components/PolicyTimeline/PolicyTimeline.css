@@ -1,0 +1,69 @@
+.policy-timeline {
+  position: relative;
+  margin: 3rem 0;
+  padding: 2rem 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.policy-timeline__track {
+  position: absolute;
+  top: 45px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--green-pale);
+  z-index: 1;
+}
+
+.policy-timeline__events {
+  display: flex;
+  gap: 2rem;
+  min-width: max-content;
+  padding: 0 1rem;
+}
+
+.policy-timeline__event {
+  width: 280px;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+}
+
+.policy-timeline__dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: var(--green-deep);
+  border: 4px solid var(--off-white);
+  margin-top: 21px; /* Center on track */
+  margin-bottom: 2rem;
+}
+
+.policy-timeline__content {
+  background: var(--off-white);
+  padding-right: 1rem;
+}
+
+.policy-timeline__year {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--green-mid);
+  margin-bottom: 0.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.policy-timeline__title {
+  font-size: 1.1rem;
+  color: var(--text-dark);
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.policy-timeline__desc {
+  font-size: 0.95rem;
+  color: var(--text-mid);
+  line-height: 1.6;
+}

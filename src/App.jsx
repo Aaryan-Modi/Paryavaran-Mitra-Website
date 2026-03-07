@@ -6,6 +6,9 @@ import InfoButton from "./components/InfoButton/InfoButton";
 import ScrollToTop from "./components/ScrollToTop";
 import Home from "./pages/Home";
 import About from "./pages/About";
+import VisionValues from "./pages/about/VisionValues";
+import ThrustAreas from "./pages/about/ThrustAreas";
+import Team from "./pages/about/Team";
 import Contribute from "./pages/Contribute";
 import Publications from "./pages/Publications";
 import Donate from "./pages/Donate";
@@ -18,6 +21,9 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
+        <Route path="/about/vision" element={<VisionValues />} />
+        <Route path="/about/thrust-areas" element={<ThrustAreas />} />
+        <Route path="/about/team" element={<Team />} />
         <Route path="/contribute" element={<Contribute />} />
         <Route path="/publications" element={<Publications />} />
         <Route path="/donate" element={<Donate />} />
