@@ -706,6 +706,7 @@
   align-items: center;
   min-height: 500px; /* Gives space for the cards to breathe */
   position: relative;
+  
   }
 
 .gc-image-side .card-stack {
@@ -738,7 +739,7 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 130%; /* Pushes arrows outside the card boundaries */
+  width: 110%; /* Pushes arrows outside the card boundaries */
   display: flex;
   justify-content: space-between;
   pointer-events: none;
@@ -866,17 +867,11 @@
   .gc-flex-container {
 
     display: flex;
-
     align-items: center;
-
     justify-content: space-between;
-
     width: 90%;
-
     max-width: 1400px;
-
     gap: 40px;
-
     margin: 0 auto;
 
   }
