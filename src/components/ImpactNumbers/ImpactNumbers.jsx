@@ -4,28 +4,22 @@ import "./ImpactNumbers.css";
 
 const stats = [
   {
-    number: 50000,
+    number: 939,
     suffix: "+",
-    label: "Students Reached",
-    micro: "Across 12 states through formal education programs",
+    label: "Environmental Public Hearings",
+    micro: "Monitored to ensure community voices are heard and recorded",
   },
   {
     number: 25,
     suffix: "+",
     label: "Years of Practice",
-    micro: "Of sustained, uninterrupted environmental education",
+    micro: "Of sustained environmental advocacy and action",
   },
   {
-    number: 320,
+    number: 50000,
     suffix: "+",
-    label: "Partner Schools",
-    micro: "In urban, peri-urban, and rural settings",
-  },
-  {
-    number: 40,
-    suffix: "+",
-    label: "Published Studies",
-    micro: "Contributing to evidence-based environmental policy",
+    label: "Students Reached",
+    micro: "Through dedicated awareness and education programs",
   },
 ];
 

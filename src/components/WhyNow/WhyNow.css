@@ -1,42 +1,54 @@
 .whynow {
-  background-color: var(--sand);
-  padding: 8rem 2rem;
+  background-color: transparent;
+  padding: var(--spacing-section) var(--container-padding);
+  display: flex;
+  justify-content: flex-start;
 }
 
 .whynow__inner {
-  max-width: 720px;
-  margin: 0 auto;
+  max-width: 800px;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
 }
 
-.whynow__eyebrow {
-  font-family: var(--font-sans);
-  font-size: 0.7rem;
-  font-weight: 400;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--text-faint);
-  margin-bottom: 2.5rem;
+.whynow__title {
+  font-family: var(--font-serif);
+  font-size: 2.5rem;
+  font-weight: 500;
+  color: var(--green-deep);
 }
 
 .whynow__body {
   display: flex;
   flex-direction: column;
-  gap: 1.6rem;
+  gap: 2rem;
 }
 
 .whynow__line {
-  font-family: var(--font-serif);
-  font-size: clamp(1rem, 1.8vw, 1.25rem);
-  font-weight: 400;
-  color: var(--text-mid);
-  line-height: 1.75;
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  color: var(--text-dark);
+  line-height: 1.7;
+  max-width: 680px;
 }
 
-.whynow__line--emphasis {
-  font-size: clamp(1.15rem, 2.5vw, 1.55rem);
-  color: var(--text-dark);
-  font-weight: 500;
-  border-left: 2px solid var(--green-soft);
-  padding-left: 1.4rem;
-  margin: 0.5rem 0;
+.whynow__quote {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  color: var(--green-deep);
+  font-style: italic;
+  border-left: 3px solid var(--green-soft);
+  padding-left: 1.5rem;
+  margin: 1rem 0 0 0;
+  line-height: 1.4;
+}
+
+@media (max-width: 768px) {
+  .whynow__title {
+    font-size: 2rem;
+  }
+  .whynow__quote {
+    font-size: 1.25rem;
+  }
 }

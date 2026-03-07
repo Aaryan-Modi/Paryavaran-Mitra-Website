@@ -7,40 +7,34 @@ gsap.registerPlugin(ScrollTrigger);
 
 const milestones = [
   {
-    year: "1997",
-    title: "Founded in Pune",
+    year: "Origins",
+    title: "Ranjitnagar Village",
     description:
-      "Paryavaran Mitra began as a two-person initiative focused on environmental curriculum for municipal schools.",
+      "The organisation traces its roots to grassroots environmental struggles in Panchmahal district.",
   },
   {
-    year: "2002",
-    title: "First State Partnership",
+    year: "Crisis",
+    title: "Industrial Pollution",
     description:
-      "Formal collaboration with the Maharashtra education board. Programs reached 80 schools in the first year.",
+      "Local communities suffered from excessive fluoride released by Gujarat Fluorochemicals Ltd.",
   },
   {
-    year: "2008",
-    title: "Community Outreach Expands",
+    year: "Impact",
+    title: "Contamination",
     description:
-      "Work extended beyond classrooms into rural communities. Launched the first village watershed education program.",
+      "Air, water, and soil were contaminated. Crops were damaged and groundwater became unsafe.",
   },
   {
-    year: "2013",
-    title: "Research Wing Established",
+    year: "Action",
+    title: "Legal Activism",
     description:
-      "A dedicated research and policy team formed, publishing findings that informed state environmental syllabi.",
+      "Driven by environmental health risks, communities sought legal intervention and environmental accountability.",
   },
   {
-    year: "2018",
-    title: "National Recognition",
+    year: "Formation",
+    title: "Paryavaran Mitra",
     description:
-      "Received the National Environment Award. Programs now active across 12 states, 320 partner schools.",
-  },
-  {
-    year: "2024",
-    title: "Still Here. Still Learning.",
-    description:
-      "Continuing quiet, consistent work — with schools, communities, and policy spaces across India.",
+      "This environmental struggle led to the institutional formation of Paryavaran Mitra to continue supporting environmental justice movements.",
   },
 ];
 
@@ -80,7 +74,7 @@ export default function Timeline() {
     <section className="timeline" ref={sectionRef} id="timeline">
       <div className="timeline__head">
         <p className="timeline__hint">Scroll to move through time</p>
-        <h2 className="timeline__heading">Our History</h2>
+        <h2 className="timeline__heading">Our Journey</h2>
       </div>
 
       <div className="timeline__track-wrap">

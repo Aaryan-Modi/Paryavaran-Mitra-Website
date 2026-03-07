@@ -1,221 +1,182 @@
 .hero {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: var(--spacing-section) var(--container-padding);
+  background-color: var(--off-white);
+  padding-top: 120px; /* account for navbar */
+}
+
+.hero__content {
+  width: auto;
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 4rem;
+  width: 100%;
+}
+
+.hero__text-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 600px;
+}
+
+.hero__title {
+  font-family: var(--font-serif);
+  font-size: 56px;
+  line-height: 1.1;
+  color: var(--green-deep);
+  margin-bottom: 1.5rem;
+  font-weight: 500;
+}
+
+.hero__tagline {
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  color: var(--text-mid);
+  line-height: 1.6;
+  margin-bottom: 2.5rem;
+  max-width: 90%;
+}
+
+.hero__ctas {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.hero__btn {
+  padding: 0.8rem 1.8rem;
+  border-radius: 4px;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.hero__btn--primary {
+  background-color: var(--green-deep);
+  color: var(--off-white);
+}
+
+.hero__btn--primary:hover {
+  background-color: var(--green-mid);
+}
+
+.hero__btn--secondary {
+  background-color: transparent;
+  color: var(--green-deep);
+  border: 1px solid var(--green-deep);
+}
+
+.hero__btn--secondary:hover {
+  background-color: rgba(58, 90, 64, 0.05); /* very light green bg */
+}
+
+/* Right Side Slider */
+.hero__visual {
+  flex: 1;
+  position: relative;
+  height: 600px;
+  width: 100%;
+}
+
+.hero__slider {
   position: relative;
   width: 100%;
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  height: 100%;
+  border-radius: 8px; /* subtle curve */
   overflow: hidden;
-}
-
-/* Blob wrap */
-.hero__blob-wrap {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2.5rem;
-  z-index: 2;
-}
-
-/* Slider Container */
-.hero__slider-container {
-  position: relative;
-  width: 100vw;
-  height: 100vh;
-  overflow: hidden;
-  transition: all 0.5s ease;
-}
-
-.hero__slides {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  transition: transform 0.5s ease;
-  /* The inline style transform will drive the sliding animation */
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08); /* subtle shadow */
 }
 
 .hero__slide {
-  flex: 0 0 100%;
-  height: 100%;
-  position: relative;
-  /* active state scaling can still apply inside */
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.8s ease-in-out;
 }
 
 .hero__slide--active {
-  z-index: 2;
-  /* keep active slightly above for overlay logic if needed */
+  opacity: 1;
+  z-index: 1;
 }
 
-.hero__slide-img {
+.hero__image {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: scale(0.95);
-  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.hero__slide--active .hero__slide-img {
-  transform: scale(1);
-}
-
-/* Overlay tint stays static over the sliding container */
-.hero__slide-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(160deg,
-      rgba(42, 74, 46, 0.1) 0%,
-      rgba(42, 74, 46, 0.02) 100%);
-  box-shadow: inset 0 0 20px 5px rgba(42, 74, 46, 0.2);
-  pointer-events: none;
-  z-index: 3;
-}
-
-/* Caption - Now inside slider */
-.hero__caption-wrap {
-  position: absolute;
-  bottom: 5.5rem;
-  /* higher than controls to avoid overlap */
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(700px, 90%);
-  z-index: 5;
-}
-
-.hero__caption {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  font-family: var(--font-serif);
-  font-size: clamp(1.1rem, 2.2vw, 1.55rem);
-  font-weight: 400;
-  color: rgba(255, 255, 255, 0.95);
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
-  /* Add text shadow for legibility over low contrast */
-  text-align: center;
-  line-height: 1.5;
-  opacity: 0;
-  transform: translateY(8px);
-  transition:
-    opacity 0.8s ease,
-    transform 0.8s var(--ease-slow);
-  pointer-events: none;
-  letter-spacing: 0.01em;
-}
-
-.hero__caption--active {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Slider Controls (Dots + Play/Pause) */
-.hero__controls {
+.hero__slider-controls {
   position: absolute;
   bottom: 1.5rem;
-  /* Lowered from 2.5rem */
   left: 50%;
   transform: translateX(-50%);
   display: flex;
-  align-items: center;
-  gap: 1rem;
-  z-index: 10;
-  background: rgba(0, 0, 0, 0.15);
-  /* Lower contrast */
+  gap: 0.5rem;
+  z-index: 5;
+  background: rgba(0, 0, 0, 0.2);
   padding: 0.5rem 1rem;
   border-radius: 30px;
   backdrop-filter: blur(4px);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  /* Lower contrast */
-}
-
-.hero__play-pause {
-  background: none;
-  border: none;
-  color: rgba(255, 255, 255, 0.8);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition:
-    color 0.3s ease,
-    transform 0.2s ease;
-  padding: 0;
-}
-
-.hero__play-pause:hover {
-  color: rgba(255, 255, 255, 1);
-  transform: scale(1.05);
-}
-
-/* Dots */
-.hero__dots {
-  display: flex;
-  gap: 0.5rem;
 }
 
 .hero__dot {
-  width: 4px;
-  /* Smaller dots */
-  height: 4px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.15);
-  transition:
-    background 0.4s ease,
-    transform 0.4s ease;
+  background: rgba(255, 255, 255, 0.4);
   padding: 0;
+  transition: background 0.3s ease;
+  border: none;
+  cursor: pointer;
 }
 
 .hero__dot--active {
-  background: rgba(255, 255, 255, 0.6);
-  transform: scale(1.1);
-  /* Reduced active scale */
+  background: #ffffff;
 }
 
-/* Arrows */
-.hero__arrow {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  color: rgba(255, 255, 255, 0.9);
-  background: rgba(255, 255, 255, 0.15);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 50%;
-  width: 48px;
-  height: 48px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  transition: all 0.3s ease;
-  z-index: 4;
-}
-
-.hero__arrow:hover {
-  background: rgba(255, 255, 255, 0.3);
-  transform: translateY(-50%) scale(1.05);
-}
-
-.hero__arrow--prev {
-  left: 2rem;
-}
-
-.hero__arrow--next {
-  right: 2rem;
-}
-
-@media (max-width: 600px) {
-
-  .hero__arrow--prev {
-    left: 0.5rem;
+@media (max-width: 1024px) {
+  .hero__title {
+    font-size: 40px;
   }
-
-  .hero__arrow--next {
-    right: 0.5rem;
+  .hero__content {
+    flex-direction: column;
+    gap: 3rem;
   }
+  .hero__text-area {
+    max-width: 100%;
+    align-items: flex-start;
+  }
+  .hero__visual {
+    height: 400px;
+    width: 100%;
+  }
+}
 
-  .hero__caption-wrap {
-    bottom: 4.5rem;
+@media (max-width: 768px) {
+  .hero {
+    min-height: auto;
+    padding-top: 100px;
+  }
+  .hero__title {
+    font-size: 30px;
+  }
+  .hero__visual {
+    height: 350px;
+  }
+  .hero__ctas {
+    flex-direction: column;
+    width: 100%;
+  }
+  .hero__btn {
+    text-align: center;
+    width: 100%;
   }
 }

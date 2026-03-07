@@ -4,22 +4,19 @@ export default function WhyNow() {
   return (
     <section className="whynow" id="why-now">
       <div className="whynow__inner">
-        <p className="whynow__eyebrow">Why this work matters now</p>
+        <h2 className="whynow__title">Why This Work Matters Now</h2>
         <div className="whynow__body">
           <p className="whynow__line">
-            Environmental challenges are entering classrooms and policy spaces
-            simultaneously. The decisions made in the next decade will require
-            citizens, teachers, and leaders who understand the natural world —
-            not in abstract, but practically.
+            Environmental challenges today require citizens, teachers, and
+            policymakers who understand ecological systems not only
+            theoretically but practically. Education and civic engagement must
+            function as preventive infrastructure for environmental protection.
           </p>
-          <p className="whynow__line whynow__line--emphasis">
-            Education is not a response to the crisis. It is preventative
-            infrastructure.
-          </p>
-          <p className="whynow__line">
-            We have been building that infrastructure — long before it felt
-            urgent.
-          </p>
+          <blockquote className="whynow__quote">
+            "Education is not merely a response to environmental crisis.
+            <br />
+            It is the foundation that prevents it."
+          </blockquote>
         </div>
       </div>
     </section>
