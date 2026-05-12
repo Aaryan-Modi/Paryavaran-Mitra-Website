@@ -60,12 +60,12 @@ export default function Donate() {
     selectedAmount === "custom" ? customAmount : selectedAmount;
 
   return (
-    <main className=”donate-page”>
+    <main className="donate-page">
       <PageHero
-        eyebrow=”Make a Difference”
-        title=”Support Environmental Justice”
-        subtitle='”The earth is what we all have in common.” — Wendell Berry'
-        bgImage=”https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1920”
+        eyebrow="Make a Difference"
+        title="Support Environmental Justice"
+        subtitle='"The earth is what we all have in common." - Wendell Berry'
+        bgImage="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1920"
       />
 
       <section className="donate-impact-section">
