@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Send, Clock, Laptop, CheckCircle, User, Mail, MessageSquare } from 'lucide-react';
+import PageHero from '../components/PageHero/PageHero';
 import './CareerPages.css';
 
 const ptExperiences = [
@@ -22,23 +23,18 @@ export default function PartTime() {
 
   return (
     <div className="career-subpage pt-theme">
-      {/* SECTION 1: INTRODUCTION */}
-      <section className="career-intro pt-bg">
-        <div className="intro-glass-card">
-          <span className="type-tag">Expertise-Led</span>
-          <h1>Flexible Contribution</h1>
-          <p>
-            Balance your professional expertise with your personal schedule. Our part-time 
-            opportunities are designed for consultants, specialists, and advisors 
-            who want to drive change on their own terms.
-          </p>
-          <div className="intro-features">
-            <span><Clock size={18} /> Flexible Hours</span>
-            <span><Laptop size={18} /> Hybrid/Remote</span>
-            <span><CheckCircle size={18} /> Expert Roles</span>
-          </div>
+      <PageHero
+        eyebrow="Expertise-Led"
+        title="Flexible Contribution"
+        subtitle="Designed for consultants, specialists, and advisors who want to drive change on their own terms."
+        bgImage="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1920"
+      >
+        <div className="career-hero-features">
+          <span><Clock size={16} /> Flexible Hours</span>
+          <span><Laptop size={16} /> Hybrid/Remote</span>
+          <span><CheckCircle size={16} /> Expert Roles</span>
         </div>
-      </section>
+      </PageHero>
 
       {/* SECTION 2: EXPERIENCE */}
       <section className="career-experience">

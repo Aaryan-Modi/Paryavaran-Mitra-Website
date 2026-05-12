@@ -3,44 +3,6 @@
   min-height: 100vh;
 }
 
-/* HERO */
-.donate-hero {
-  /* Requires an environmental image overlay with a green gradient per prompt */
-  background:
-    linear-gradient(to right, rgba(26, 71, 42, 0.95), rgba(47, 107, 62, 0.8)),
-    url("https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1920")
-      center/cover;
-  color: var(--off-white);
-  height: 450px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 0 2rem;
-  margin-top: 72px; /* Navbar height */
-}
-
-.donate-hero__inner {
-  max-width: 800px;
-}
-
-.donate-hero__title {
-  font-family: var(--font-serif);
-  font-size: clamp(2.5rem, 5vw, 4rem);
-  font-weight: 600;
-  margin-bottom: 1rem;
-  line-height: 1.1;
-}
-
-.donate-hero__subtitle {
-  font-family: var(--font-sans);
-  font-size: 1.3rem;
-  font-weight: 300;
-  color: rgba(255, 255, 255, 0.9);
-  font-style: italic;
-  letter-spacing: 0.5px;
-}
-
 .donate-container {
   max-width: 1200px;
   margin: 0 auto;
@@ -53,7 +15,7 @@
 
 /* IMPACT CARDS */
 .donate-impact-section {
-  padding: 5rem 0 3rem 0;
+  padding: 3.5rem 0 2rem 0;
 }
 
 .donate-impact-header {
@@ -132,7 +94,7 @@
 
 /* CUSTOM DONATION FORM */
 .donate-custom-section {
-  padding: 2rem 0 6rem 0;
+  padding: 1.5rem 0 4rem 0;
 }
 
 .custom-donate-block {

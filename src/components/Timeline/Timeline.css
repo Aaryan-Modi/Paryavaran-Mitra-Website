@@ -1,130 +1,241 @@
-.timeline {
-  padding: 6rem 0 8rem;
+/* ===== TIMELINE — HORIZONTAL STORY SCROLL ===== */
+
+.tl {
+  padding: 3.5rem 0 4rem;
   background-color: var(--off-white);
   overflow: hidden;
 }
 
-.timeline__head {
-  padding: 0 3rem;
-  margin-bottom: 3rem;
+/* ---- Head ---- */
+.tl__head {
+  padding: 0 3rem 2.5rem;
+  max-width: var(--container-max-width);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
 }
 
-.timeline__hint {
+.tl__eyebrow {
   font-family: var(--font-sans);
-  font-size: 0.68rem;
-  font-weight: 300;
-  letter-spacing: 0.1em;
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--text-faint);
-  margin-bottom: 0.6rem;
 }
 
-.timeline__heading {
+.tl__heading {
   font-family: var(--font-serif);
-  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-size: clamp(1.5rem, 2.8vw, 2rem);
   font-weight: 500;
   color: var(--text-dark);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
 }
 
-/* Track wrapper */
-.timeline__track-wrap {
+/* Progress dots */
+.tl__progress {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 1rem;
   position: relative;
-  overflow: hidden; /* Hide overflow, GSAP will move the inner track */
-  padding: 4rem 3rem 5rem;
 }
 
-/* SVG line */
-.timeline__line-wrap {
+.tl__prog-bar {
   position: absolute;
-  top: calc(4rem + 12px);
   left: 0;
-  right: 0;
-  height: 40px;
-  pointer-events: none;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 1px;
+  background: var(--green-soft);
+  width: calc(var(--prog, 0) * 100%);
+  transition: width 0.1s;
+  z-index: 0;
 }
 
-.timeline__line-svg {
-  width: 100%;
-  height: 100%;
+.tl__prog-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  border: 1.5px solid var(--green-soft);
+  background: transparent;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+  transition: background 0.3s;
 }
 
-/* Track */
-.timeline__track {
+/* ---- Track wrapper ---- */
+.tl__wrap {
+  overflow: hidden;
+  padding: 1rem 3rem 3.5rem;
+}
+
+.tl__track {
   display: flex;
   align-items: flex-start;
   gap: 0;
-  position: relative;
   min-width: max-content;
-}
-
-/* Item */
-.timeline__item {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  width: 260px;
-  flex-shrink: 0;
-  padding-right: 3.5rem;
   position: relative;
 }
 
-.timeline__dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--green-deep);
-  border: 2px solid var(--off-white);
-  outline: 1.5px solid var(--green-soft);
-  margin-bottom: 1.5rem;
-  margin-top: 7px;
+/* ---- Individual card ---- */
+.tl__card {
+  width: 340px;
   flex-shrink: 0;
+  padding-right: 2.5rem;
+  position: relative;
 }
 
-.timeline__year {
+.tl__card-inner {
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 4px;
+  padding: 2rem 1.75rem 1.75rem;
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow 0.25s var(--ease-gentle);
+}
+
+.tl__card-inner:hover {
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.07);
+}
+
+/* Ghost chapter number behind card */
+.tl__ghost-num {
+  position: absolute;
+  top: -1.2rem;
+  left: 1rem;
   font-family: var(--font-serif);
-  font-size: 1.6rem;
-  font-weight: 500;
-  color: var(--green-deep);
-  letter-spacing: -0.02em;
-  margin-bottom: 0.5rem;
+  font-size: 5rem;
+  font-weight: 700;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(58, 90, 64, 0.08);
   line-height: 1;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
 }
 
-.timeline__content {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
+/* Accent bar (uses CSS variable per card) */
+.tl__accent-bar {
+  width: 32px;
+  height: 3px;
+  background: var(--accent, var(--green-soft));
+  border-radius: 2px;
+  margin-bottom: 1rem;
 }
 
-.timeline__title {
+/* Phase label */
+.tl__phase {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent, var(--green-mid));
+  margin-bottom: 0.85rem;
+  opacity: 0.9;
+}
+
+/* Dotted connector between cards */
+.tl__connector {
+  position: absolute;
+  right: 0.25rem;
+  top: 2.5rem;
+  width: 2rem;
+  color: var(--green-soft);
+  opacity: 0.6;
+}
+
+.tl__connector svg {
+  width: 100%;
+  height: auto;
+}
+
+.tl__title {
   font-family: var(--font-serif);
-  font-size: 0.95rem;
+  font-size: 1.2rem;
   font-weight: 600;
   color: var(--text-dark);
-  letter-spacing: 0.01em;
+  margin-bottom: 0.75rem;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
 }
 
-.timeline__desc {
+.tl__body {
   font-family: var(--font-sans);
-  font-size: 0.82rem;
+  font-size: 0.86rem;
   font-weight: 300;
   color: var(--text-light);
-  line-height: 1.65;
-  max-width: 210px;
+  line-height: 1.7;
 }
 
-.timeline__end-spacer {
-  width: 80px;
+/* CTA link on last card */
+.tl__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--green-deep);
+  text-decoration: none;
+  padding-bottom: 0.15rem;
+  border-bottom: 1px solid var(--green-soft);
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.tl__cta:hover {
+  color: var(--green-mid);
+  border-color: var(--green-mid);
+}
+
+/* End spacer */
+.tl__end {
+  width: 100px;
   flex-shrink: 0;
+  display: flex;
+  align-items: flex-start;
+  padding-top: 2.5rem;
+}
+
+.tl__end span {
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  font-style: italic;
+  color: var(--text-faint);
+  writing-mode: vertical-lr;
+  transform: rotate(180deg);
+}
+
+/* Scroll hint */
+.tl__hint {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 3rem;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
 }
 
 @media (max-width: 600px) {
-  .timeline__head {
-    padding: 0 1.5rem;
+  .tl__head,
+  .tl__wrap,
+  .tl__hint {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
   }
 
-  .timeline__track-wrap {
-    padding: 4rem 1.5rem 5rem;
+  .tl__card {
+    width: 290px;
+    padding-right: 1.75rem;
   }
 }

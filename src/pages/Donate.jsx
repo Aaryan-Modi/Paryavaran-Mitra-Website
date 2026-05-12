@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { useLocation } from "react-router-dom";
+import PageHero from "../components/PageHero/PageHero";
 import "./Donate.css";
 
 const impactTiers = [
@@ -59,15 +60,13 @@ export default function Donate() {
     selectedAmount === "custom" ? customAmount : selectedAmount;
 
   return (
-    <main className="donate-page">
-      <section className="donate-hero">
-        <div className="donate-hero__inner">
-          <h1 className="donate-hero__title">Support Environmental Justice</h1>
-          <p className="donate-hero__subtitle">
-            “The earth is what we all have in common.” — Wendell Berry
-          </p>
-        </div>
-      </section>
+    <main className=”donate-page”>
+      <PageHero
+        eyebrow=”Make a Difference”
+        title=”Support Environmental Justice”
+        subtitle='”The earth is what we all have in common.” — Wendell Berry'
+        bgImage=”https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1920”
+      />
 
       <section className="donate-impact-section">
         <div className="donate-container">

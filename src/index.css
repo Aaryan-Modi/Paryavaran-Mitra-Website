@@ -23,12 +23,12 @@
   --text-light: #6b7c6b;
   --text-faint: #9aaa9a;
 
-  --font-serif: "Playfair Display", Georgia, serif;
-  --font-sans: "Inter", system-ui, sans-serif;
+  --font-serif: "Lora", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
 
   /* Spacing System */
-  --spacing-section: 60px;
-  --spacing-block: 48px;
+  --spacing-section: 44px;
+  --spacing-block: 36px;
   --spacing-text-sm: 16px;
   --spacing-text-md: 24px;
 

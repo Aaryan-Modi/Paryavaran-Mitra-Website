@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Send, Zap, GraduationCap, Award, User, Mail, School } from 'lucide-react';
+import PageHero from '../components/PageHero/PageHero';
 import './CareerPages.css';
 
 const internExperiences = [
@@ -22,22 +23,18 @@ export default function Internship() {
 
   return (
     <div className="career-subpage in-theme">
-      {/* SECTION 1: INTRODUCTION */}
-      <section className="career-intro in-bg">
-        <div className="intro-glass-card">
-          <span className="type-tag">The Green Catalyst</span>
-          <h1>Nurturing Future Leaders</h1>
-          <p>
-            Kickstart your environmental journey. Our internships provide hands-on field experience, 
-            direct mentorship from experts, and a platform to launch your own eco-initiatives.
-          </p>
-          <div className="intro-features">
-            <span><GraduationCap size={18} /> Mentorship</span>
-            <span><Award size={18} /> Certification</span>
-            <span><Zap size={18} /> Field Work</span>
-          </div>
+      <PageHero
+        eyebrow="The Green Catalyst"
+        title="Nurturing Future Leaders"
+        subtitle="Hands-on field experience, direct mentorship, and a platform to launch your own eco-initiatives."
+        bgImage="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1920"
+      >
+        <div className="career-hero-features">
+          <span><GraduationCap size={16} /> Mentorship</span>
+          <span><Award size={16} /> Certification</span>
+          <span><Zap size={16} /> Field Work</span>
         </div>
-      </section>
+      </PageHero>
 
       {/* SECTION 2: EXPERIENCE */}
       <section className="career-experience">

@@ -11,6 +11,7 @@ import {
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
+import PageHero from "../components/PageHero/PageHero";
 import "./Contribute.css";
 
 const Contribute = () => {
@@ -118,28 +119,22 @@ const Contribute = () => {
 
   return (
     <div className="contribute-page">
-      {/* SECTION 1: HERO */}
-      <section className="contribute-hero">
-        <div className="contribute-hero__inner">
-          <h1 className="contribute-hero__title">
-            Contribute to Environmental Change
-          </h1>
-          <p className="contribute-hero__text">
-            Join us to support grassroots environmental justice, strengthen
-            environmental education, and enable community participation in
-            governance. Your time and energy are the catalysts for sustained
-            ecological balance.
-          </p>
-          <button
-            onClick={() => setIsJoinMenuOpen(true)}
-            className="contribute-hero__btn"
-          >
-            Explore Open Roles <Users size={20} />
-          </button>
-        </div>
+      <PageHero
+        eyebrow="Get Involved"
+        title="Contribute to Environmental Change"
+        subtitle="Your time and energy are the catalysts for sustained ecological balance."
+        bgImage="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=1920"
+      >
+        <button
+          onClick={() => setIsJoinMenuOpen(true)}
+          className="contribute-hero__btn"
+        >
+          Explore Open Roles <Users size={20} />
+        </button>
+      </PageHero>
 
-        {/* JOIN MODAL */}
-        {isJoinMenuOpen && (
+      {/* JOIN MODAL */}
+      {isJoinMenuOpen && (
           <div className="modal-overlay">
             <div className="modal-container">
               <button
@@ -202,7 +197,6 @@ const Contribute = () => {
             </div>
           </div>
         )}
-      </section>
 
       {/* SECTION 2: SINGLE DONATE BLOCK */}
       <section className="contribute-donate">

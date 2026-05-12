@@ -1,68 +1,80 @@
 import { useRef, useEffect } from "react";
+import { Link } from "react-router-dom";
 import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
 import "./Timeline.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const milestones = [
+const chapters = [
   {
-    year: "Origins",
+    num: "01",
+    phase: "Origins",
     title: "Ranjitnagar Village",
-    description:
-      "The organisation traces its roots to grassroots environmental struggles in Panchmahal district.",
+    body: "The organisation traces its roots to the Panchmahal district — where ordinary communities first raised their voices against ecological destruction.",
+    accent: "#a3b18a",
   },
   {
-    year: "Crisis",
+    num: "02",
+    phase: "Crisis",
     title: "Industrial Pollution",
-    description:
-      "Local communities suffered from excessive fluoride released by Gujarat Fluorochemicals Ltd.",
+    body: "Gujarat Fluorochemicals Ltd. released excessive fluoride into the environment. What began as a local concern quickly became a regional health emergency.",
+    accent: "#c87965",
   },
   {
-    year: "Impact",
-    title: "Contamination",
-    description:
-      "Air, water, and soil were contaminated. Crops were damaged and groundwater became unsafe.",
+    num: "03",
+    phase: "Impact",
+    title: "Land, Water & Crops",
+    body: "Air, soil, and groundwater were contaminated. Farmers lost harvests. Communities lost trust in the land they had cultivated for generations.",
+    accent: "#588157",
   },
   {
-    year: "Action",
+    num: "04",
+    phase: "Action",
     title: "Legal Activism",
-    description:
-      "Driven by environmental health risks, communities sought legal intervention and environmental accountability.",
+    body: "Communities sought legal intervention and demanded environmental accountability — setting a precedent for grassroots environmental justice in India.",
+    accent: "#8b9973",
   },
   {
-    year: "Formation",
+    num: "05",
+    phase: "Formation",
     title: "Paryavaran Mitra",
-    description:
-      "This environmental struggle led to the institutional formation of Paryavaran Mitra to continue supporting environmental justice movements.",
+    body: "Born from this struggle, Paryavaran Mitra was formed to ensure no community faces environmental injustice alone. We have been working since 1997.",
+    accent: "#3a5a40",
+    isLast: true,
   },
 ];
 
 export default function Timeline() {
   const sectionRef = useRef(null);
   const trackRef = useRef(null);
+  const progressRef = useRef(null);
 
   useEffect(() => {
     let ctx = gsap.context(() => {
       const track = trackRef.current;
       const section = sectionRef.current;
 
-      // Calculate how far we need to slide to show the end
       const getScrollAmount = () =>
-        -(track.scrollWidth - window.innerWidth + 80);
+        -(track.scrollWidth - window.innerWidth + 96);
 
       const tween = gsap.to(track, {
         x: getScrollAmount,
         ease: "none",
+        onUpdate() {
+          if (!progressRef.current) return;
+          const progress = Math.abs(this.targets()[0]._gsap.x) / Math.abs(getScrollAmount());
+          progressRef.current.style.setProperty("--prog", Math.min(progress, 1));
+        },
       });
 
       ScrollTrigger.create({
         trigger: section,
-        start: "top 80px", // Just below navbar
-        end: () => `+=${getScrollAmount() * -1}`, // Scroll distance equals slide distance
+        start: "top 72px",
+        end: () => `+=${getScrollAmount() * -1}`,
         pin: true,
         animation: tween,
-        scrub: 1, // Smooth scrubbing
+        scrub: 1.2,
         invalidateOnRefresh: true,
       });
     }, sectionRef);
@@ -71,48 +83,72 @@ export default function Timeline() {
   }, []);
 
   return (
-    <section className="timeline" ref={sectionRef} id="timeline">
-      <div className="timeline__head">
-        <p className="timeline__hint">Scroll to move through time</p>
-        <h2 className="timeline__heading">Our Journey</h2>
+    <section className="tl" ref={sectionRef} id="timeline">
+      {/* Section header */}
+      <div className="tl__head">
+        <span className="tl__eyebrow">Our Story</span>
+        <h2 className="tl__heading">How we came to be</h2>
+        <div className="tl__progress" ref={progressRef}>
+          {chapters.map((_, i) => (
+            <span key={i} className="tl__prog-dot" style={{ "--idx": i }} />
+          ))}
+          <div className="tl__prog-bar" />
+        </div>
       </div>
 
-      <div className="timeline__track-wrap">
-        <div className="timeline__track" ref={trackRef}>
-          {/* Hand-drawn SVG line directly moving with track */}
-          <div className="timeline__line-wrap" aria-hidden="true">
-            <svg
-              className="timeline__line-svg"
-              viewBox="0 0 1600 40"
-              preserveAspectRatio="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M0,20 C60,18 110,22 180,19 C240,16 290,23 370,21 C450,19 500,22 580,20 C660,18 710,23 790,20 C870,17 930,22 1010,20 C1090,18 1140,23 1220,21 C1300,19 1360,22 1430,20 C1500,18 1560,21 1600,20"
-                stroke="var(--green-soft)"
-                strokeWidth="1.5"
-                fill="none"
-                strokeLinecap="round"
-              />
-            </svg>
-          </div>
+      {/* Horizontal track */}
+      <div className="tl__wrap">
+        <div className="tl__track" ref={trackRef}>
+          {chapters.map((ch, i) => (
+            <article className="tl__card" key={i} style={{ "--accent": ch.accent }}>
+              {/* Ghost chapter number */}
+              <span className="tl__ghost-num" aria-hidden="true">{ch.num}</span>
 
-          {milestones.map((m, i) => (
-            <div className="timeline__item" key={i}>
-              <div className="timeline__dot" />
-              <div className="timeline__year">{m.year}</div>
-              <div className="timeline__content">
-                <h3 className="timeline__title">{m.title}</h3>
-                <p className="timeline__desc">{m.description}</p>
+              <div className="tl__card-inner">
+                {/* Phase badge */}
+                <span className="tl__phase">{ch.phase}</span>
+
+                {/* Decorative dot-line connector */}
+                {i < chapters.length - 1 && (
+                  <div className="tl__connector" aria-hidden="true">
+                    <svg viewBox="0 0 80 8" xmlns="http://www.w3.org/2000/svg">
+                      <line x1="0" y1="4" x2="80" y2="4" stroke="currentColor" strokeWidth="1" strokeDasharray="3 4" />
+                    </svg>
+                  </div>
+                )}
+
+                {/* Accent bar */}
+                <div className="tl__accent-bar" />
+
+                <h3 className="tl__title">{ch.title}</h3>
+                <p className="tl__body">{ch.body}</p>
+
+                {ch.isLast && (
+                  <Link to="/about" className="tl__cta">
+                    Learn more about us
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                      <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </Link>
+                )}
               </div>
-            </div>
+            </article>
           ))}
-          {/* Fading end spacer */}
-          <div className="timeline__end-spacer">
-            <span>The journey continues...</span>
+
+          {/* End spacer */}
+          <div className="tl__end" aria-hidden="true">
+            <span>The journey continues</span>
           </div>
         </div>
       </div>
+
+      {/* Scroll hint */}
+      <p className="tl__hint">
+        <svg width="18" height="14" viewBox="0 0 18 14" fill="none" aria-hidden="true">
+          <path d="M1 7h16M11 1l6 6-6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+        Scroll to move through time
+      </p>
     </section>
   );
 }

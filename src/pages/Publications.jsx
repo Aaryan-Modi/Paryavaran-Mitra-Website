@@ -1,4 +1,5 @@
 import { useState, useMemo } from "react";
+import PageHero from "../components/PageHero/PageHero";
 import "./Publications.css";
 
 const NEW_PUBLICATIONS = [
@@ -69,24 +70,12 @@ export default function Publications() {
 
   return (
     <main className="pub-page">
-      <section className="pub-hero">
-        <div className="pub-hero__inner">
-          <h1 className="pub-hero__title">Our Publications</h1>
-          <p className="pub-hero__subtitle">
-            Decades of research and field experience, documented for educators,
-            students, and citizens.
-          </p>
-          <div className="pub-hero__intro">
-            <p>
-              Since its inception, Paryavaran Mitra has been actively engaged in
-              environmental awareness and action. We publish books sharing our experiences and insights on environmental protection and industrial pollution.
-            </p>
-            <p>
-              Our newsletter, "Paryavaran Mitra," has completed over 227 issues, covering policy developments and key environmental concerns, continuing to receive encouraging feedback from readers globally.
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Knowledge & Advocacy"
+        title="Our Publications"
+        subtitle="Decades of research and field experience, documented for educators, students, and citizens."
+        bgImage="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=1920"
+      />
 
       <section className="pub-magazines">
         <div className="pub-section-inner">

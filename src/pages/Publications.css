@@ -1,5 +1,4 @@
 .pub-page {
-  padding-top: 80px;
   background-color: var(--off-white);
   min-height: 100vh;
 }
@@ -7,42 +6,6 @@
 .pub-section-inner {
   max-width: var(--container-max-width, 1200px);
   margin: 0 auto;
-}
-
-.pub-hero {
-  padding: 6rem 2rem;
-  background-color: var(--green-bg);
-  color: var(--off-white);
-}
-
-.pub-hero__inner {
-  max-width: 800px;
-  margin: 0 auto;
-}
-
-.pub-hero__title {
-  font-family: var(--font-serif);
-  font-size: clamp(2.5rem, 5vw, 4rem);
-  font-weight: 500;
-  margin-bottom: 0.5rem;
-}
-
-.pub-hero__subtitle {
-  font-family: var(--font-serif);
-  font-size: 1.4rem;
-  font-style: italic;
-  margin-bottom: 2rem;
-  color: var(--sand);
-}
-
-.pub-hero__intro {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-  font-family: var(--font-sans);
-  font-size: 1.05rem;
-  line-height: 1.7;
-  color: rgba(255, 255, 255, 0.9);
 }
 
 .pub-section-heading {
@@ -54,7 +17,7 @@
 
 /* Books Section */
 .pub-books {
-  padding: 5rem 2rem;
+  padding: 3.5rem 2rem;
   background: white;
 }
 
@@ -146,7 +109,7 @@
 
 /* Magazines Section */
 .pub-magazines {
-  padding: 5rem 2rem;
+  padding: 3.5rem 2rem;
   background: var(--sand);
 }
 

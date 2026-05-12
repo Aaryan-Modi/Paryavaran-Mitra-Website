@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import PageHero from "../components/PageHero/PageHero";
 import TeamCarousel from "../components/TeamCarousel/TeamCarousel";
 import PersonModal from "../components/PersonModal/PersonModal";
 import "./About.css";
@@ -49,32 +50,17 @@ export default function About() {
 
   return (
     <main className="about-page">
-      {/* About Hero */}
-      <section className="about-hero">
-        <div className="about-hero__inner">
-          <div className="about-hero__content">
-            <h1 className="about-hero__title">About Paryavaran Mitra</h1>
-            <p className="about-hero__intro">
-              Paryavaran Mitra is a Gujarat-based non-profit organization
-              working on environmental governance, public participation, and
-              sustainable development. Founded in 1997, the organization engages
-              with communities, policymakers, and institutions to strengthen
-              environmental justice and ecological awareness.
-            </p>
-            <ul className="about-hero__credentials">
-              <li>Observer organization to UNEP and UNFCCC</li>
-              <li>Special Consultative Status with ECOSOC since 2018</li>
-            </ul>
-          </div>
-          <div className="about-hero__visual">
-            <img
-              src="/hero1.png"
-              alt="Environmental fieldwork"
-              className="about-hero__img"
-            />
-          </div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Since 1997"
+        title="About Paryavaran Mitra"
+        subtitle="Gujarat-based environmental organization working on governance, public participation, and ecological justice."
+        bgImage="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=1920"
+      >
+        <ul className="about-hero__credentials">
+          <li>Observer organization to UNEP and UNFCCC</li>
+          <li>Special Consultative Status with ECOSOC since 2018</li>
+        </ul>
+      </PageHero>
 
       {/* Organization History */}
       <section className="about-history">

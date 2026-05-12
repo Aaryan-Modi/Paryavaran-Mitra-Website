@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Send, CheckCircle, User, Mail, FileText, Briefcase } from 'lucide-react';
+import PageHero from '../components/PageHero/PageHero';
 import './CareerPages.css';
 
 const fullTimeExp = [
@@ -12,19 +13,18 @@ export default function FullTime() {
 
   return (
     <div className="career-subpage ft-theme">
-      {/* SECTION 1: INTRODUCTION */}
-      <section className="career-intro ft-bg">
-        <div className="intro-glass-card">
-          <span className="type-tag">Career Path</span>
-          <h1>Full-Time Impact</h1>
-          <p>Join our core mission. We are looking for dedicated professionals ready to commit to long-term environmental restoration and community leadership.</p>
-          <div className="intro-features">
-            <span><CheckCircle size={18} /> Health Benefits</span>
-            <span><CheckCircle size={18} /> Annual Research Grants</span>
-            <span><CheckCircle size={18} /> Paid Impact Leave</span>
-          </div>
+      <PageHero
+        eyebrow="Career Path"
+        title="Full-Time Impact"
+        subtitle="Join our core mission. Dedicated professionals ready to commit to long-term environmental restoration and community leadership."
+        bgImage="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1920"
+      >
+        <div className="career-hero-features">
+          <span><CheckCircle size={16} /> Health Benefits</span>
+          <span><CheckCircle size={16} /> Annual Research Grants</span>
+          <span><CheckCircle size={16} /> Paid Impact Leave</span>
         </div>
-      </section>
+      </PageHero>
 
       {/* SECTION 2: EXPERIENCE */}
       <section className="career-experience">
