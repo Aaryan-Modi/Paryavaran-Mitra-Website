@@ -36,17 +36,17 @@ The original site is outdated. The goal is a modern, minimal, story-driven websi
 | Contribute / PartTime | Complete | Uses PageHero. Needs dynamic openings from DB + application form (Gemini CLI task). |
 | Contribute / Internship | Complete | Uses PageHero. Needs dynamic openings from DB + application form (Gemini CLI task). |
 | Donate | Complete | Uses PageHero. Needs payment record save to Supabase (Gemini CLI task). |
-| Publications | Complete | Uses PageHero. Magazine archive + books. Needs PDF upload via admin. |
-| Projects | Complete | Uses PageHero. Featured card + 5-card grid, filter by status. Data from `src/data/projects.js`. |
+| Publications | Complete | Uses PageHero. Magazine archive + books. Admin upload exists; public page still reads hardcoded data. |
+| Projects | Complete | Uses PageHero. Featured card + 5-card grid, filter by status. Data from `src/data/projects.js`; admin DB CRUD exists for later switch. |
 | Admin / Login | Complete | `/admin/login` — Supabase email+password auth. No public nav/footer. |
 | Admin / Dashboard | Complete | `/admin` — stat cards, what-you-can-manage overview. Protected by AdminGuard. |
 | Admin / Publications | Complete | Uploads PDFs to Supabase Storage `publications`, inserts/deletes `publications` rows. |
 | Admin / Openings | Complete | CRUD for `job_openings`, with active/inactive status badges. |
-| Admin / Applications | Not built | Codex Task 3 |
-| Admin / Payments | Not built | Codex Task 4 |
-| Admin / Content | Not built | Codex Task 5 |
-| Admin / Projects | Not built | Codex Task 6 |
-| Admin / Subscribers | Not built | Codex Task 7 |
+| Admin / Applications | Complete | Read-only application viewer with opening/type/status filters, detail modal, and status updates. |
+| Admin / Payments | Complete | Read-only donations table with date/tier filters and filtered CSV export. |
+| Admin / Content | Complete | Edits footer/about `site_content` keys and manages team member CRUD. |
+| Admin / Projects | Complete | Full `projects` CRUD, comma-separated tags, status badges, generated slug on create, Up/Down sort persistence. |
+| Admin / Subscribers | Complete | Subscriber table with verified filter, CSV export, badges, and cleanup button for old unverified rows. |
 
 ### Components built
 - `PageHero` — shared header for all non-home pages
@@ -68,6 +68,11 @@ The original site is outdated. The goal is a modern, minimal, story-driven websi
 | `src/admin/AdminDashboard.jsx` + `.css` | Dashboard page |
 | `src/admin/pages/AdminPublications.jsx` | Publications upload/admin table |
 | `src/admin/pages/AdminOpenings.jsx` | Job openings CRUD admin page |
+| `src/admin/pages/AdminApplications.jsx` | Applications viewer, filters, detail modal, status update |
+| `src/admin/pages/AdminPayments.jsx` | Donations read-only table, filters, CSV export |
+| `src/admin/pages/AdminSubscribers.jsx` | Newsletter subscriber table, verified filter, CSV export, stale cleanup |
+| `src/admin/pages/AdminContent.jsx` | Footer/about content editor and team member CRUD |
+| `src/admin/pages/AdminProjects.jsx` | Project CRUD and persisted sort-order controls |
 | `supabase/migrations/001_initial_schema.sql` | Full DB schema + RLS + seed data |
 | `supabase/functions/send-otp/index.ts` | OTP email sender (Resend) |
 | `supabase/functions/verify-otp/index.ts` | OTP verifier |
@@ -81,13 +86,13 @@ Give each task individually with this preamble:
 
 - [x] **Codex 1** — `src/admin/pages/AdminPublications.jsx` — PDF upload to Supabase Storage `publications` bucket + table CRUD
 - [x] **Codex 2** — `src/admin/pages/AdminOpenings.jsx` — job openings CRUD (type/title/dept/description/requirements/salary/deadline/is_active)
-- [ ] **Codex 3** — `src/admin/pages/AdminApplications.jsx` — filterable read-only viewer, status update (pending/shortlisted/rejected)
-- [ ] **Codex 4** — `src/admin/pages/AdminPayments.jsx` — read-only table + CSV export
-- [ ] **Codex 5** — `src/admin/pages/AdminContent.jsx` — key-value editor grouped by section (footer, about, team members CRUD)
-- [ ] **Codex 6** — `src/admin/pages/AdminProjects.jsx` — full CRUD + sort order for projects table
-- [ ] **Codex 7** — `src/admin/pages/AdminSubscribers.jsx` — table of verified/unverified, CSV export, delete old unverified
+- [x] **Codex 3** — `src/admin/pages/AdminApplications.jsx` — filterable read-only viewer, status update (pending/shortlisted/rejected)
+- [x] **Codex 4** — `src/admin/pages/AdminPayments.jsx` — read-only table + CSV export
+- [x] **Codex 5** — `src/admin/pages/AdminContent.jsx` — key-value editor grouped by section (footer, about, team members CRUD)
+- [x] **Codex 6** — `src/admin/pages/AdminProjects.jsx` — full CRUD + sort order for projects table
+- [x] **Codex 7** — `src/admin/pages/AdminSubscribers.jsx` — table of verified/unverified, CSV export, delete old unverified
 
-After each Codex file is done, add its route to the `/admin` nested route block in `src/App.jsx`.
+All Codex admin routes are now added in the `/admin` nested route block in `src/App.jsx`.
 
 ### High priority — Gemini CLI (mechanical updates to existing pages)
 Give each task individually with the same context preamble above.
@@ -96,6 +101,8 @@ Give each task individually with the same context preamble above.
 - [ ] **Gemini 2** — Application form on each career page: name/email/phone/cover letter/resume upload → insert into `applications` table
 - [ ] **Gemini 3** — `Footer.jsx` — fetch address/email/phone/reg numbers from `site_content` table with hardcoded fallbacks
 - [ ] **Gemini 4** — `Donate.jsx` — on form submit, insert into `payments` table (status: "pending")
+- [ ] **Gemini 5** — `Projects.jsx` — replace `src/data/projects.js` with DB-backed `projects` query while preserving featured card/filter behavior
+- [ ] **Gemini 6** — `Publications.jsx` — replace hardcoded publication data with DB-backed `publications` query
 
 ### Medium priority — Claude Code
 - [ ] **About sub-pages** (`ThrustAreas.jsx`, `Team.jsx`, `VisionValues.jsx`) — verify each uses PageHero; apply if not
@@ -127,6 +134,22 @@ All tables defined in `supabase/migrations/001_initial_schema.sql`. Tables:
 
 RLS: all tables public-readable where appropriate; mutations require `auth.role() = 'authenticated'`.
 
+Admin route coverage in `src/App.jsx`:
+- `/admin/publications`
+- `/admin/openings`
+- `/admin/applications`
+- `/admin/payments`
+- `/admin/subscribers`
+- `/admin/content`
+- `/admin/projects`
+
+Admin implementation notes:
+- Supabase client is guarded in all new admin pages; missing env vars show error/empty states instead of crashing.
+- `AdminLayout.css` now includes shared admin helpers for panels, forms, alerts, filters, table actions, status selects, and the applications detail modal.
+- `AdminProjects.jsx` creates `projects.slug` from the title because the DB requires `slug`, although the visible form mirrors the public project content shape.
+- `AdminContent.jsx` writes requested `site_content` keys exactly: `registration_number`, `ngo_quote`, `mission_text`, `founding_year`, `founder_quote`. Existing seed keys like `regd_no`, `mission`, and `founded` remain in the DB unless migrated/cleaned later.
+- `AdminSubscribers.jsx` attempts to delete stale unverified rows; the migration currently has admin SELECT for subscribers but may need an authenticated DELETE policy for this action in production.
+
 ## Supabase setup checklist (for developer)
 
 1. Create free project at supabase.com
@@ -154,4 +177,6 @@ RLS: all tables public-readable where appropriate; mutations require `auth.role(
 - Should the Home page get a Projects teaser section linking to `/projects`?
 - Should `Publications` be split into sub-pages (`/publications/magazine` vs `/publications/books`)?
 - Should the `Contribute` page's "Green Catalyst" section link to a dedicated page?
-- Cloud storage for PDFs: Supabase Storage bucket is planned but not yet connected on the Publications public page (it reads from hardcoded data currently).
+- Should the public pages read only the new content keys or support fallback to seeded legacy keys (`regd_no`, `mission`, `founded`)?
+- Should project admin expose a `featured` toggle before switching the public Projects page to DB-backed data?
+- Cloud storage for PDFs is connected in admin, but the public Publications page still reads hardcoded data.
