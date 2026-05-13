@@ -1,4 +1,5 @@
-/* --- RESET & GLOBAL SUBPAGE STYLES --- */
+/* ===== CAREER SUBPAGES ===== */
+
 .career-subpage {
   font-family: var(--font-sans);
   color: var(--text-dark);
@@ -9,36 +10,37 @@
 .career-hero-features {
   display: flex;
   justify-content: center;
-  gap: 1rem;
+  gap: 0.75rem;
   flex-wrap: wrap;
+  margin-top: 0.25rem;
 }
 
 .career-hero-features span {
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: rgba(255, 255, 255, 0.9);
-  padding: 0.45rem 1rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: rgba(255, 255, 255, 0.88);
+  padding: 0.4rem 0.9rem;
   border-radius: 2px;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   font-weight: 500;
   letter-spacing: 0.02em;
 }
 
-/* --- SECTION 2: EXPERIENCE (THE STACK) --- */
+/* ---- Section 2: Experience ---- */
 .career-experience {
-  padding: 70px 10%;
+  padding: var(--spacing-section) var(--container-padding);
   background: var(--off-white);
 }
 
 .exp-inner {
-  max-width: 1200px;
+  max-width: var(--container-max-width);
   margin: 0 auto;
   display: flex;
   align-items: center;
-  gap: 80px;
+  gap: 5rem;
 }
 
 .exp-text-side {
@@ -46,22 +48,25 @@
 }
 
 .exp-text-side h2 {
-  font-size: 3rem;
-  color: #1a472a;
-  margin-bottom: 20px;
+  font-family: var(--font-serif);
+  font-size: 2.2rem;
+  color: var(--green-deep);
+  margin-bottom: 1rem;
+  font-weight: 500;
+  line-height: 1.2;
 }
 
 .exp-text-side p {
-  font-size: 1.2rem;
-  color: #64748b;
+  font-size: 1rem;
+  color: var(--text-mid);
   line-height: 1.7;
+  max-width: 420px;
 }
 
-/* The Editorial Card Stack Logic */
 .editorial-stack {
   flex: 1;
   position: relative;
-  height: 500px;
+  height: 460px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -69,14 +74,14 @@
 
 .exp-card {
   position: absolute;
-  width: 350px;
+  width: 320px;
   background: white;
-  border-radius: 30px;
+  border-radius: 8px;
   overflow: hidden;
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.12);
-  transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.09);
+  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
   opacity: 0;
-  transform: translateY(20px) scale(0.9);
+  transform: translateY(16px) scale(0.96);
   pointer-events: none;
 }
 
@@ -89,126 +94,181 @@
 
 .exp-card img {
   width: 100%;
-  height: 280px;
+  height: 240px;
   object-fit: cover;
 }
 
 .exp-quote {
-  padding: 30px;
+  padding: 1.5rem 1.75rem;
 }
 
 .exp-quote p {
+  font-family: var(--font-serif);
   font-style: italic;
-  font-size: 1.1rem;
-  color: #334155;
-  margin-bottom: 15px;
+  font-size: 1rem;
+  color: var(--text-dark);
+  margin-bottom: 0.75rem;
+  line-height: 1.6;
 }
 
 .exp-quote h4 {
-  color: #1a472a;
-  font-weight: 800;
-  font-size: 1rem;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--green-deep);
 }
 
 .stack-next {
   position: absolute;
-  bottom: -40px;
-  right: 20%;
-  background: #1a472a;
+  bottom: -30px;
+  right: 15%;
   color: white;
   border: none;
-  padding: 12px 25px;
+  padding: 0.6rem 1.4rem;
   border-radius: 100px;
-  font-weight: 700;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.82rem;
   cursor: pointer;
-  transition: 0.3s;
+  transition: opacity 0.25s, transform 0.25s;
   z-index: 20;
 }
 
 .stack-next:hover {
-  background: #f58233;
-  transform: scale(1.05);
+  opacity: 0.85;
+  transform: scale(1.04);
 }
 
-/* --- SECTION 3: RECRUITMENT FORM --- */
+/* ---- Section 3: Recruitment Form ---- */
 .career-recruitment {
-  padding: 70px 10%;
+  padding: var(--spacing-section) var(--container-padding);
   background: var(--green-pale);
 }
 
 .form-container {
-  max-width: 800px;
+  max-width: 760px;
   margin: 0 auto;
-  background: #ffffff;
-  padding: 60px;
-  border-radius: 40px;
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 40px 100px rgba(0,0,0,0.05);
-  text-align: center;
+  background: white;
+  padding: 2.5rem 3rem;
+  border-radius: 8px;
+  border: 1px solid rgba(58, 90, 64, 0.08);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.04);
 }
 
 .form-container h2 {
-  font-size: 2.5rem;
-  margin-bottom: 40px;
-  color: #1a472a;
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  font-weight: 500;
+  margin-bottom: 0.4rem;
+  color: var(--green-deep);
+}
+
+.form-subtext {
+  font-size: 0.9rem;
+  color: var(--text-mid);
+  line-height: 1.6;
+  margin-bottom: 2rem;
 }
 
 .recruitment-form {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 1.1rem;
 }
 
 .form-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 20px;
+  gap: 1.1rem;
 }
 
-.recruitment-form input, 
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.form-field label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  letter-spacing: 0.01em;
+}
+
+.recruitment-form input,
 .recruitment-form textarea,
-.form-select {
+.recruitment-form select {
   width: 100%;
-  padding: 18px 25px;
-  border: 2px solid #f1f5f9;
-  border-radius: 15px;
-  font-size: 1rem;
-  background: #f8fafc;
-  transition: all 0.3s;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  background: var(--off-white);
+  color: var(--text-dark);
+  transition: border-color 0.2s, background 0.2s;
+  appearance: auto;
 }
 
-.recruitment-form input:focus, 
-.recruitment-form textarea:focus {
-  border-color: #f58233;
+.recruitment-form input:focus,
+.recruitment-form textarea:focus,
+.recruitment-form select:focus {
+  border-color: var(--green-soft);
   background: white;
   outline: none;
-  box-shadow: 0 0 0 4px rgba(245, 130, 51, 0.1);
 }
 
 .submit-btn {
-  margin-top: 20px;
-  padding: 20px;
-  border-radius: 15px;
+  margin-top: 0.5rem;
+  padding: 0.85rem 1.5rem;
+  border-radius: 4px;
   border: none;
   color: white;
-  font-size: 1.1rem;
-  font-weight: 800;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 600;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  transition: 0.3s;
+  gap: 0.5rem;
+  transition: opacity 0.2s, transform 0.2s;
+  width: 100%;
 }
 
-/* --- THEME VARIATIONS --- */
-.ft-btn { background: #1a472a; } /* Green */
-.pt-btn { background: #1e3a8a; } /* Blue */
-.in-btn { background: #f58233; } /* Orange */
+.submit-btn:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
 
-/* --- RESPONSIVE FIXES --- */
-@media (max-width: 992px) {
-  .exp-inner { flex-direction: column; text-align: center; }
-  .form-grid { grid-template-columns: 1fr; }
-  .editorial-stack { height: 450px; width: 100%; }
+/* Theme button colors */
+.ft-btn { background: var(--green-deep); }
+.pt-btn { background: #3b5998; }
+.in-btn { background: var(--accent-terracotta); }
+
+/* ---- Responsive ---- */
+@media (max-width: 900px) {
+  .exp-inner {
+    flex-direction: column;
+    gap: 3rem;
+  }
+  .exp-text-side {
+    text-align: left;
+  }
+  .exp-text-side p {
+    max-width: 100%;
+  }
+  .editorial-stack {
+    width: 100%;
+    height: 420px;
+  }
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .form-container {
+    padding: 1.75rem 1.25rem;
+  }
 }

@@ -1,16 +1,20 @@
 import { NavLink, Outlet, useNavigate } from "react-router-dom"
+import {
+  LayoutDashboard, Leaf, FileText, Briefcase, ClipboardList,
+  HandCoins, PenLine, Users
+} from "lucide-react"
 import { supabase } from "../lib/supabase"
 import "./AdminLayout.css"
 
 const NAV = [
-  { to: "/admin", label: "Dashboard", icon: "⊞", end: true },
-  { to: "/admin/projects", label: "Projects", icon: "🌱" },
-  { to: "/admin/publications", label: "Publications", icon: "📄" },
-  { to: "/admin/openings", label: "Job Openings", icon: "💼" },
-  { to: "/admin/applications", label: "Applications", icon: "📋" },
-  { to: "/admin/payments", label: "Donations", icon: "💰" },
-  { to: "/admin/content", label: "Site Content", icon: "✏️" },
-  { to: "/admin/subscribers", label: "Subscribers", icon: "📧" },
+  { to: "/admin", label: "Dashboard", Icon: LayoutDashboard, end: true },
+  { to: "/admin/projects", label: "Projects", Icon: Leaf },
+  { to: "/admin/publications", label: "Publications", Icon: FileText },
+  { to: "/admin/openings", label: "Job Openings", Icon: Briefcase },
+  { to: "/admin/applications", label: "Applications", Icon: ClipboardList },
+  { to: "/admin/payments", label: "Donations", Icon: HandCoins },
+  { to: "/admin/content", label: "Site Content", Icon: PenLine },
+  { to: "/admin/subscribers", label: "Subscribers", Icon: Users },
 ]
 
 export default function AdminLayout() {
@@ -25,7 +29,7 @@ export default function AdminLayout() {
     <div className="admin-layout">
       <aside className="admin-sidebar">
         <div className="admin-sidebar__brand">
-          <span className="admin-sidebar__leaf">🌿</span>
+          <img src="/logo.png" alt="Paryavaran Mitra logo" className="admin-sidebar__logo" />
           <div>
             <p className="admin-sidebar__org">Paryavaran Mitra</p>
             <p className="admin-sidebar__role">Admin Panel</p>
@@ -42,7 +46,9 @@ export default function AdminLayout() {
                 `admin-nav-link${isActive ? " admin-nav-link--active" : ""}`
               }
             >
-              <span className="admin-nav-link__icon">{item.icon}</span>
+              <span className="admin-nav-link__icon">
+                <item.Icon size={16} strokeWidth={1.75} />
+              </span>
               {item.label}
             </NavLink>
           ))}

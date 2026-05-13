@@ -79,7 +79,7 @@
 }
 
 .contribute-donate__btn:hover {
-  background: #1a472a;
+  background: var(--green-mid);
   transform: translateY(-2px);
 }
 
@@ -193,7 +193,7 @@
 
 .gc-nav button:hover {
   transform: scale(1.1);
-  color: var(--accent-orange);
+  color: var(--accent-terracotta);
 }
 
 /* MODAL Override styles */
@@ -266,7 +266,7 @@
 }
 
 .modal-tag {
-  color: var(--accent-orange);
+  color: var(--accent-terracotta);
   font-weight: 700;
   text-transform: uppercase;
   font-size: 0.85rem;

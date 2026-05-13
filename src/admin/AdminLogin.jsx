@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { useNavigate } from "react-router-dom"
+import { Leaf } from "lucide-react"
 import { supabase } from "../lib/supabase"
 import "./AdminLogin.css"
 
@@ -31,7 +32,7 @@ export default function AdminLogin() {
     <div className="admin-login">
       <div className="admin-login__card">
         <div className="admin-login__brand">
-          <span className="admin-login__leaf">🌿</span>
+          <span className="admin-login__leaf"><Leaf size={22} strokeWidth={1.5} /></span>
           <div>
             <p className="admin-login__org">Paryavaran Mitra</p>
             <p className="admin-login__role">Staff Portal</p>

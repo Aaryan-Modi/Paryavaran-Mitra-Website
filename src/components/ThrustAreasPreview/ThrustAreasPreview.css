@@ -1,6 +1,6 @@
 .thrust-preview {
   padding: var(--spacing-section) var(--container-padding);
-  background-color: var(--off-white);
+  background-color: var(--green-pale);
 }
 
 .thrust-preview__inner {
@@ -8,12 +8,23 @@
   margin: 0 auto;
 }
 
+.thrust-preview__eyebrow {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-olive);
+  margin-bottom: 0.75rem;
+}
+
 .thrust-preview__title {
   font-family: var(--font-serif);
-  font-size: 2.5rem;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
   font-weight: 500;
-  color: var(--text-dark);
-  margin-bottom: 3rem;
+  color: var(--green-deep);
+  margin-bottom: 2.5rem;
   letter-spacing: -0.01em;
 }
 

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { Leaf, BookOpen, Scale, Users, Network, Globe } from "lucide-react";
 import PageHero from "../components/PageHero/PageHero";
 import TeamCarousel from "../components/TeamCarousel/TeamCarousel";
 import PersonModal from "../components/PersonModal/PersonModal";
@@ -163,37 +164,37 @@ export default function About() {
           </div>
           <ul className="about-thrust__list">
             <li>
-              <span className="thrust-icon">🌿</span>
+              <span className="thrust-icon"><Leaf size={16} strokeWidth={1.5} /></span>
               <Link to="/about/thrust-areas#hearings">
                 Environmental Public Hearings
               </Link>
             </li>
             <li>
-              <span className="thrust-icon">📚</span>
+              <span className="thrust-icon"><BookOpen size={16} strokeWidth={1.5} /></span>
               <Link to="/about/thrust-areas#education">
                 Environmental Awareness Programmes
               </Link>
             </li>
             <li>
-              <span className="thrust-icon">⚖️</span>
+              <span className="thrust-icon"><Scale size={16} strokeWidth={1.5} /></span>
               <Link to="/about/thrust-areas#advocacy">
                 Advocacy & Legal Interventions
               </Link>
             </li>
             <li>
-              <span className="thrust-icon">👥</span>
+              <span className="thrust-icon"><Users size={16} strokeWidth={1.5} /></span>
               <Link to="/about/thrust-areas#training">
                 Training & Capacity Building
               </Link>
             </li>
             <li>
-              <span className="thrust-icon">🔗</span>
+              <span className="thrust-icon"><Network size={16} strokeWidth={1.5} /></span>
               <Link to="/about/thrust-areas#networking">
                 Networking Initiatives
               </Link>
             </li>
             <li>
-              <span className="thrust-icon">🌍</span>
+              <span className="thrust-icon"><Globe size={16} strokeWidth={1.5} /></span>
               <Link to="/about/thrust-areas#international">
                 International Environmental Engagement
               </Link>

@@ -1,18 +1,25 @@
 /* ===== TIMELINE — HORIZONTAL STORY SCROLL ===== */
 
 .tl {
-  padding: 3.5rem 0 4rem;
-  background-color: var(--off-white);
+  padding: 3rem 0 3.5rem;
+  background-color: var(--green-deep);
   overflow: hidden;
 }
 
 /* ---- Head ---- */
 .tl__head {
-  padding: 0 3rem 2.5rem;
+  padding: 0 3rem 2rem;
   max-width: var(--container-max-width);
   display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.tl__head-left {
+  display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0.35rem;
 }
 
 .tl__eyebrow {
@@ -21,14 +28,14 @@
   font-weight: 500;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--text-faint);
+  color: var(--green-soft);
 }
 
 .tl__heading {
   font-family: var(--font-serif);
-  font-size: clamp(1.5rem, 2.8vw, 2rem);
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
   font-weight: 500;
-  color: var(--text-dark);
+  color: var(--off-white);
   letter-spacing: -0.02em;
   line-height: 1.15;
 }
@@ -37,9 +44,9 @@
 .tl__progress {
   display: flex;
   align-items: center;
-  gap: 6px;
-  margin-top: 1rem;
+  gap: 8px;
   position: relative;
+  padding-bottom: 0.1rem;
 }
 
 .tl__prog-bar {
@@ -52,24 +59,25 @@
   width: calc(var(--prog, 0) * 100%);
   transition: width 0.1s;
   z-index: 0;
+  opacity: 0.5;
 }
 
 .tl__prog-dot {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  border: 1.5px solid var(--green-soft);
+  border: 1.5px solid rgba(163, 177, 138, 0.4);
   background: transparent;
   flex-shrink: 0;
   position: relative;
   z-index: 1;
-  transition: background 0.3s;
+  transition: background 0.3s, border-color 0.3s;
 }
 
 /* ---- Track wrapper ---- */
 .tl__wrap {
   overflow: hidden;
-  padding: 1rem 3rem 3.5rem;
+  padding: 0.75rem 3rem 3rem;
 }
 
 .tl__track {
@@ -82,84 +90,101 @@
 
 /* ---- Individual card ---- */
 .tl__card {
-  width: 340px;
+  width: 460px;
   flex-shrink: 0;
-  padding-right: 2.5rem;
+  padding-right: 2.25rem;
   position: relative;
 }
 
 .tl__card-inner {
-  background: #fff;
-  border: 1px solid rgba(0, 0, 0, 0.06);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 4px;
-  padding: 2rem 1.75rem 1.75rem;
+  padding: 2rem 2rem 1.75rem;
   position: relative;
   overflow: hidden;
-  transition: box-shadow 0.25s var(--ease-gentle);
+  transition: background 0.3s ease, border-color 0.3s ease;
+  backdrop-filter: blur(4px);
 }
 
 .tl__card-inner:hover {
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.07);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.tl__card-inner::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent, var(--green-soft));
+  opacity: 0.7;
 }
 
 /* Ghost chapter number behind card */
 .tl__ghost-num {
   position: absolute;
-  top: -1.2rem;
-  left: 1rem;
+  top: -1.5rem;
+  left: 0.75rem;
   font-family: var(--font-serif);
-  font-size: 5rem;
+  font-size: 6rem;
   font-weight: 700;
   color: transparent;
-  -webkit-text-stroke: 1px rgba(58, 90, 64, 0.08);
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.06);
   line-height: 1;
   pointer-events: none;
   user-select: none;
   z-index: 0;
 }
 
-/* Accent bar (uses CSS variable per card) */
-.tl__accent-bar {
-  width: 32px;
-  height: 3px;
-  background: var(--accent, var(--green-soft));
-  border-radius: 2px;
-  margin-bottom: 1rem;
+.tl__card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.1rem;
 }
 
 /* Phase label */
 .tl__phase {
-  display: inline-block;
   font-family: var(--font-sans);
-  font-size: 0.62rem;
+  font-size: 0.6rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--accent, var(--green-mid));
-  margin-bottom: 0.85rem;
+  color: var(--accent, var(--green-soft));
   opacity: 0.9;
 }
 
 /* Dotted connector between cards */
 .tl__connector {
-  position: absolute;
-  right: 0.25rem;
-  top: 2.5rem;
-  width: 2rem;
-  color: var(--green-soft);
-  opacity: 0.6;
+  width: 56px;
+  color: rgba(163, 177, 138, 0.4);
+  flex-shrink: 0;
 }
 
 .tl__connector svg {
   width: 100%;
   height: auto;
+  display: block;
+}
+
+/* Accent bar */
+.tl__accent-bar {
+  width: 28px;
+  height: 2px;
+  background: var(--accent, var(--green-soft));
+  border-radius: 2px;
+  margin-bottom: 0.85rem;
+  opacity: 0.8;
 }
 
 .tl__title {
   font-family: var(--font-serif);
-  font-size: 1.2rem;
+  font-size: 1.3rem;
   font-weight: 600;
-  color: var(--text-dark);
+  color: var(--off-white);
   margin-bottom: 0.75rem;
   line-height: 1.25;
   letter-spacing: -0.01em;
@@ -167,10 +192,22 @@
 
 .tl__body {
   font-family: var(--font-sans);
-  font-size: 0.86rem;
+  font-size: 0.88rem;
   font-weight: 300;
-  color: var(--text-light);
-  line-height: 1.7;
+  color: rgba(250, 249, 246, 0.7);
+  line-height: 1.75;
+  margin-bottom: 1rem;
+}
+
+.tl__detail {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent, var(--green-soft));
+  opacity: 0.6;
 }
 
 /* CTA link on last card */
@@ -182,21 +219,21 @@
   font-family: var(--font-sans);
   font-size: 0.82rem;
   font-weight: 500;
-  color: var(--green-deep);
+  color: var(--off-white);
   text-decoration: none;
   padding-bottom: 0.15rem;
-  border-bottom: 1px solid var(--green-soft);
+  border-bottom: 1px solid rgba(250, 249, 246, 0.2);
   transition: color 0.2s, border-color 0.2s;
 }
 
 .tl__cta:hover {
-  color: var(--green-mid);
-  border-color: var(--green-mid);
+  color: var(--green-soft);
+  border-color: var(--green-soft);
 }
 
 /* End spacer */
 .tl__end {
-  width: 100px;
+  width: 120px;
   flex-shrink: 0;
   display: flex;
   align-items: flex-start;
@@ -205,9 +242,9 @@
 
 .tl__end span {
   font-family: var(--font-serif);
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   font-style: italic;
-  color: var(--text-faint);
+  color: rgba(250, 249, 246, 0.25);
   writing-mode: vertical-lr;
   transform: rotate(180deg);
 }
@@ -219,11 +256,11 @@
   gap: 0.5rem;
   padding: 0 3rem;
   font-family: var(--font-sans);
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   font-weight: 400;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--text-faint);
+  color: rgba(163, 177, 138, 0.45);
 }
 
 @media (max-width: 600px) {
@@ -234,8 +271,14 @@
     padding-right: 1.5rem;
   }
 
+  .tl__head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
   .tl__card {
-    width: 290px;
-    padding-right: 1.75rem;
+    width: 300px;
+    padding-right: 1.5rem;
   }
 }

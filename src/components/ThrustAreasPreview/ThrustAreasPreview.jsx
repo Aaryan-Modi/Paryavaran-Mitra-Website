@@ -32,6 +32,7 @@ export default function ThrustAreasPreview() {
   return (
     <section className="thrust-preview" id="thrust-areas-preview">
       <div className="thrust-preview__inner">
+        <span className="thrust-preview__eyebrow">What we do</span>
         <h2 className="thrust-preview__title">Our Thrust Areas</h2>
         <div className="thrust-preview__grid">
           {thrustAreas.map((area, i) => (

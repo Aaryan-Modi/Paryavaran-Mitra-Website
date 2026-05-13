@@ -28,8 +28,14 @@
   margin-bottom: 1rem;
 }
 
-.admin-sidebar__leaf {
-  font-size: 1.5rem;
+.admin-sidebar__logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: contain;
+  background: rgba(255, 255, 255, 0.92);
+  padding: 3px;
+  flex: 0 0 auto;
 }
 
 .admin-sidebar__org {

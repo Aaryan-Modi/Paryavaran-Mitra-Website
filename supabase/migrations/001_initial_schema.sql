@@ -99,7 +99,10 @@ create table if not exists payments (
 
 alter table payments enable row level security;
 -- No public read — only admin
-create policy "payments_write_public" on payments for insert using (true) with check (true);
+create policy "payments_write_public"
+on payments
+for insert
+with check (true);
 create policy "payments_admin_read" on payments for select
   using (auth.role() = 'authenticated');
 
@@ -138,7 +141,10 @@ create table if not exists applications (
 );
 
 alter table applications enable row level security;
-create policy "applications_insert" on applications for insert using (true) with check (true);
+create policy "applications_insert"
+on applications
+for insert
+with check (true);
 create policy "applications_admin" on applications for all
   using (auth.role() = 'authenticated');
 
@@ -153,7 +159,10 @@ create table if not exists newsletter_subscribers (
 );
 
 alter table newsletter_subscribers enable row level security;
-create policy "newsletter_insert" on newsletter_subscribers for insert using (true) with check (true);
+create policy "newsletter_insert"
+on newsletter_subscribers
+for insert
+with check (true);
 create policy "newsletter_upsert" on newsletter_subscribers for update using (true);
 create policy "newsletter_admin" on newsletter_subscribers for select
   using (auth.role() = 'authenticated');

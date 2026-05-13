@@ -1,7 +1,7 @@
 .impact {
   position: relative;
   background-color: var(--green-numbers);
-  padding: 7rem 2rem;
+  padding: var(--spacing-section) var(--container-padding);
   overflow: hidden;
 }
 

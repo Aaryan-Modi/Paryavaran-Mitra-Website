@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react"
+import { Leaf, HandCoins, ClipboardList, Users } from "lucide-react"
 import { supabase } from "../lib/supabase"
 import "./AdminDashboard.css"
 
 const STAT_DEFS = [
-  { key: "projects", label: "Projects", icon: "🌱", table: "projects", color: "green" },
-  { key: "payments", label: "Donations", icon: "💰", table: "payments", color: "amber" },
-  { key: "applications", label: "Applications", icon: "📋", table: "applications", color: "blue" },
-  { key: "subscribers", label: "Subscribers", icon: "📧", table: "newsletter_subscribers", color: "teal" },
+  { key: "projects", label: "Projects", Icon: Leaf, table: "projects", color: "green" },
+  { key: "payments", label: "Donations", Icon: HandCoins, table: "payments", color: "amber" },
+  { key: "applications", label: "Applications", Icon: ClipboardList, table: "applications", color: "blue" },
+  { key: "subscribers", label: "Subscribers", Icon: Users, table: "newsletter_subscribers", color: "teal" },
 ]
 
 export default function AdminDashboard() {
@@ -40,7 +41,7 @@ export default function AdminDashboard() {
       <div className="admin-stats-grid">
         {STAT_DEFS.map((s) => (
           <div key={s.key} className={`admin-stat-card admin-stat-card--${s.color}`}>
-            <span className="admin-stat-card__icon">{s.icon}</span>
+            <span className="admin-stat-card__icon"><s.Icon size={18} strokeWidth={1.75} /></span>
             <div>
               <p className="admin-stat-card__value">
                 {loading ? "—" : (stats[s.key] ?? 0)}

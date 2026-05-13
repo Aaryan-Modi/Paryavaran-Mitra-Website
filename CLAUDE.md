@@ -47,9 +47,9 @@ src/
   data/
     projects.js         — Static seed data for 6 projects (swap to DB query when admin is connected)
   components/
-    Hero/               — Home hero slideshow (full-height, 3-image)
+    Hero/               — Home hero: horizontal marquee filmstrip + editorial text + stat cards
     PageHero/           — Shared page header for all non-home pages
-    Timeline/           — GSAP horizontal story scroll (home page)
+    Timeline/           — GSAP horizontal story scroll (home page) — dark green bg, 460px cards, stagger animation
     Navbar/             — Sticky top nav
     Footer/             — Site footer (includes OTP newsletter flow + Staff Login link)
     WhyNow/             — "Why Now" section (home)
@@ -144,7 +144,17 @@ Public pages are wrapped in `<PublicLayout>` (Navbar + children + Footer + InfoB
 Admin pages bypass PublicLayout entirely — they have their own sidebar.
 
 ### GSAP Horizontal Scroll (Timeline)
-`src/components/Timeline/` implements a pinned horizontal GSAP scroll. 5 story chapters, white cards, ghost numbers, accent bars, dotted SVG connectors. Last card links to `/about`.
+`src/components/Timeline/` implements a pinned horizontal GSAP scroll. 5 story chapters on a dark `--green-deep` background. Cards are 460px wide with frosted-glass styling, ghost numbers, per-chapter accent bars, and a staggered entrance animation. Last card links to `/about`.
+
+### Design Rules (enforced)
+- Never use emojis in any public-facing component — use Lucide React icons instead
+- No hardcoded colors — always use design tokens from `src/index.css`
+- No `--accent-orange` — use `--accent-terracotta` or `--accent-olive`
+- Section padding must use `var(--spacing-section)` (44px) or `var(--spacing-block)` (36px)
+- Alternate section backgrounds for visual rhythm: `--off-white` → `--green-pale` → `--green-numbers` etc.
+
+### Donate QR Flow
+Donate page submit shows a QR code modal. QR image must be placed at `/public/donate-qr.png`. The modal includes UPI instructions and 80G receipt guidance.
 
 ## Database Tables (Supabase)
 
