@@ -1,5 +1,4 @@
-import { Routes, Route, useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar/Navbar";
 import FullTime from './pages/FullTime';
 import PartTime from './pages/PartTime';
@@ -21,6 +20,8 @@ import AdminLogin from "./admin/AdminLogin";
 import AdminGuard from "./admin/AdminGuard";
 import AdminLayout from "./admin/AdminLayout";
 import AdminDashboard from "./admin/AdminDashboard";
+import AdminPublications from "./admin/pages/AdminPublications";
+import AdminOpenings from "./admin/pages/AdminOpenings";
 
 function PublicLayout({ children }) {
   return (
@@ -63,8 +64,8 @@ export default function App() {
           }
         >
           <Route index element={<AdminDashboard />} />
-          {/* CRUD pages added by Codex — import and add as child routes here */}
-          {/* Example: <Route path="projects" element={<AdminProjects />} /> */}
+          <Route path="publications" element={<AdminPublications />} />
+          <Route path="openings" element={<AdminOpenings />} />
         </Route>
       </Routes>
     </>

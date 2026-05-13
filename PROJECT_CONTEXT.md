@@ -40,8 +40,8 @@ The original site is outdated. The goal is a modern, minimal, story-driven websi
 | Projects | Complete | Uses PageHero. Featured card + 5-card grid, filter by status. Data from `src/data/projects.js`. |
 | Admin / Login | Complete | `/admin/login` — Supabase email+password auth. No public nav/footer. |
 | Admin / Dashboard | Complete | `/admin` — stat cards, what-you-can-manage overview. Protected by AdminGuard. |
-| Admin / Publications | Not built | Codex Task 1 |
-| Admin / Openings | Not built | Codex Task 2 |
+| Admin / Publications | Complete | Uploads PDFs to Supabase Storage `publications`, inserts/deletes `publications` rows. |
+| Admin / Openings | Complete | CRUD for `job_openings`, with active/inactive status badges. |
 | Admin / Applications | Not built | Codex Task 3 |
 | Admin / Payments | Not built | Codex Task 4 |
 | Admin / Content | Not built | Codex Task 5 |
@@ -66,6 +66,8 @@ The original site is outdated. The goal is a modern, minimal, story-driven websi
 | `src/admin/AdminLogin.jsx` + `.css` | Login page |
 | `src/admin/AdminLayout.jsx` + `.css` | Sidebar layout + shared admin CSS |
 | `src/admin/AdminDashboard.jsx` + `.css` | Dashboard page |
+| `src/admin/pages/AdminPublications.jsx` | Publications upload/admin table |
+| `src/admin/pages/AdminOpenings.jsx` | Job openings CRUD admin page |
 | `supabase/migrations/001_initial_schema.sql` | Full DB schema + RLS + seed data |
 | `supabase/functions/send-otp/index.ts` | OTP email sender (Resend) |
 | `supabase/functions/verify-otp/index.ts` | OTP verifier |
@@ -77,8 +79,8 @@ The original site is outdated. The goal is a modern, minimal, story-driven websi
 Give each task individually with this preamble:
 > "React 19 + Vite. Supabase client from `src/lib/supabase.js`. Admin pages are children of `AdminLayout`. Shared CSS in `src/admin/AdminLayout.css` (classes: `.admin-table`, `.admin-btn--primary`, `.admin-btn--danger`, `.admin-badge--green`, `.admin-input`). Design tokens: `--green-deep #3a5a40`, `--off-white #faf9f6`, `--accent-terracotta #c87965`. DM Sans / Lora fonts."
 
-- [ ] **Codex 1** — `src/admin/pages/AdminPublications.jsx` — PDF upload to Supabase Storage `publications` bucket + table CRUD
-- [ ] **Codex 2** — `src/admin/pages/AdminOpenings.jsx` — job openings CRUD (type/title/dept/description/requirements/salary/deadline/is_active)
+- [x] **Codex 1** — `src/admin/pages/AdminPublications.jsx` — PDF upload to Supabase Storage `publications` bucket + table CRUD
+- [x] **Codex 2** — `src/admin/pages/AdminOpenings.jsx` — job openings CRUD (type/title/dept/description/requirements/salary/deadline/is_active)
 - [ ] **Codex 3** — `src/admin/pages/AdminApplications.jsx` — filterable read-only viewer, status update (pending/shortlisted/rejected)
 - [ ] **Codex 4** — `src/admin/pages/AdminPayments.jsx` — read-only table + CSV export
 - [ ] **Codex 5** — `src/admin/pages/AdminContent.jsx` — key-value editor grouped by section (footer, about, team members CRUD)
