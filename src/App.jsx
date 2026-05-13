@@ -22,6 +22,9 @@ import AdminLayout from "./admin/AdminLayout";
 import AdminDashboard from "./admin/AdminDashboard";
 import AdminPublications from "./admin/pages/AdminPublications";
 import AdminOpenings from "./admin/pages/AdminOpenings";
+import AdminApplications from "./admin/pages/AdminApplications";
+import AdminPayments from "./admin/pages/AdminPayments";
+import AdminSubscribers from "./admin/pages/AdminSubscribers";
 
 function PublicLayout({ children }) {
   return (
@@ -66,6 +69,9 @@ export default function App() {
           <Route index element={<AdminDashboard />} />
           <Route path="publications" element={<AdminPublications />} />
           <Route path="openings" element={<AdminOpenings />} />
+          <Route path="applications" element={<AdminApplications />} />
+          <Route path="payments" element={<AdminPayments />} />
+          <Route path="subscribers" element={<AdminSubscribers />} />
         </Route>
       </Routes>
     </>
