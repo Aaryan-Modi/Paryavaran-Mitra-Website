@@ -1,17 +1,25 @@
 # Project Context — Paryavaran Mitra Website
 
-_Last updated: 2026-05-12_
+_Last updated: 2026-05-13_
 
 ## What this is
 
 A complete redevelopment of [paryavaranmitra.org.in](https://paryavaranmitra.org.in/) from scratch.  
 The original site is outdated. The goal is a modern, minimal, story-driven website that extends the brand while feeling editorial and credible — not corporate or NGO-generic.
 
+## Architecture
+
+- **Frontend**: React 19 + Vite 7 (SWC), React Router v6, GSAP 3 + ScrollTrigger, Tailwind CSS v4, Lucide React
+- **Backend**: Supabase (PostgreSQL + Auth + Storage + Edge Functions)
+- **Email**: Resend.com (for newsletter OTP verification)
+- **Fonts**: `Lora` (serif) + `DM Sans` (sans-serif)
+- **Design tokens**: `src/index.css` — see CLAUDE.md for full table
+
 ## What's been built
 
 ### Design system
-- **Fonts**: `Lora` (serif, creative, warm, somewhat rounded) + `DM Sans` (sans, geometric, classy). Chosen specifically to be minimalist-proper, not funky, not stiff professional.
-- **Color tokens** in `src/index.css`: deep greens, muted terracotta, off-white backgrounds, sand.
+- **Fonts**: `Lora` + `DM Sans`. Never use Playfair Display or Inter.
+- **Color tokens** in `src/index.css`: deep greens, muted terracotta, off-white backgrounds.
 - **Spacing tokens**: `--spacing-section: 44px`, `--spacing-block: 36px`. Intentionally compact.
 
 ### Pages — completion status
@@ -24,61 +32,124 @@ The original site is outdated. The goal is a modern, minimal, story-driven websi
 | About / Team | Built | Full team page with grid. Check if it uses PageHero. |
 | About / VisionValues | Built | Check if it uses PageHero. |
 | Contribute (overview) | Complete | Uses PageHero. Has open roles modal, donate teaser, Green Catalyst section. |
-| Contribute / FullTime | Complete | Uses PageHero with career features. |
-| Contribute / PartTime | Complete | Uses PageHero with career features. |
-| Contribute / Internship | Complete | Uses PageHero with career features. |
-| Donate | Complete | Uses PageHero. Impact tier cards + donation form (simulated gateway). |
-| Publications | Complete | Uses PageHero. Magazine archive with year/month filter, books grid. |
-| Projects | Not started | Mentioned in original site. Needs design + build. |
+| Contribute / FullTime | Complete | Uses PageHero. Needs dynamic openings from DB + application form (Gemini CLI task). |
+| Contribute / PartTime | Complete | Uses PageHero. Needs dynamic openings from DB + application form (Gemini CLI task). |
+| Contribute / Internship | Complete | Uses PageHero. Needs dynamic openings from DB + application form (Gemini CLI task). |
+| Donate | Complete | Uses PageHero. Needs payment record save to Supabase (Gemini CLI task). |
+| Publications | Complete | Uses PageHero. Magazine archive + books. Needs PDF upload via admin. |
+| Projects | Complete | Uses PageHero. Featured card + 5-card grid, filter by status. Data from `src/data/projects.js`. |
+| Admin / Login | Complete | `/admin/login` — Supabase email+password auth. No public nav/footer. |
+| Admin / Dashboard | Complete | `/admin` — stat cards, what-you-can-manage overview. Protected by AdminGuard. |
+| Admin / Publications | Not built | Codex Task 1 |
+| Admin / Openings | Not built | Codex Task 2 |
+| Admin / Applications | Not built | Codex Task 3 |
+| Admin / Payments | Not built | Codex Task 4 |
+| Admin / Content | Not built | Codex Task 5 |
+| Admin / Projects | Not built | Codex Task 6 |
+| Admin / Subscribers | Not built | Codex Task 7 |
 
-### Components
-- `PageHero` — shared header for all non-home pages. Created to unify page entry experience.
-- `Timeline` — redesigned: 5-chapter horizontal GSAP scroll, story card format with chapter numbers, accent bars, dotted connectors, CTA on last card to `/about`.
-- All other components: functional but may have inconsistent spacing or old font references.
+### Components built
+- `PageHero` — shared header for all non-home pages
+- `Timeline` — 5-chapter horizontal GSAP scroll, story card format
+- `AdminGuard` — session-check wrapper, redirects to `/admin/login`
+- `AdminLayout` — sidebar nav for all admin pages (Outlet-based)
+- `AdminDashboard` — overview with stat counts from Supabase
+- `AdminLogin` — email+password login card
+
+### Key new files this session
+| File | Purpose |
+|---|---|
+| `src/lib/supabase.js` | Supabase client (gracefully no-ops if env not set) |
+| `src/data/projects.js` | Static seed data for 6 projects (swap to DB query later) |
+| `src/pages/Projects.jsx` + `.css` | Projects page — featured + grid layout |
+| `src/admin/AdminGuard.jsx` | Route protection |
+| `src/admin/AdminLogin.jsx` + `.css` | Login page |
+| `src/admin/AdminLayout.jsx` + `.css` | Sidebar layout + shared admin CSS |
+| `src/admin/AdminDashboard.jsx` + `.css` | Dashboard page |
+| `supabase/migrations/001_initial_schema.sql` | Full DB schema + RLS + seed data |
+| `supabase/functions/send-otp/index.ts` | OTP email sender (Resend) |
+| `supabase/functions/verify-otp/index.ts` | OTP verifier |
+| `.env.local.example` | Env var template |
 
 ## What still needs work
 
-### High priority
-- [ ] **About sub-pages** (`ThrustAreas`, `Team`, `VisionValues`) — check if they have their own non-standard headers and apply PageHero to each.
-- [ ] **Projects page** — not yet created. Needs a design pass and build.
-- [ ] **Navbar** — not reviewed in recent session. May need font/spacing updates.
-- [ ] **Footer** — not reviewed. May need updates.
-- [ ] **WhyNow section** (home) — not reviewed in recent session. May look plain.
+### High priority — Codex (CRUD admin pages)
+Give each task individually with this preamble:
+> "React 19 + Vite. Supabase client from `src/lib/supabase.js`. Admin pages are children of `AdminLayout`. Shared CSS in `src/admin/AdminLayout.css` (classes: `.admin-table`, `.admin-btn--primary`, `.admin-btn--danger`, `.admin-badge--green`, `.admin-input`). Design tokens: `--green-deep #3a5a40`, `--off-white #faf9f6`, `--accent-terracotta #c87965`. DM Sans / Lora fonts."
 
-### Medium priority
-- [ ] **ThrustAreasPreview** (home) — review for padding/font consistency.
-- [ ] **ImpactNumbers** (home) — review for design consistency.
-- [ ] **Career pages** — `CareerPages.css` uses hard-coded `#1a472a` colors instead of `var(--green-deep)`. Should align with design tokens.
-- [ ] **Form styling** — Career page forms use their own input styles. Should be unified with Donate form styles.
-- [ ] **Hero slider** (home) — works but text could be improved for first-impression impact.
-- [ ] **Mobile responsiveness** — multiple pages need mobile testing.
+- [ ] **Codex 1** — `src/admin/pages/AdminPublications.jsx` — PDF upload to Supabase Storage `publications` bucket + table CRUD
+- [ ] **Codex 2** — `src/admin/pages/AdminOpenings.jsx` — job openings CRUD (type/title/dept/description/requirements/salary/deadline/is_active)
+- [ ] **Codex 3** — `src/admin/pages/AdminApplications.jsx` — filterable read-only viewer, status update (pending/shortlisted/rejected)
+- [ ] **Codex 4** — `src/admin/pages/AdminPayments.jsx` — read-only table + CSV export
+- [ ] **Codex 5** — `src/admin/pages/AdminContent.jsx` — key-value editor grouped by section (footer, about, team members CRUD)
+- [ ] **Codex 6** — `src/admin/pages/AdminProjects.jsx` — full CRUD + sort order for projects table
+- [ ] **Codex 7** — `src/admin/pages/AdminSubscribers.jsx` — table of verified/unverified, CSV export, delete old unverified
+
+After each Codex file is done, add its route to the `/admin` nested route block in `src/App.jsx`.
+
+### High priority — Gemini CLI (mechanical updates to existing pages)
+Give each task individually with the same context preamble above.
+
+- [ ] **Gemini 1** — `FullTime.jsx`, `PartTime.jsx`, `Internship.jsx` — `useEffect` to fetch `job_openings` filtered by type from Supabase, replace hardcoded roles
+- [ ] **Gemini 2** — Application form on each career page: name/email/phone/cover letter/resume upload → insert into `applications` table
+- [ ] **Gemini 3** — `Footer.jsx` — fetch address/email/phone/reg numbers from `site_content` table with hardcoded fallbacks
+- [ ] **Gemini 4** — `Donate.jsx` — on form submit, insert into `payments` table (status: "pending")
+
+### Medium priority — Claude Code
+- [ ] **About sub-pages** (`ThrustAreas.jsx`, `Team.jsx`, `VisionValues.jsx`) — verify each uses PageHero; apply if not
+- [ ] **Navbar** — review for font/spacing token alignment; may still reference old fonts
+- [ ] **WhyNow section** (home) — review for design consistency
+- [ ] **ThrustAreasPreview** + **ImpactNumbers** (home) — review padding/font consistency
+- [ ] **CareerPages.css** — still has `#1a472a` hardcodes instead of `var(--green-deep)`; also may have `font-family: 'Inter'`
+- [ ] **Home page** — add Projects section / "Our Work" teaser that links to `/projects`
 
 ### Low priority
-- [ ] Replace all Unsplash placeholder images with real NGO photography.
-- [ ] Replace placeholder team photos (currently empty `photoUrl: ""`) with real images.
-- [ ] Publications magazine covers — currently placeholder images.
-- [ ] Real payment gateway integration (currently simulated).
-- [ ] Replace mock staff testimonial data with real people/content.
+- [ ] Replace all Unsplash placeholder images with real NGO photography
+- [ ] Replace placeholder team photos (`photoUrl: ""`) with real images
+- [ ] Publications magazine covers — currently placeholder images
+- [ ] Real payment gateway integration (currently simulated + writes "pending" to DB)
+- [ ] Mobile responsiveness — multiple pages need testing
+- [ ] Hero slider (home) — text and layout could be improved
+
+## Database schema (Supabase PostgreSQL)
+
+All tables defined in `supabase/migrations/001_initial_schema.sql`. Tables:
+- `site_content` — key-value for admin-editable text (section + key unique)
+- `projects` — project cards shown at /projects
+- `team_members` — team page data
+- `publications` — PDFs uploaded by admin
+- `payments` — donation records
+- `job_openings` — postings created by admin, shown on career pages
+- `applications` — from public career forms
+- `newsletter_subscribers` — OTP-verified email subs
+
+RLS: all tables public-readable where appropriate; mutations require `auth.role() = 'authenticated'`.
+
+## Supabase setup checklist (for developer)
+
+1. Create free project at supabase.com
+2. Copy `VITE_SUPABASE_URL` + `VITE_SUPABASE_ANON_KEY` from Settings → API
+3. Create `.env.local` using `.env.local.example`
+4. Run `supabase/migrations/001_initial_schema.sql` in Supabase SQL Editor
+5. Create Storage buckets: `publications` (public), `resumes` (private)
+6. Deploy edge functions: `supabase functions deploy send-otp && supabase functions deploy verify-otp`
+7. Set secret: `supabase secrets set RESEND_API_KEY=re_xxxx`
+8. Create admin user in Supabase → Auth → Users
 
 ## Design decisions made
 
-- **PageHero height**: 360px minimum, with bg-image + green gradient overlay. Compact but substantial.
-- **Timeline cards**: White card on off-white background. Ghost chapter numbers, colored accent bars per chapter, dotted SVG connectors. Last card links to /about.
-- **Section spacing**: Reduced from 60px to 44px (section), 48px to 36px (block). Felt more editorial, less corporate.
-- **Font choice rationale**: Lora over Playfair Display because Playfair is more editorial/magazine; Lora is warmer and less formal while still being proper. DM Sans over Inter because DM Sans has more geometric personality without being casual.
-- **Contribute hero**: Replaced separate `<section>` with `PageHero` + children for the "Explore Open Roles" button.
-- **Career pages**: Glass card pattern removed. PageHero replaces the career-intro section, feature badges moved into PageHero children.
+- **PageHero height**: 360px minimum, bg-image + green gradient overlay.
+- **Timeline cards**: White card on off-white. Ghost chapter numbers, colored accent bars, dotted SVG connectors.
+- **Section spacing**: 44px section, 36px block. Editorial feel, not corporate.
+- **Font choice**: Lora (warmer, less formal serif) + DM Sans (geometric, classy sans).
+- **Admin panel**: Supabase Auth only — no custom admin user table. Single admin role for all staff.
+- **Newsletter verification**: Supabase Edge Function + Resend OTP. 6-digit code, 15-min expiry.
+- **Staff Login link**: Footer bottom, intentionally faint (0.15 opacity white), reveals on hover.
+- **Developer-only areas**: Home page layout, payment gateway config, navbar structure.
 
 ## Decisions still open
 
-- Should the Home page get a "Our Work" section linking to key thrust areas? (Currently ThrustAreasPreview exists but may feel thin.)
-- Publications: Should the magazine archive be its own sub-page (`/publications/magazine`) separate from books?
-- Should there be a `/projects` route? What does it show — completed projects with impact stories?
-- Should the `Contribute` page's "Green Catalyst" section link to a dedicated `/green-catalyst` page?
-
-## External dependencies worth knowing
-
-- All placeholder images come from Unsplash with `?auto=format&fit=crop&w=1920` URLs — these are real images but not the NGO's own content.
-- Google Fonts loads `Lora` + `DM Sans` via preload in `index.html`.
-- GSAP is used only for the Timeline horizontal scroll. No other GSAP usage currently.
-- `react-intersection-observer` is in dependencies but usage should be verified.
+- Should the Home page get a Projects teaser section linking to `/projects`?
+- Should `Publications` be split into sub-pages (`/publications/magazine` vs `/publications/books`)?
+- Should the `Contribute` page's "Green Catalyst" section link to a dedicated page?
+- Cloud storage for PDFs: Supabase Storage bucket is planned but not yet connected on the Publications public page (it reads from hardcoded data currently).

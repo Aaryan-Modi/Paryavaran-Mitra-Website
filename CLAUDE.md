@@ -6,6 +6,8 @@ A modern React + Vite redevelopment of [paryavaranmitra.org.in](https://paryavar
 
 - **React 19** + **Vite 7** (SWC)
 - **React Router v6** for routing
+- **Supabase** — PostgreSQL DB + Auth + Storage + Edge Functions (BaaS)
+- **Resend.com** — transactional email for newsletter OTP
 - **GSAP 3** + ScrollTrigger for horizontal scroll animations (Timeline)
 - **Tailwind CSS v4** (imported via `@import "tailwindcss"` in index.css, utility-first as fallback)
 - **Lucide React** for icons
@@ -31,43 +33,73 @@ All design tokens live in `src/index.css` as CSS custom properties:
 | `--container-max-width` | `1350px` | Max layout width |
 | `--container-padding` | `20px / 40px / 64px` | Responsive side padding |
 
+**Rules:**
+- Never hard-code colors — always use design tokens
+- Never use `Inter` or `Playfair Display` — always `var(--font-sans)` / `var(--font-serif)`
+- Never exceed 70px vertical section padding
+
 ## File Structure
 
 ```
 src/
+  lib/
+    supabase.js         — Supabase client (gracefully no-ops if env not set)
+  data/
+    projects.js         — Static seed data for 6 projects (swap to DB query when admin is connected)
   components/
-    Hero/           — Home hero slideshow (full-height, 3-image)
-    PageHero/       — Shared page header for all non-home pages
-    Timeline/       — GSAP horizontal story scroll (home page)
-    Navbar/         — Sticky top nav
-    Footer/         — Site footer
-    WhyNow/         — "Why Now" section (home)
+    Hero/               — Home hero slideshow (full-height, 3-image)
+    PageHero/           — Shared page header for all non-home pages
+    Timeline/           — GSAP horizontal story scroll (home page)
+    Navbar/             — Sticky top nav
+    Footer/             — Site footer (includes OTP newsletter flow + Staff Login link)
+    WhyNow/             — "Why Now" section (home)
     ThrustAreasPreview/ — Work areas grid (home)
-    ImpactNumbers/  — Impact stat counters (home)
-    AboutPreview/   — About snippet (home)
-    TeamCarousel/   — Leadership team carousel
-    PersonModal/    — Bio modal for team members
-    Work/           — Work section component
-    Projects/       — Projects listing
-    ProcessFlow/    — Process illustration
-    PolicyTimeline/ — Policy events timeline
-    ThrustTOC/      — Thrust areas table of contents
-    ContextBox/     — Contextual info box
-    InfoButton/     — Floating info/help button
-    donate/         — Donation card, form, event donation sub-components
+    ImpactNumbers/      — Impact stat counters (home)
+    AboutPreview/       — About snippet (home)
+    TeamCarousel/       — Leadership team carousel
+    PersonModal/        — Bio modal for team members
+    Work/               — Work section component
+    Projects/           — Old projects listing component (superseded by src/pages/Projects.jsx)
+    ProcessFlow/        — Process illustration
+    PolicyTimeline/     — Policy events timeline
+    ThrustTOC/          — Thrust areas table of contents
+    ContextBox/         — Contextual info box
+    InfoButton/         — Floating info/help button
+    donate/             — Donation card, form, event donation sub-components
   pages/
-    Home.jsx        — Hero + WhyNow + Timeline + ThrustAreasPreview + ImpactNumbers
-    About.jsx       — About overview (uses PageHero)
+    Home.jsx            — Hero + WhyNow + Timeline + ThrustAreasPreview + ImpactNumbers
+    Projects.jsx        — Full projects page with PageHero, featured card, grid, filter
+    About.jsx           — About overview (uses PageHero)
     about/
-      ThrustAreas.jsx — Detailed thrust areas
-      Team.jsx        — Full team page
-      VisionValues.jsx — Vision, mission, values
-    Contribute.jsx  — Contribute overview with open roles modal (uses PageHero)
-    FullTime.jsx    — Full-time careers (uses PageHero)
-    PartTime.jsx    — Part-time careers (uses PageHero)
-    Internship.jsx  — Internship program (uses PageHero)
-    Donate.jsx      — Donation page with impact tiers (uses PageHero)
-    Publications.jsx — Magazine archive + books (uses PageHero)
+      ThrustAreas.jsx   — Detailed thrust areas
+      Team.jsx          — Full team page
+      VisionValues.jsx  — Vision, mission, values
+    Contribute.jsx      — Contribute overview with open roles modal (uses PageHero)
+    FullTime.jsx        — Full-time careers (uses PageHero)
+    PartTime.jsx        — Part-time careers (uses PageHero)
+    Internship.jsx      — Internship program (uses PageHero)
+    Donate.jsx          — Donation page with impact tiers (uses PageHero)
+    Publications.jsx    — Magazine archive + books (uses PageHero)
+  admin/
+    AdminGuard.jsx      — Auth guard — wraps /admin/* routes, redirects to /admin/login if unauthed
+    AdminLogin.jsx      — Login page (no public nav/footer)
+    AdminLayout.jsx     — Sidebar nav + Outlet — wraps all admin sub-pages
+    AdminDashboard.jsx  — Dashboard with stat cards
+    pages/              — Individual admin CRUD pages (to be added by Codex)
+      AdminPublications.jsx  — Codex Task 1
+      AdminOpenings.jsx      — Codex Task 2
+      AdminApplications.jsx  — Codex Task 3
+      AdminPayments.jsx      — Codex Task 4
+      AdminContent.jsx       — Codex Task 5
+      AdminProjects.jsx      — Codex Task 6
+      AdminSubscribers.jsx   — Codex Task 7
+supabase/
+  migrations/
+    001_initial_schema.sql  — All tables, RLS policies, seed data
+  functions/
+    send-otp/index.ts       — Generates + emails 6-digit OTP via Resend
+    verify-otp/index.ts     — Verifies OTP, marks subscriber as verified
+.env.local.example          — Template for VITE_SUPABASE_URL + VITE_SUPABASE_ANON_KEY
 ```
 
 ## Key Patterns
@@ -81,16 +113,53 @@ All non-home pages use `<PageHero>` for their header area. Props:
 - `align` — `"center"` (default) | `"left"`
 - `children` — optional JSX (buttons, feature badges, credentials)
 
+### Supabase Client
+Import from `src/lib/supabase.js`. The client is `null` if env vars are not set — always null-check before calling:
+```js
+import { supabase } from '../lib/supabase'
+if (supabase) { /* safe to query */ }
+```
+
+### Admin Area
+- All `/admin/*` routes are wrapped by `<AdminGuard>` which checks Supabase session
+- `AdminLayout` uses React Router `<Outlet>` — admin sub-pages are nested `<Route>` children in `App.jsx`
+- Shared admin CSS classes (table, buttons, badges, inputs) are in `src/admin/AdminLayout.css`
+- When adding a new Codex admin page: create the file, then add `<Route path="slug" element={<AdminPage />} />` inside the `/admin` route in `App.jsx`
+
+### Newsletter OTP Flow
+Footer → `send-otp` edge function (email) → user enters code → `verify-otp` edge function → `newsletter_subscribers.verified = true`
+
 ### Routing
 Defined in `src/App.jsx`:
 - `/` → Home
+- `/projects` → Projects
 - `/about` → About (+ sub-routes `/about/vision`, `/about/thrust-areas`, `/about/team`)
 - `/contribute` → Contribute (+ `/contribute/full-time`, `/contribute/part-time`, `/contribute/internships`)
 - `/publications` → Publications
 - `/donate` → Donate
+- `/admin/login` → AdminLogin (no nav/footer)
+- `/admin` → AdminLayout (nested: index=Dashboard, + future Codex routes)
+
+Public pages are wrapped in `<PublicLayout>` (Navbar + children + Footer + InfoButton).  
+Admin pages bypass PublicLayout entirely — they have their own sidebar.
 
 ### GSAP Horizontal Scroll (Timeline)
-`src/components/Timeline/` implements a pinned horizontal GSAP scroll that tells the founding story of the NGO in 5 chapters. The section is pinned while the track slides horizontally. Each chapter card links to `/about` on the last card.
+`src/components/Timeline/` implements a pinned horizontal GSAP scroll. 5 story chapters, white cards, ghost numbers, accent bars, dotted SVG connectors. Last card links to `/about`.
+
+## Database Tables (Supabase)
+
+| Table | Purpose |
+|---|---|
+| `site_content` | Admin-editable key-value text (footer address, about mission, etc.) |
+| `projects` | Project cards at /projects |
+| `team_members` | Team page data |
+| `publications` | PDFs uploaded by admin |
+| `payments` | Donation records from Donate page |
+| `job_openings` | Job/internship postings (admin creates, career pages display) |
+| `applications` | Applications submitted from career pages |
+| `newsletter_subscribers` | OTP-verified email subscribers |
+
+RLS: All tables have public SELECT where user-facing. INSERT open for payments/applications/newsletter. All mutations otherwise require `auth.role() = 'authenticated'`.
 
 ## Development
 
@@ -98,4 +167,26 @@ Defined in `src/App.jsx`:
 npm run dev     # Start dev server
 npm run build   # Production build
 npm run preview # Preview production build
+```
+
+## Supabase Setup (one-time)
+
+```bash
+# 1. Copy env template
+cp .env.local.example .env.local
+# Edit with your Supabase URL + anon key
+
+# 2. Run migration in Supabase SQL Editor (paste contents of):
+supabase/migrations/001_initial_schema.sql
+
+# 3. Create storage buckets in Supabase dashboard:
+#    - publications (public)
+#    - resumes (private)
+
+# 4. Deploy edge functions
+supabase functions deploy send-otp
+supabase functions deploy verify-otp
+supabase secrets set RESEND_API_KEY=re_xxxx
+
+# 5. Create admin user in Supabase → Auth → Users
 ```

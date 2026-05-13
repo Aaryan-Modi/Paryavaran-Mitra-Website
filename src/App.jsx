@@ -15,27 +15,58 @@ import Team from "./pages/about/Team";
 import Contribute from "./pages/Contribute";
 import Publications from "./pages/Publications";
 import Donate from "./pages/Donate";
+import Projects from "./pages/Projects";
+
+import AdminLogin from "./admin/AdminLogin";
+import AdminGuard from "./admin/AdminGuard";
+import AdminLayout from "./admin/AdminLayout";
+import AdminDashboard from "./admin/AdminDashboard";
+
+function PublicLayout({ children }) {
+  return (
+    <>
+      <Navbar />
+      {children}
+      <Footer />
+      <InfoButton />
+    </>
+  );
+}
 
 export default function App() {
   return (
     <>
       <ScrollToTop />
-      <Navbar />
       <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/about/vision" element={<VisionValues />} />
-        <Route path="/about/thrust-areas" element={<ThrustAreas />} />
-        <Route path="/about/team" element={<Team />} />
-        <Route path="/contribute" element={<Contribute />} />
-        <Route path="/contribute/full-time" element={<FullTime />} />
-        <Route path="/contribute/part-time" element={<PartTime />} />
-        <Route path="/contribute/internships" element={<Internship />} />
-        <Route path="/publications" element={<Publications />} />
-        <Route path="/donate" element={<Donate />} />
+        {/* Public site */}
+        <Route path="/" element={<PublicLayout><Home /></PublicLayout>} />
+        <Route path="/about" element={<PublicLayout><About /></PublicLayout>} />
+        <Route path="/about/vision" element={<PublicLayout><VisionValues /></PublicLayout>} />
+        <Route path="/about/thrust-areas" element={<PublicLayout><ThrustAreas /></PublicLayout>} />
+        <Route path="/about/team" element={<PublicLayout><Team /></PublicLayout>} />
+        <Route path="/contribute" element={<PublicLayout><Contribute /></PublicLayout>} />
+        <Route path="/contribute/full-time" element={<PublicLayout><FullTime /></PublicLayout>} />
+        <Route path="/contribute/part-time" element={<PublicLayout><PartTime /></PublicLayout>} />
+        <Route path="/contribute/internships" element={<PublicLayout><Internship /></PublicLayout>} />
+        <Route path="/publications" element={<PublicLayout><Publications /></PublicLayout>} />
+        <Route path="/donate" element={<PublicLayout><Donate /></PublicLayout>} />
+        <Route path="/projects" element={<PublicLayout><Projects /></PublicLayout>} />
+
+        {/* Admin — no public nav/footer */}
+        <Route path="/admin/login" element={<AdminLogin />} />
+        <Route
+          path="/admin"
+          element={
+            <AdminGuard>
+              <AdminLayout />
+            </AdminGuard>
+          }
+        >
+          <Route index element={<AdminDashboard />} />
+          {/* CRUD pages added by Codex — import and add as child routes here */}
+          {/* Example: <Route path="projects" element={<AdminProjects />} /> */}
+        </Route>
       </Routes>
-      <Footer />
-      <InfoButton />
     </>
   );
 }
