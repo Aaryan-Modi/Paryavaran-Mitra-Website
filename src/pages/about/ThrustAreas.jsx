@@ -6,221 +6,271 @@ import {
   CalendarDays,
   FileText,
   Globe,
+  GraduationCap,
+  Image as ImageIcon,
   Leaf,
   Network,
   Scale,
   Users,
 } from "lucide-react";
+import {
+  cclsArchive,
+  cdmProjectRecords,
+  publicHearingYearlyRecords,
+} from "../../data/thrustAreas";
 import "./ThrustAreas.css";
-
-const lectureArchive = [
-  {
-    year: "Recent cycle",
-    lectures: [
-      "Climate change, public health and local governance",
-      "Heat, water stress and urban vulnerability",
-      "Youth participation in climate-responsive development",
-    ],
-  },
-  {
-    year: "Continuing archive",
-    lectures: [
-      "Understanding international climate negotiations",
-      "Climate justice and community resilience",
-      "Energy transition, livelihoods and environmental safeguards",
-    ],
-  },
-  {
-    year: "Foundation themes",
-    lectures: [
-      "Basics of climate science for citizens",
-      "Adaptation planning at local institutions",
-      "Sustainable development and environmental responsibility",
-    ],
-  },
-];
 
 const thrustAreas = [
   {
     id: "environmental-public-hearing",
     title: "Environmental Public Hearing",
-    label: "Democratic environmental governance",
+    label: "Environmental clearance and public participation",
     icon: Leaf,
     image: "/work-community.jpg",
     summary:
-      "Paryavaran Mitra has monitored and intervened in Environmental Public Hearings across Gujarat, treating the hearing process as a rare institutional space where communities can question proposed industrial development.",
+      "Paryavaran Mitra's Environmental Public Hearing work is rooted in the Environmental Impact Assessment process, local participation and environmental justice across Gujarat.",
     quote:
-      "A public hearing is not a procedural formality. It is where local knowledge, environmental risk and public accountability meet.",
+      "Public Hearing enables affected communities and other stakeholders to participate in environmental decision-making.",
     stats: [
-      { value: "939+", label: "public hearings monitored" },
-      { value: "1997", label: "engagement began" },
-      { value: "EIA", label: "clearance process tracked" },
+      { value: "939", label: "EPH interventions recorded" },
+      { value: "1998-2018", label: "yearly records available" },
+      { value: "1232", label: "total hearings organized" },
     ],
     details: [
       {
-        title: "How the work is organized",
+        title: "EIA and public consultation context",
         body: [
-          "Reviewing project documents and environmental clearance notices.",
-          "Helping affected residents understand the hearing process and submit concerns.",
-          "Documenting procedural gaps, local testimony and follow-up requirements.",
+          "Environmental Impact Assessment was introduced in India under the Environmental Protection Act, 1986.",
+          "The formal environmental clearance framework came into effect through the 27 January 1994 EIA notification.",
+          "Public Hearing was introduced through the first amendment and later strengthened through S.O. No. 318(E) dated 10 April 1997.",
+          "The environmental clearance process includes screening, scoping, public consultation and appraisal, where applicable.",
+          "Public consultation includes public hearing for local people and written submissions from other plausible stakeholders.",
         ],
       },
       {
-        title: "EIA regulatory timeline",
-        records: [
-          {
-            year: "1994",
-            title: "Initial EIA Notification",
-            text: "India's formal environmental clearance framework began to define project-level scrutiny.",
-          },
-          {
-            year: "1997",
-            title: "Public hearings introduced",
-            text: "Public hearings became an important democratic step in the clearance process.",
-          },
-          {
-            year: "2006",
-            title: "Revised EIA Notification",
-            text: "The clearance process was reorganized, increasing the need for public vigilance and legal literacy.",
-          },
+        title: "Reason for intervention",
+        body: [
+          "Affected communities often lacked awareness of project proposals and the public hearing process.",
+          "Technical EIA reports were difficult for communities with limited EIA literacy to understand.",
+          "District-level EIA capacity and local organizational support were often limited.",
+          "Paryavaran Mitra intervened to help communities understand reports, raise concerns and participate effectively.",
+        ],
+      },
+      {
+        title: "Institutional contribution",
+        body: [
+          "Sharing information about upcoming projects with local communities.",
+          "Reviewing executive summaries and helping affected residents understand EIA reports.",
+          "Encouraging public comments and participation in hearings.",
+          "Submitting comments on EIA reports as plausible stakeholders in Gujarat.",
+          "Using local voluntary organizations, groups and individuals to reach rural and remote areas.",
+          "Making legal interventions in selected hearings that required intensive guidance and follow-up.",
+          "Following up after hearings where local concerns were not properly addressed.",
+          "Serving as a bridge between government, project proponents and affected people.",
         ],
       },
     ],
+    archiveType: "hearing",
+    mediaLabels: ["hearing proceedings", "community meetings", "EIA report review"],
   },
   {
     id: "awareness-programs",
     title: "Awareness Programs",
-    label: "Education, dialogue and public literacy",
+    label: "Public climate and ecological literacy",
     icon: BookOpen,
     image: "/work-education.jpg",
     summary:
-      "Awareness work turns environmental information into public understanding through lectures, school initiatives, community meetings and repeat engagement with young people.",
+      "Awareness programs create public platforms for environmental discussion through lectures, school sessions and classroom-based ecological learning.",
     quote:
-      "Environmental awareness is strongest when it becomes part of everyday civic vocabulary, not a one-time campaign.",
+      "The Climate Change Lecture Series was a public platform for climate discussion across sectors.",
     stats: [
-      { value: "100+", label: "lectures and learning sessions" },
-      { value: "Schools", label: "student-focused initiatives" },
-      { value: "Gujarat", label: "community learning reach" },
+      { value: "71", label: "CCLS lectures" },
+      { value: "212", label: "My Class My Forest sessions" },
+      { value: "10,040", label: "students reached" },
     ],
     children: [
       {
         id: "climate-change-lecture-series",
         title: "Climate Change Lecture Series",
+        label: "2008-2013 public lecture archive",
         summary:
-          "A continuing public lecture archive for climate science, policy, justice and local adaptation.",
+          "Initiated on 22 November 2008, the CCLS initially organized two lectures per month and continued till March 2013 with 71 lectures.",
+        stats: [
+          { value: "22 Nov 2008", label: "series initiated" },
+          { value: "Mar 2013", label: "continued till" },
+          { value: "71", label: "lectures conducted" },
+        ],
+        body: [
+          "The series involved environmental experts, academicians, lawyers, journalists, consultants, activists, government officials and other representatives.",
+          "Topics included climate change science, economy and ecology, EIA, agriculture, biodiversity, ozone depletion, environmental law, food security, water, climate justice, COP discussions, CDM, waste management, urban impacts and public participation.",
+          "Students, faculty members, civil society organizations, consultants and people interested in environmental change were among the participants.",
+        ],
         type: "lecture",
+        mediaLabels: ["lecture sessions", "speaker forums", "public discussions"],
       },
       {
         id: "my-class-my-forest",
         title: "My Class My Forest",
+        label: "School-based forest learning",
         summary:
-          "A school-based initiative that connects classroom learning with ecological responsibility and local observation.",
+          "A 2016-17 collaboration with Reforestation Up2Green, France, focused on 6th and 7th standard students in Ahmedabad.",
+        stats: [
+          { value: "2016-17", label: "project period" },
+          { value: "71", label: "schools" },
+          { value: "10,040", label: "students" },
+        ],
+        body: [
+          "The project aimed to build awareness about forests, biodiversity, climate, urbanisation and reforestation.",
+          "Reforestation Up2Green provided materials while Paryavaran Mitra approached schools, trained tutors, conducted sessions and reported the work.",
+          "The project conducted 212 sessions with around 50 students per session, reaching approximately 10,040 students across 71 schools.",
+          "Teachers and tutors were actively involved as facilitators.",
+          "Students created tree drawings that were uploaded to india.myclassmyforest.org, forming a virtual forest initiative.",
+        ],
         records: [
           {
-            title: "Learning by observation",
-            text: "Students are encouraged to notice biodiversity, waste, water, weather and tree cover around their own school environment.",
+            title: "Session format",
+            text: "Sessions included a 45-minute interactive presentation on the importance of trees and forest ecosystems.",
           },
           {
-            title: "Forest as a classroom idea",
-            text: "The programme frames environmental education as lived experience rather than a distant textbook subject.",
+            title: "Learning themes",
+            text: "Forest ecosystems, biodiversity, water cycle, carbon cycle, urbanisation and the need for reforestation.",
+          },
+          {
+            title: "School reach",
+            text: "Primary schools run by Ahmedabad Municipal Corporation and private schools were approached, with emphasis on schools from economically weaker sectors.",
           },
         ],
+        type: "story",
+        mediaLabels: ["classroom sessions", "student drawings", "virtual forest archive"],
       },
       {
-        id: "school-awareness-initiatives",
-        title: "School Awareness Initiatives",
+        id: "school-awareness-programs",
+        title: "School awareness programs",
+        label: "Environmental learning with schools",
         summary:
-          "Workshops, classroom sessions and campaigns designed for young learners and teachers.",
+          "School awareness programs connected students and teachers with climate, biodiversity, pollution and everyday environmental responsibility.",
+        body: [
+          "Programs used classroom sessions, workshops and practical examples to introduce environmental themes to young learners.",
+          "Teachers and tutors were treated as important facilitators for long-term educational continuity.",
+        ],
         records: [
           {
-            title: "Eco-club and classroom sessions",
-            text: "Structured discussions on climate change, pollution, biodiversity and responsible citizenship.",
-          },
-          {
-            title: "School campaigns",
-            text: "Issue-based activities that help students connect local environmental problems with collective action.",
+            title: "School and college lectures",
+            text: "Sessions helped students relate local environmental questions to larger issues such as climate change, waste, water, biodiversity and public participation.",
           },
         ],
+        mediaLabels: ["school workshops", "student activities", "teacher facilitation"],
       },
     ],
+    mediaLabels: ["lectures", "school programs", "classroom sessions"],
   },
   {
     id: "training-capacity-building",
     title: "Training & Capacity Building",
-    label: "Skills for participation",
+    label: "Environmental law, pedagogy and field capacity",
     icon: Users,
     image: "/work-research.jpg",
     summary:
-      "Training programmes strengthen the ability of local actors, educators, social workers and students to read environmental processes, participate effectively and support communities.",
+      "Training work builds the capacity of community intermediaries, teachers, B.Ed students and social workers to understand environmental law, EIA processes and public participation.",
     quote:
-      "Capacity building is the bridge between awareness and action.",
+      "Capacity building turns environmental awareness into practical ability to read documents, ask questions and support affected communities.",
     stats: [
-      { value: "60+", label: "workshops and training sessions" },
-      { value: "4", label: "capacity-building streams" },
-      { value: "Field", label: "practice-oriented learning" },
+      { value: "Nov 2005-Jan 2006", label: "first enviro paralegal course" },
+      { value: "30", label: "initial participants" },
+      { value: "4", label: "training streams" },
     ],
     children: [
       {
         id: "enviro-paralegal-training",
         title: "Enviro Paralegal Training",
+        label: "Local legal and community intermediaries",
         summary:
-          "Legal-literacy training for people who support communities during hearings, complaints and environmental rights processes.",
+          "The Enviro Paralegal Training created environmentally aware local intermediaries who could support pollution-affected communities.",
+        stats: [
+          { value: "Nov 2005-Jan 2006", label: "first course" },
+          { value: "IIPLS", label: "collaboration" },
+          { value: "30", label: "initial participants" },
+        ],
+        body: [
+          "The three-month course was conducted in collaboration with Indian Institute of Paralegal Studies.",
+          "The first course was held in Rajula and Zagadiya regions with 30 participants.",
+          "The training later expanded to Padra and Khambhat, with periodic refresher training organized for updates.",
+        ],
         records: [
           {
-            title: "Legal process orientation",
-            text: "EIA notifications, consent processes, public hearing rights, documentation and follow-up routes.",
+            title: "Environmental law awareness",
+            text: "Participants were oriented to environmental laws, technical aspects of pollution and social impacts.",
           },
           {
-            title: "Community support role",
-            text: "Training participants to help residents prepare questions, evidence and written representations.",
+            title: "Stakeholder dialogue",
+            text: "The course aimed to develop networks between stakeholders and create dialogue among them.",
+          },
+          {
+            title: "Gram sabha and panchayat empowerment",
+            text: "Sessions built awareness of gram sabha powers and educated panchayats about their role and authority.",
+          },
+          {
+            title: "Pollution mitigation",
+            text: "Participants were trained to understand pollution problems and communicate mitigative measures to concerned people.",
           },
         ],
+        mediaLabels: ["paralegal training", "community legal literacy", "refresher sessions"],
       },
       {
         id: "teacher-training-programs",
-        title: "Teacher Training Programs",
+        title: "Teacher Training / B.Ed Programs",
+        label: "Environmental education for educators",
         summary:
-          "Workshops that help educators translate environmental issues into classroom practice.",
+          "Teacher and B.Ed programs helped educators translate environmental themes into practical classroom learning.",
+        body: [
+          "Collaborations included GPCB, Paryavaraniya Vikas Kendra and Aditya Birla Group.",
+          'Programs included "Jidd Karo Paryavaran Bachavani", primary teacher environmental training and B.Ed environmental awareness training.',
+          "Themes included waste management, environmental laws, Environmental Public Hearing understanding and practical environmental education.",
+        ],
         records: [
           {
-            title: "Curriculum linkages",
-            text: "Connecting climate, waste, water and biodiversity themes to age-appropriate activities.",
+            title: "Primary teacher environmental training",
+            text: "Training modules focused on environmental awareness and classroom application for primary educators.",
           },
           {
-            title: "Local examples",
-            text: "Using nearby environmental problems as teaching material for civic and ecological learning.",
+            title: "B.Ed student awareness",
+            text: "Future teachers were oriented to environmental issues, laws, waste management and participatory education methods.",
+          },
+          {
+            title: "Session architecture",
+            text: "Schedules can be maintained as modular sessions by theme, resource person and learning outcome instead of large raw tables.",
           },
         ],
+        mediaLabels: ["teacher training", "B.Ed sessions", "resource-person sessions"],
       },
       {
-        id: "bed-student-environmental-training",
-        title: "B.Ed Student Environmental Training",
+        id: "social-worker-environment-training",
+        title: "Social Worker Environmental Capacity Building",
+        label: "Environmental capacity for social-sector workers",
         summary:
-          "Environmental orientation for future teachers, with attention to pedagogy and community context.",
+          "Training for social workers focused on the environmental dimensions of community work and development processes.",
+        body: [
+          "Themes included environmental legislation, public participation, climate change and socio-political environmental dimensions.",
+          "Training also covered the environmental clearance process and methods for analyzing EIA reports.",
+        ],
         records: [
           {
-            title: "Teacher preparation",
-            text: "Sessions designed to make environmental education practical, locally grounded and participatory.",
-          },
-        ],
-      },
-      {
-        id: "social-worker-capacity-building",
-        title: "Social Worker Capacity Building",
-        summary:
-          "Training social-sector workers to identify environmental harms, document community concerns and connect people with institutional remedies.",
-        records: [
-          {
-            title: "Field documentation",
-            text: "Basic methods for recording environmental complaints, affected groups and institutional responses.",
+            title: "Public participation",
+            text: "Participants studied how communities can use public processes to raise environmental concerns.",
           },
           {
-            title: "Referral and collaboration",
-            text: "Helping social workers connect environmental issues with legal, administrative and campaign networks.",
+            title: "EIA analysis",
+            text: "Sessions introduced the structure of EIA reports and the questions social workers can ask while supporting communities.",
+          },
+          {
+            title: "Socio-political dimensions",
+            text: "Environmental issues were treated as social, legal, political and livelihood concerns, not only technical matters.",
           },
         ],
+        mediaLabels: ["social worker training", "EIA analysis sessions", "field capacity workshops"],
       },
     ],
+    mediaLabels: ["training workshops", "teacher programs", "capacity building"],
   },
   {
     id: "advocacy-policy-intervention",
@@ -229,9 +279,9 @@ const thrustAreas = [
     icon: Scale,
     image: "/hero2.png",
     summary:
-      "Advocacy work links local environmental harm with policy processes, legal remedies and sustained public pressure for better enforcement.",
+      "Advocacy work links local environmental harm with policy processes, legal remedies and public accountability.",
     quote:
-      "Environmental justice depends on laws being understood, used and enforced by the people most affected.",
+      "Environmental justice depends on affected people being able to understand, use and question institutional processes.",
     stats: [
       { value: "Policy", label: "inputs and representations" },
       { value: "Legal", label: "community support" },
@@ -256,6 +306,7 @@ const thrustAreas = [
         ],
       },
     ],
+    mediaLabels: ["policy submissions", "legal follow-up", "public accountability records"],
   },
   {
     id: "networking-collaboration",
@@ -266,7 +317,7 @@ const thrustAreas = [
     summary:
       "Paryavaran Mitra works as a bridge between grassroots groups, civil society organizations, educators, experts and public institutions.",
     quote:
-      "Networks keep local struggles from becoming isolated stories.",
+      "Networks keep local environmental concerns connected to wider knowledge, legal and institutional support.",
     stats: [
       { value: "Civil", label: "society networks" },
       { value: "Shared", label: "information systems" },
@@ -291,80 +342,149 @@ const thrustAreas = [
         ],
       },
     ],
+    mediaLabels: ["network meetings", "campaign records", "institutional dialogue"],
   },
   {
     id: "international-engagement",
     title: "International Engagement",
-    label: "Global climate and development forums",
+    label: "SDGs, CDM and climate forums",
     icon: Globe,
     image: "/hero1.png",
     summary:
-      "International engagement gives local environmental concerns a route into global climate, sustainable development and rights-based conversations.",
+      "International engagement connects local environmental evidence with sustainable development, climate negotiations and carbon-market accountability.",
     quote:
       "Global participation matters when it carries local evidence, community experience and accountability questions.",
     stats: [
-      { value: "UNEP", label: "observer organization" },
-      { value: "UNFCCC", label: "observer organization" },
-      { value: "2018", label: "ECOSOC consultative status" },
+      { value: "2015", label: "western India SDG consultation" },
+      { value: "2009", label: "Bangkok climate talks" },
+      { value: "101", label: "CDM projects reviewed" },
     ],
     children: [
       {
         id: "sdg-consultations",
         title: "SDG Consultations",
+        label: "Localization and indicator consultations",
         summary:
-          "Consultations and inputs that connect environmental justice with sustainable development goals.",
+          "Paryavaran Mitra participated in regional, state-level and national consultations on Sustainable Development Goals.",
+        body: [
+          "The organization contributed to SDG localization and consultations, including environmental protection advocacy linked to Goal 13.",
+          "Its SDG work also engaged Goal 16 discussions on peaceful and inclusive societies, access to justice and accountable institutions.",
+        ],
         records: [
           {
-            title: "Localizing SDGs",
-            text: "Emphasizing accountability, participation and ecological protection in development conversations.",
+            year: "6-7 July 2015",
+            title: "Western India SDG consultation, Ahmedabad",
+            text: "A consultation on nationalizing the SDGs for economic, social and environmental sustainability in western India was organized by 11 organizations including Paryavaran Mitra. Around 50 participants from Rajasthan, Madhya Pradesh and Gujarat participated.",
+          },
+          {
+            year: "13 March 2016",
+            title: "SDG 16 conference, Ahmedabad",
+            text: "Mahesh Pandya delivered an opening statement on environmental issues and access to justice at a conference jointly organized by Centre for Social Justice and Wada Na Todo Abhiyan.",
+          },
+          {
+            year: "22 October 2015",
+            title: "National Pre-COP Consultation",
+            text: "Mr. Mahesh Pandya participated in the National Pre-COP Consultation organized by PAIRVI, CECOEDECON and Beyond Copenhagen in collaboration with Oxfam India.",
+          },
+          {
+            year: "27 November 2016",
+            title: "Budget Analysis Workshop on SDGs",
+            text: 'Mahesh Pandya spoke on "Advocating for Goal 13: Exploring Avenues for Environmental Protect" with civil society participants from over nine states.',
+          },
+          {
+            year: "4 April 2017",
+            title: "State-level SDG indicator consultation, Ahmedabad",
+            text: "Paryavaran Mitra and other NGOs organized a consultation on the initial draft National Indicator Framework for SDGs with around 35 civil society participants from Gujarat.",
+          },
+          {
+            year: "6 April 2017",
+            title: "National indicators consultation, Delhi",
+            text: "Mr. Mahesh Pandya represented Gujarat at the Consultation on the National Indicators for the SDGs Implementation and submitted suggestions on Goal 6 indicators.",
           },
         ],
+        mediaLabels: ["SDG consultation", "policy documentation", "regional participation"],
       },
       {
         id: "cdm-research-work",
-        title: "CDM Research Work",
+        title: "CDM Research",
+        label: "Carbon-market transparency",
         summary:
-          "Research and analysis around Clean Development Mechanism projects and their implications for communities.",
+          "Paryavaran Mitra studied CDM legal frameworks, reviewed local project processes and worked for transparency in CDM projects.",
+        body: [
+          "The organization conducted comparative legal framework studies of CDM in India, Brazil and China.",
+          "It worked on transparency and awareness in CDM projects in Gujarat and monitored public notice and consultation processes at local level.",
+          "Paryavaran Mitra collaborated with CDM Watch, Germany, including a three-day workshop on CDM on 16 September 2009.",
+        ],
         records: [
           {
-            title: "Project scrutiny",
-            text: "Reading climate finance and mitigation claims against local social and environmental realities.",
+            title: "Comparative CDM study",
+            text: "Research compared legal frameworks for CDM in India, Brazil and China to understand legal systems, revenue structures and government roles.",
+          },
+          {
+            title: "Local implementation monitoring",
+            text: "The work monitored public notice and public consultation procedures, including the need for local-language communication.",
           },
         ],
+        type: "cdm",
+        mediaLabels: ["CDM workshop", "project review records", "local consultation process"],
       },
       {
-        id: "unfccc-inputs",
-        title: "UNFCCC Inputs",
+        id: "unfccc-participation",
+        title: "UNFCCC Participation",
+        label: "Climate-policy inputs",
         summary:
-          "Inputs to climate negotiation spaces informed by environmental justice, rights and local vulnerability.",
+          "UNFCCC work included comments to public-input processes and participation informed by environmental justice concerns.",
+        body: [
+          "Comments were submitted to UNFCCC calls for public input on validation processes in August 2011 and policy dialogue in January 2012.",
+          "Inputs were informed by CDM transparency work, public consultation questions and local environmental accountability.",
+        ],
         records: [
           {
-            title: "Observer engagement",
-            text: "Participation in climate-policy processes through an environmental justice perspective.",
+            year: "August 2011",
+            title: "UNFCCC public input on validation process",
+            text: "Paryavaran Mitra submitted comments to the UNFCCC call for public input for the validation process.",
+          },
+          {
+            year: "January 2012",
+            title: "UNFCCC public input on policy dialogue",
+            text: "Paryavaran Mitra submitted comments for UNFCCC inputs on the policy dialogue.",
           },
         ],
+        mediaLabels: ["UNFCCC submissions", "policy comments", "climate documentation"],
       },
       {
-        id: "bangkok-climate-change-participation",
-        title: "Bangkok Climate Change Participation",
+        id: "bangkok-climate-talks",
+        title: "Bangkok Climate Talks",
+        label: "2009 international climate engagement",
         summary:
-          "Participation in Bangkok climate change discussions as part of the organization's international climate engagement.",
+          "Paryavaran Mitra participated in the Bangkok Climate Change Talks in 2009 as part of its international climate engagement.",
+        body: [
+          "The organization participated in meetings of AWG-KP and AWG-LCA from 28 September to 9 October 2009 at Bangkok, Thailand.",
+          "A CDM advocacy paper was prepared based on research work on CDM in India, Brazil and China.",
+          "Paryavaran Mitra became a member of CANSA, Climate Action Network - South Asia.",
+        ],
         records: [
           {
-            title: "International climate dialogue",
-            text: "Bringing civil-society concerns into global climate forums and learning exchanges.",
+            title: "Bangkok Climate Change Talks 2009",
+            text: "Participation included AWG-KP and AWG-LCA meetings in Bangkok, Thailand, and conversations on CDM-related questions.",
+          },
+          {
+            title: "CANSA network",
+            text: "Paryavaran Mitra is a member of CANSA, Climate Action Network - South Asia.",
           },
         ],
+        mediaLabels: ["Bangkok climate talks", "conference participation", "CANSA network"],
       },
     ],
+    mediaLabels: ["consultations", "conferences", "international forums"],
   },
 ];
 
 const impactStats = [
-  { value: "100+", label: "total lectures" },
-  { value: "939+", label: "total public hearings" },
-  { value: "Gujarat-wide", label: "districts reached" },
-  { value: "60+", label: "workshops conducted" },
+  { value: "939", label: "public hearing interventions" },
+  { value: "71", label: "CCLS lectures" },
+  { value: "10,040", label: "students in My Class My Forest" },
+  { value: "101", label: "CDM projects reviewed" },
 ];
 
 const hashAliases = {
@@ -374,22 +494,33 @@ const hashAliases = {
   training: "training-capacity-building",
   networking: "networking-collaboration",
   international: "international-engagement",
+  cdm: "cdm-research-work",
+  unfccc: "unfccc-participation",
+  bangkok: "bangkok-climate-talks",
 };
 
-function DisclosureBlock({ title, children, defaultOpen = false }) {
+function DisclosureBlock({ title, children, defaultOpen = false, meta }) {
   return (
     <details className="thrust-disclosure" open={defaultOpen}>
-      <summary>{title}</summary>
+      <summary>
+        <span>{title}</span>
+        {meta ? <small>{meta}</small> : null}
+      </summary>
       <div className="thrust-disclosure__body">{children}</div>
     </details>
   );
 }
 
 function RecordList({ records }) {
+  if (!records?.length) return null;
+
   return (
     <div className="thrust-records">
       {records.map((record) => (
-        <article className="thrust-record" key={`${record.year || ""}-${record.title}`}>
+        <article
+          className="thrust-record"
+          key={`${record.year || ""}-${record.title}`}
+        >
           {record.year ? <span className="thrust-record__year">{record.year}</span> : null}
           <div>
             <h5>{record.title}</h5>
@@ -401,52 +532,113 @@ function RecordList({ records }) {
   );
 }
 
+function StatGrid({ stats }) {
+  if (!stats?.length) return null;
+
+  return (
+    <div className="thrust-section__stats">
+      {stats.map((stat) => (
+        <div key={stat.label}>
+          <strong>{stat.value}</strong>
+          <span>{stat.label}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function TextList({ items }) {
+  if (!items?.length) return null;
+
+  return (
+    <ul className="thrust-detail-list">
+      {items.map((item) => (
+        <li key={item}>{item}</li>
+      ))}
+    </ul>
+  );
+}
+
+function HearingTimeline() {
+  return (
+    <div className="hearing-timeline">
+      {publicHearingYearlyRecords.map((record) => (
+        <article className="hearing-timeline__item" key={record.year}>
+          <div>
+            <span>{record.year}</span>
+            <strong>{record.hearings}</strong>
+            <small>No. of EPH</small>
+          </div>
+          <div>
+            <strong>{record.organized}</strong>
+            <small>Total organized</small>
+          </div>
+        </article>
+      ))}
+    </div>
+  );
+}
+
 function LectureArchive() {
   return (
     <div className="lecture-archive">
-      <div className="lecture-archive__rule" aria-hidden="true" />
-      {lectureArchive.map((group, index) => (
+      {cclsArchive.map((group, index) => (
         <DisclosureBlock
           title={group.year}
           key={group.year}
           defaultOpen={index === 0}
+          meta={`${group.lectures.length} records`}
         >
-          <ol className="lecture-archive__list">
+          <p className="lecture-archive__note">{group.note}</p>
+          <div className="lecture-cards">
             {group.lectures.map((lecture) => (
-              <li key={lecture}>
-                <span className="lecture-archive__marker" />
-                <span>{lecture}</span>
-              </li>
+              <article className="lecture-card" key={`${lecture.no}-${lecture.date}`}>
+                <div className="lecture-card__number">{lecture.no}</div>
+                <div className="lecture-card__body">
+                  <span>{lecture.date}</span>
+                  <h5>{lecture.title}</h5>
+                  <p>{lecture.speaker}</p>
+                </div>
+              </article>
             ))}
-          </ol>
+          </div>
         </DisclosureBlock>
       ))}
     </div>
   );
 }
 
-function SectionChildren({ section }) {
-  const items = section.children || [];
-  if (!items.length) return null;
+function CDMStats() {
+  const maxProjects = Math.max(...cdmProjectRecords.map((record) => record.projects));
 
   return (
-    <div className="thrust-subsections">
-      {items.map((child) => (
-        <section className="thrust-subsection" id={child.id} key={child.id}>
-          <div className="thrust-subsection__header">
-            <span className="thrust-subsection__kicker">Sub-thrust</span>
-            <h3>{child.title}</h3>
-            <p>{child.summary}</p>
+    <div className="cdm-stats">
+      {cdmProjectRecords.map((record) => (
+        <article className="cdm-stat" key={record.year}>
+          <div className="cdm-stat__bar">
+            <span style={{ "--bar-height": `${(record.projects / maxProjects) * 100}%` }} />
           </div>
+          <div>
+            <strong>{record.projects}</strong>
+            <span>{record.year}</span>
+          </div>
+        </article>
+      ))}
+    </div>
+  );
+}
 
-          {child.type === "lecture" ? (
-            <LectureArchive />
-          ) : (
-            <DisclosureBlock title="Programme notes" defaultOpen>
-              <RecordList records={child.records || []} />
-            </DisclosureBlock>
-          )}
-        </section>
+function ArchiveMedia({ labels = [], title }) {
+  return (
+    <div className="archive-media" aria-label={`${title} image placeholders`}>
+      {labels.map((label) => (
+        <figure className="archive-media__slot" key={label}>
+          <div>
+            <ImageIcon size={18} strokeWidth={1.5} />
+            <span>Image placeholder</span>
+          </div>
+          <figcaption>{label}</figcaption>
+        </figure>
       ))}
     </div>
   );
@@ -461,31 +653,56 @@ function SectionDetails({ section }) {
         <DisclosureBlock
           title={detail.title}
           key={detail.title}
-          defaultOpen={index === 0}
+          defaultOpen={index === 0 && !detail.records}
         >
-          {detail.body ? (
-            <ul className="thrust-detail-list">
-              {detail.body.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          ) : null}
-          {detail.records ? <RecordList records={detail.records} /> : null}
+          <TextList items={detail.body} />
+          <RecordList records={detail.records} />
         </DisclosureBlock>
       ))}
     </div>
   );
 }
 
-function MiniToc({ section }) {
-  const links = section.children?.length
-    ? section.children
-    : section.details?.map((detail, index) => ({
-        id: `${section.id}-detail-${index}`,
-        title: detail.title,
-      }));
+function ChildContent({ child }) {
+  return (
+    <>
+      <StatGrid stats={child.stats} />
+      <TextList items={child.body} />
+      <ArchiveMedia labels={child.mediaLabels} title={child.title} />
+      {child.type === "lecture" ? <LectureArchive /> : null}
+      {child.type === "cdm" ? <CDMStats /> : null}
+      {child.records?.length ? (
+        <DisclosureBlock title="Programme records">
+          <RecordList records={child.records} />
+        </DisclosureBlock>
+      ) : null}
+    </>
+  );
+}
 
-  if (!links?.length || !section.children?.length) return null;
+function SectionChildren({ section }) {
+  const items = section.children || [];
+  if (!items.length) return null;
+
+  return (
+    <div className="thrust-subsections">
+      {items.map((child) => (
+        <section className="thrust-subsection" id={child.id} key={child.id}>
+          <div className="thrust-subsection__header">
+            <span className="thrust-subsection__kicker">{child.label || "Sub-thrust"}</span>
+            <h3>{child.title}</h3>
+            <p>{child.summary}</p>
+          </div>
+          <ChildContent child={child} />
+        </section>
+      ))}
+    </div>
+  );
+}
+
+function MiniToc({ section }) {
+  const links = section.children || [];
+  if (!links.length) return null;
 
   return (
     <div className="thrust-section__mini" aria-label={`${section.title} links`}>
@@ -508,19 +725,30 @@ function ImageStrip({ section }) {
       <div className="thrust-image-strip__notes">
         <div>
           <span>Archive format</span>
-          <p>Field documentation, programme photographs and institutional records.</p>
+          <p>Future archival photographs can be added beside the exact programme or record they document.</p>
         </div>
         <div>
-          <span>Use in section</span>
-          <p>Images sit with the relevant record instead of acting as decorative banners.</p>
+          <span>Image use</span>
+          <p>Hearing, workshop, lecture, training, classroom, consultation and conference photographs have dedicated regions.</p>
         </div>
       </div>
     </div>
   );
 }
 
+function SectionArchive({ section }) {
+  if (section.archiveType !== "hearing") return null;
+
+  return (
+    <DisclosureBlock title="Year-wise public hearing record">
+      <HearingTimeline />
+    </DisclosureBlock>
+  );
+}
+
 export default function ThrustAreas() {
   const [activeSection, setActiveSection] = useState(thrustAreas[0].id);
+  const [isNavCollapsed, setIsNavCollapsed] = useState(false);
 
   const navSections = useMemo(
     () =>
@@ -545,29 +773,48 @@ export default function ThrustAreas() {
   );
 
   useEffect(() => {
-    const elements = observedIds
-      .map((id) => document.getElementById(id))
-      .filter(Boolean);
+    let frameId = 0;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort(
-            (a, b) => a.boundingClientRect.top - b.boundingClientRect.top,
-          );
-        if (visible[0]?.target?.id) {
-          setActiveSection(visible[0].target.id);
-        }
-      },
-      {
-        rootMargin: "-120px 0px -58% 0px",
-        threshold: [0, 0.2, 0.55],
-      },
-    );
+    const updateActiveSection = () => {
+      const readingLine = 150;
+      const sections = observedIds
+        .map((id) => document.getElementById(id))
+        .filter(Boolean)
+        .map((element) => ({
+          id: element.id,
+          top: element.getBoundingClientRect().top,
+        }));
 
-    elements.forEach((element) => observer.observe(element));
-    return () => observer.disconnect();
+      const current =
+        sections
+          .filter((section) => section.top <= readingLine)
+          .sort((a, b) => b.top - a.top)[0] ||
+        sections.sort(
+          (a, b) =>
+            Math.abs(a.top - readingLine) - Math.abs(b.top - readingLine),
+        )[0];
+
+      if (current?.id) {
+        setActiveSection((previous) =>
+          previous === current.id ? previous : current.id,
+        );
+      }
+    };
+
+    const scheduleUpdate = () => {
+      window.cancelAnimationFrame(frameId);
+      frameId = window.requestAnimationFrame(updateActiveSection);
+    };
+
+    scheduleUpdate();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+
+    return () => {
+      window.cancelAnimationFrame(frameId);
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+    };
   }, [observedIds]);
 
   useEffect(() => {
@@ -592,21 +839,24 @@ export default function ThrustAreas() {
         align="left"
       >
         <div className="thrust-hero__links">
-          <a href="#environmental-public-hearing">Start with public hearings</a>
+          <a href="#environmental-public-hearing">Public hearings</a>
           <a href="#climate-change-lecture-series">Lecture archive</a>
+          <a href="#cdm-research-work">CDM / UNFCCC</a>
         </div>
       </PageHero>
 
       <section className="thrust-intro" aria-label="Thrust area overview">
         <div className="thrust-intro__inner">
           <div className="thrust-intro__copy">
-            <span className="thrust-kicker">Knowledge architecture</span>
-            <h2>Six areas, one continuous public-interest practice.</h2>
+            <span className="thrust-kicker">
+              <GraduationCap size={15} strokeWidth={1.7} />
+              Knowledge architecture
+            </span>
+            <h2>Archival records organized for careful reading.</h2>
             <p>
-              The work is organized as a readable report rather than a set of
-              disconnected programme cards. Each area can hold field notes,
-              images, timelines, training records and expandable archives as
-              the organization continues to document its work.
+              The page keeps institutional facts, programme records and yearly
+              archives readable through expandable blocks, responsive timelines
+              and dedicated image regions for future documentation.
             </p>
           </div>
 
@@ -622,9 +872,17 @@ export default function ThrustAreas() {
       </section>
 
       <section className="thrust-content">
-        <div className="thrust-content__layout">
+        <div
+          className={`thrust-content__layout ${
+            isNavCollapsed ? "thrust-content__layout--nav-collapsed" : ""
+          }`}
+        >
           <aside className="thrust-content__nav">
-            <ThrustTOC sections={navSections} activeId={activeSection} />
+            <ThrustTOC
+              sections={navSections}
+              activeId={activeSection}
+              onCollapseChange={setIsNavCollapsed}
+            />
           </aside>
 
           <div className="thrust-content__spine" aria-hidden="true" />
@@ -659,18 +917,12 @@ export default function ThrustAreas() {
                       <p>{section.quote}</p>
                     </aside>
 
-                    <div className="thrust-section__stats">
-                      {section.stats.map((stat) => (
-                        <div key={stat.label}>
-                          <strong>{stat.value}</strong>
-                          <span>{stat.label}</span>
-                        </div>
-                      ))}
-                    </div>
-
+                    <StatGrid stats={section.stats} />
                     <ImageStrip section={section} />
+                    <ArchiveMedia labels={section.mediaLabels} title={section.title} />
                     <MiniToc section={section} />
                     <SectionDetails section={section} />
+                    <SectionArchive section={section} />
                     <SectionChildren section={section} />
                   </div>
                 </article>
@@ -681,19 +933,18 @@ export default function ThrustAreas() {
           <aside className="thrust-context">
             <div className="thrust-context__box">
               <CalendarDays size={18} strokeWidth={1.6} />
-              <h3>Document format</h3>
+              <h3>Readable archives</h3>
               <p>
-                Long sections are broken into timelines, yearly groups and
-                expandable records so dense information remains readable.
+                Yearly records are presented as expandable blocks and cards,
+                with condensed desktop layouts and stacked mobile views.
               </p>
             </div>
             <div className="thrust-context__box">
               <Scale size={18} strokeWidth={1.6} />
-              <h3>Institutional logic</h3>
+              <h3>Factual handling</h3>
               <p>
-                The page follows how the organization works: public process,
-                education, training, advocacy, networks and international
-                engagement.
+                The content preserves names, years, collaborations and counts
+                without adding unverified achievements.
               </p>
             </div>
           </aside>

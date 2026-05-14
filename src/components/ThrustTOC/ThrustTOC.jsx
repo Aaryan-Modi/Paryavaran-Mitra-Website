@@ -1,9 +1,11 @@
-import { useMemo, useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { ChevronDown, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import "./ThrustTOC.css";
 
-export default function ThrustTOC({ sections, activeId }) {
+export default function ThrustTOC({ sections, activeId, onCollapseChange }) {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
+  const [isCollapsed, setIsCollapsed] = useState(false);
+  const tocRef = useRef(null);
 
   const activeTitle = useMemo(() => {
     for (const section of sections) {
@@ -22,6 +24,11 @@ export default function ThrustTOC({ sections, activeId }) {
     setIsMobileOpen(false);
   };
 
+  useEffect(() => {
+    const activeItem = tocRef.current?.querySelector("[data-active='true']");
+    activeItem?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }, [activeId]);
+
   return (
     <>
       <div className="thrust-toc__mobile-toggle">
@@ -36,10 +43,34 @@ export default function ThrustTOC({ sections, activeId }) {
       </div>
 
       <nav
-        className={`thrust-toc ${isMobileOpen ? "thrust-toc--open" : ""}`}
+        ref={tocRef}
+        className={`thrust-toc ${isMobileOpen ? "thrust-toc--open" : ""} ${
+          isCollapsed ? "thrust-toc--collapsed" : ""
+        }`}
         aria-label="Thrust areas table of contents"
       >
-        <div className="thrust-toc__heading">Thrust areas</div>
+        <div className="thrust-toc__topline">
+          <div className="thrust-toc__heading">Thrust areas</div>
+          <button
+            type="button"
+            className="thrust-toc__collapse"
+            aria-label={isCollapsed ? "Expand thrust areas navigation" : "Collapse thrust areas navigation"}
+            aria-expanded={!isCollapsed}
+            onClick={() => {
+              setIsCollapsed((collapsed) => {
+                const nextCollapsed = !collapsed;
+                onCollapseChange?.(nextCollapsed);
+                return nextCollapsed;
+              });
+            }}
+          >
+            {isCollapsed ? (
+              <PanelLeftOpen size={16} strokeWidth={1.7} />
+            ) : (
+              <PanelLeftClose size={16} strokeWidth={1.7} />
+            )}
+          </button>
+        </div>
         <ul className="thrust-toc__list">
           {sections.map((section, index) => {
             const childIsActive = section.children?.some(
@@ -54,6 +85,7 @@ export default function ThrustTOC({ sections, activeId }) {
                   className={`thrust-toc__link ${
                     isActive ? "thrust-toc__link--active" : ""
                   }`}
+                  data-active={isActive ? "true" : undefined}
                   onClick={() => jumpTo(section.id)}
                 >
                   <span className="thrust-toc__number">
@@ -73,6 +105,7 @@ export default function ThrustTOC({ sections, activeId }) {
                               ? "thrust-toc__sublink--active"
                               : ""
                           }`}
+                          data-active={activeId === child.id ? "true" : undefined}
                           onClick={() => jumpTo(child.id)}
                         >
                           {child.title}

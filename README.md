@@ -1,6 +1,6 @@
 # React + Vite
 
-Project note: the About / Thrust Areas page now uses a hierarchical report architecture with nested scrollspy navigation, mobile section index, expandable records, and archive-style lecture groups.
+Project note: the About / Thrust Areas page now uses a hierarchical report architecture with nested scrollspy navigation, mobile section index, expandable EPH/CCLS/CDM records, and archival image regions.
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 

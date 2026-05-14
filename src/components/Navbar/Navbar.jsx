@@ -13,6 +13,15 @@ export default function Navbar() {
     location.pathname.startsWith("/contribute/") &&
     location.pathname !== "/contribute";
 
+  const resetRouteScroll = (path) => {
+    if (location.hash) return;
+
+    const behavior = location.pathname === path ? "smooth" : "auto";
+    window.scrollTo({ top: 0, left: 0, behavior });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  };
+
   const getSubpageTitle = () => {
     if (location.pathname.startsWith("/about/")) {
       switch (location.pathname) {
@@ -50,7 +59,11 @@ export default function Navbar() {
   return (
     <>
       <nav className={`navbar ${scrolled ? "navbar--scrolled" : ""}`}>
-        <Link to="/" className="navbar__brand">
+        <Link
+          to="/"
+          className="navbar__brand"
+          onClick={() => resetRouteScroll("/")}
+        >
           <img src="/logo.png" alt="Logo" className="navbar__logo" />
           <span>Paryavaran Mitra</span>
         </Link>
@@ -58,6 +71,7 @@ export default function Navbar() {
         <div className="navbar__links">
           <NavLink
             to="/"
+            onClick={() => resetRouteScroll("/")}
             className={({ isActive }) =>
               isActive ? "navbar__link active" : "navbar__link"
             }
@@ -67,6 +81,7 @@ export default function Navbar() {
           </NavLink>
           <NavLink
             to="/about"
+            onClick={() => resetRouteScroll("/about")}
             className={({ isActive }) =>
               isActive ? "navbar__link active" : "navbar__link"
             }
@@ -77,6 +92,7 @@ export default function Navbar() {
           <div className="navbar__item-with-dropdown">
             <NavLink
               to="/contribute"
+              onClick={() => resetRouteScroll("/contribute")}
               className={({ isActive }) =>
                 isActive ? "navbar__link active" : "navbar__link"
               }
@@ -86,14 +102,30 @@ export default function Navbar() {
               </span>
             </NavLink>
             <div className="navbar__dropdown">
-              <Link to="/contribute/full-time">Full-Time Roles</Link>
-              <Link to="/contribute/part-time">Part-Time Roles</Link>
-              <Link to="/contribute/internships">Internships</Link>
+              <Link
+                to="/contribute/full-time"
+                onClick={() => resetRouteScroll("/contribute/full-time")}
+              >
+                Full-Time Roles
+              </Link>
+              <Link
+                to="/contribute/part-time"
+                onClick={() => resetRouteScroll("/contribute/part-time")}
+              >
+                Part-Time Roles
+              </Link>
+              <Link
+                to="/contribute/internships"
+                onClick={() => resetRouteScroll("/contribute/internships")}
+              >
+                Internships
+              </Link>
             </div>
           </div>
 
           <NavLink
             to="/publications"
+            onClick={() => resetRouteScroll("/publications")}
             className={({ isActive }) =>
               isActive ? "navbar__link active" : "navbar__link"
             }
@@ -102,6 +134,7 @@ export default function Navbar() {
           </NavLink>
           <NavLink
             to="/projects"
+            onClick={() => resetRouteScroll("/projects")}
             className={({ isActive }) =>
               isActive ? "navbar__link active" : "navbar__link"
             }
@@ -111,7 +144,11 @@ export default function Navbar() {
         </div>
 
         <div className="navbar__actions">
-          <Link to="/donate" className="navbar__donate">
+          <Link
+            to="/donate"
+            className="navbar__donate"
+            onClick={() => resetRouteScroll("/donate")}
+          >
             Donate
           </Link>
         </div>
@@ -121,13 +158,20 @@ export default function Navbar() {
       {(isDeepAbout || isDeepContribute) && (
         <div className={`navbar-breadcrumb-bar ${scrolled ? "scrolled" : ""}`}>
           <div className="navbar-breadcrumb-container">
-            <Link to="/" className="breadcrumb-link">
+            <Link
+              to="/"
+              className="breadcrumb-link"
+              onClick={() => resetRouteScroll("/")}
+            >
               Home
             </Link>
             <span className="breadcrumb-separator">/</span>
             <Link
               to={isDeepAbout ? "/about" : "/contribute"}
               className="breadcrumb-link"
+              onClick={() =>
+                resetRouteScroll(isDeepAbout ? "/about" : "/contribute")
+              }
             >
               {isDeepAbout ? "About Us" : "Contribute"}
             </Link>

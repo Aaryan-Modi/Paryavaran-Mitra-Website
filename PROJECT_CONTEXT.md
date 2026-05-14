@@ -1,6 +1,6 @@
 # Project Context — Paryavaran Mitra Website
 
-_Last updated: 2026-05-13_
+_Last updated: 2026-05-14_
 
 ## What this is
 
@@ -28,7 +28,7 @@ The original site is outdated. The goal is a modern, minimal, story-driven websi
 |---|---|---|
 | Home | Partial | Hero + WhyNow + Timeline + ThrustAreasPreview + ImpactNumbers. No projects section yet. |
 | About (overview) | Complete | Uses PageHero. Has history, vision/mission, objectives, thrust list, leadership. |
-| About / ThrustAreas | Built | Uses PageHero. Hierarchical thrust-area report with nested scrollspy navigation, stats, archives, and responsive disclosure records. |
+| About / ThrustAreas | Built | Uses PageHero. Hierarchical thrust-area report with nested scrollspy navigation, restructured EPH/CCLS/training/SDG/CDM archives, stats, image regions, and responsive disclosure records. |
 | About / Team | Built | Full team page with grid. Check if it uses PageHero. |
 | About / VisionValues | Built | Check if it uses PageHero. |
 | Contribute (overview) | Complete | Uses PageHero. Has open roles modal, donate teaser, Green Catalyst section. |
