@@ -64,8 +64,9 @@ export default function About() {
       </PageHero>
 
       {/* Organization History */}
-      <section className="about-history">
-        <div className="about-history__inner">
+      <section className="about-section about-section--paper about-history">
+        <div className="about-section__inner about-history__inner">
+          <div className="about-section__label">Institutional history</div>
           <div className="about-history__text-block">
             <h2 className="about-section-heading">Our Journey</h2>
             <div className="about-history__narrative">
@@ -98,8 +99,9 @@ export default function About() {
       </section>
 
       {/* Vision, Mission, Guiding Philosophy */}
-      <section className="about-vision">
-        <div className="about-vision__inner">
+      <section className="about-section about-section--tint about-vision">
+        <div className="about-section__inner about-vision__inner">
+          <div className="about-section__label">Founding orientation</div>
           <div className="about-vision__grid">
             <div className="about-vision__card">
               <h3>Vision</h3>
@@ -124,8 +126,9 @@ export default function About() {
       </section>
 
       {/* Objectives */}
-      <section className="about-objectives">
-        <div className="about-objectives__inner">
+      <section className="about-section about-section--deep about-objectives">
+        <div className="about-section__inner about-objectives__inner">
+          <div className="about-section__label">Public purpose</div>
           <h2 className="about-section-heading">Our Objectives</h2>
           <ol className="about-objectives__list">
             <li>
@@ -153,9 +156,10 @@ export default function About() {
       </section>
 
       {/* Thrust Areas Summary */}
-      <section className="about-thrust">
-        <div className="about-thrust__inner">
+      <section className="about-section about-section--paper about-thrust">
+        <div className="about-section__inner about-thrust__inner">
           <div className="about-thrust__header">
+            <div className="about-section__label">Thrust areas</div>
             <h2 className="about-section-heading">Our Work Areas</h2>
             <p>
               We span multiple domains to ensure comprehensive environmental
@@ -165,37 +169,37 @@ export default function About() {
           <ul className="about-thrust__list">
             <li>
               <span className="thrust-icon"><Leaf size={16} strokeWidth={1.5} /></span>
-              <Link to="/about/thrust-areas#hearings">
+              <Link to="/about/thrust-areas#environmental-public-hearing">
                 Environmental Public Hearings
               </Link>
             </li>
             <li>
               <span className="thrust-icon"><BookOpen size={16} strokeWidth={1.5} /></span>
-              <Link to="/about/thrust-areas#education">
+              <Link to="/about/thrust-areas#awareness-programs">
                 Environmental Awareness Programmes
               </Link>
             </li>
             <li>
               <span className="thrust-icon"><Scale size={16} strokeWidth={1.5} /></span>
-              <Link to="/about/thrust-areas#advocacy">
+              <Link to="/about/thrust-areas#advocacy-policy-intervention">
                 Advocacy & Legal Interventions
               </Link>
             </li>
             <li>
               <span className="thrust-icon"><Users size={16} strokeWidth={1.5} /></span>
-              <Link to="/about/thrust-areas#training">
+              <Link to="/about/thrust-areas#training-capacity-building">
                 Training & Capacity Building
               </Link>
             </li>
             <li>
               <span className="thrust-icon"><Network size={16} strokeWidth={1.5} /></span>
-              <Link to="/about/thrust-areas#networking">
+              <Link to="/about/thrust-areas#networking-collaboration">
                 Networking Initiatives
               </Link>
             </li>
             <li>
               <span className="thrust-icon"><Globe size={16} strokeWidth={1.5} /></span>
-              <Link to="/about/thrust-areas#international">
+              <Link to="/about/thrust-areas#international-engagement">
                 International Environmental Engagement
               </Link>
             </li>
@@ -204,12 +208,15 @@ export default function About() {
       </section>
 
       {/* Team Preview */}
-      <section className="about-team-preview">
-        <div className="about-team-preview__inner">
+      <section className="about-section about-section--tint about-team-preview">
+        <div className="about-section__inner about-team-preview__inner">
           <div className="about-team-preview__header">
-            <h2 className="about-section-heading">Our Leadership</h2>
+            <div>
+              <div className="about-section__label">Leadership</div>
+              <h2 className="about-section-heading">Our Leadership</h2>
+            </div>
             <Link to="/about/team" className="about-team-preview__link">
-              Meet the full team →
+              Meet the full team
             </Link>
           </div>
           <TeamCarousel

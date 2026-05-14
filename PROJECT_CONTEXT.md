@@ -28,7 +28,7 @@ The original site is outdated. The goal is a modern, minimal, story-driven websi
 |---|---|---|
 | Home | Partial | Hero + WhyNow + Timeline + ThrustAreasPreview + ImpactNumbers. No projects section yet. |
 | About (overview) | Complete | Uses PageHero. Has history, vision/mission, objectives, thrust list, leadership. |
-| About / ThrustAreas | Built | Detailed thrust areas. Check if it uses PageHero — may need update. |
+| About / ThrustAreas | Built | Uses PageHero. Hierarchical thrust-area report with nested scrollspy navigation, stats, archives, and responsive disclosure records. |
 | About / Team | Built | Full team page with grid. Check if it uses PageHero. |
 | About / VisionValues | Built | Check if it uses PageHero. |
 | Contribute (overview) | Complete | Uses PageHero. Has open roles modal, donate teaser, Green Catalyst section. |
@@ -105,7 +105,7 @@ Give each task individually with the same context preamble above.
 - [ ] **Gemini 6** — `Publications.jsx` — replace hardcoded publication data with DB-backed `publications` query
 
 ### Medium priority — Claude Code
-- [ ] **About sub-pages** (`ThrustAreas.jsx`, `Team.jsx`, `VisionValues.jsx`) — verify each uses PageHero; apply if not
+- [ ] **About sub-pages** (`Team.jsx`, `VisionValues.jsx`) — verify each uses PageHero; apply if not. `ThrustAreas.jsx` already uses PageHero.
 - [ ] **Navbar** — review for font/spacing token alignment; may still reference old fonts
 - [ ] **WhyNow section** (home) — review for design consistency
 - [ ] **ThrustAreasPreview** + **ImpactNumbers** (home) — review padding/font consistency

@@ -62,7 +62,7 @@ src/
     Projects/           — Old projects listing component (superseded by src/pages/Projects.jsx)
     ProcessFlow/        — Process illustration
     PolicyTimeline/     — Policy events timeline
-    ThrustTOC/          — Thrust areas table of contents
+    ThrustTOC/          — Nested thrust areas table of contents with scrollspy/mobile index
     ContextBox/         — Contextual info box
     InfoButton/         — Floating info/help button
     donate/             — Donation card, form, event donation sub-components
@@ -71,7 +71,7 @@ src/
     Projects.jsx        — Full projects page with PageHero, featured card, grid, filter
     About.jsx           — About overview (uses PageHero)
     about/
-      ThrustAreas.jsx   — Detailed thrust areas
+      ThrustAreas.jsx   — Detailed thrust areas report with hierarchical sections, archives, and sticky navigation
       Team.jsx          — Full team page
       VisionValues.jsx  — Vision, mission, values
     Contribute.jsx      — Contribute overview with open roles modal (uses PageHero)

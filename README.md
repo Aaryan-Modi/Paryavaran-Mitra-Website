@@ -1,5 +1,7 @@
 # React + Vite
 
+Project note: the About / Thrust Areas page now uses a hierarchical report architecture with nested scrollspy navigation, mobile section index, expandable records, and archive-style lecture groups.
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:

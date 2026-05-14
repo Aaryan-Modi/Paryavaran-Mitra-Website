@@ -1,59 +1,131 @@
 .thrust-toc {
   position: sticky;
-  top: 100px; /* Below navbar */
+  top: 96px;
   align-self: start;
-  max-width: 250px;
+  padding: 1rem 0 1rem 1rem;
+  border-left: 1px solid color-mix(in srgb, var(--green-soft) 44%, transparent);
 }
 
 .thrust-toc__mobile-toggle {
   display: none;
 }
 
-.thrust-toc__list {
+.thrust-toc__heading {
+  margin-bottom: 0.85rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-olive);
+}
+
+.thrust-toc__list,
+.thrust-toc__sublist {
   list-style: none;
   padding: 0;
   margin: 0;
-  border-left: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.thrust-toc__list {
+  display: grid;
+  gap: 0.35rem;
 }
 
 .thrust-toc__item {
-  margin-bottom: 0.5rem;
+  display: grid;
+  gap: 0.2rem;
+}
+
+.thrust-toc__link,
+.thrust-toc__sublink {
+  width: 100%;
+  text-align: left;
+  color: var(--text-light);
+  transition:
+    color 0.18s var(--ease-gentle),
+    border-color 0.18s var(--ease-gentle),
+    background-color 0.18s var(--ease-gentle);
 }
 
 .thrust-toc__link {
-  display: block;
-  padding: 0.25rem 0 0.25rem 1rem;
-  color: var(--text-light);
-  font-size: 0.95rem;
-  text-decoration: none;
-  transition: all 0.2s ease;
-  border-left: 2px solid transparent;
-  margin-left: -1px; /* Align with border */
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.85rem 1fr;
+  gap: 0.5rem;
+  padding: 0.32rem 0.5rem 0.32rem 0;
+  font-size: 0.92rem;
+  line-height: 1.35;
 }
 
-.thrust-toc__link:hover {
-  color: var(--green-deep);
+.thrust-toc__link::before {
+  content: "";
+  position: absolute;
+  left: -1.08rem;
+  top: 0.72rem;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: transparent;
+  border: 1px solid transparent;
 }
 
+.thrust-toc__number {
+  font-family: var(--font-serif);
+  font-size: 0.82rem;
+  color: var(--text-faint);
+}
+
+.thrust-toc__link:hover,
+.thrust-toc__sublink:hover,
 .thrust-toc__link--active {
   color: var(--green-deep);
-  font-weight: 500;
-  border-left-color: var(--green-deep);
+}
+
+.thrust-toc__link--active::before {
+  background: var(--green-deep);
+  border-color: var(--green-deep);
+}
+
+.thrust-toc__sublist {
+  display: grid;
+  gap: 0.1rem;
+  margin-left: 2.35rem;
+  padding-left: 0.65rem;
+  border-left: 1px solid color-mix(in srgb, var(--green-soft) 34%, transparent);
+}
+
+.thrust-toc__sublink {
+  padding: 0.16rem 0;
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+.thrust-toc__sublink--active {
+  color: var(--green-deep);
+  font-weight: 700;
 }
 
 @media (max-width: 1024px) {
   .thrust-toc {
     display: none;
     position: fixed;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    z-index: 100;
+    left: var(--container-padding);
+    right: var(--container-padding);
+    bottom: 1rem;
+    top: auto;
+    z-index: 95;
+    max-height: 64vh;
+    overflow: auto;
+    padding: 1rem;
     background: var(--off-white);
-    max-width: none;
-    padding: 1rem var(--container-padding);
-    border-top: 1px solid rgba(0, 0, 0, 0.1);
-    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.05);
+    border: 1px solid color-mix(in srgb, var(--green-soft) 42%, transparent);
+    box-shadow: 0 14px 34px color-mix(in srgb, var(--green-deep) 16%, transparent);
+    scrollbar-width: none;
+  }
+
+  .thrust-toc::-webkit-scrollbar {
+    display: none;
   }
 
   .thrust-toc--open {
@@ -65,30 +137,20 @@
     position: sticky;
     top: 70px;
     z-index: 90;
-    background: var(--off-white);
-    padding: 0.5rem var(--container-padding);
-    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    padding: 0.6rem var(--container-padding);
+    background: color-mix(in srgb, var(--green-pale) 56%, var(--off-white));
+    border-bottom: 1px solid color-mix(in srgb, var(--green-soft) 35%, transparent);
   }
 
   .thrust-toc__mobile-toggle button {
-    background: var(--green-pale);
-    color: var(--green-deep);
-    padding: 0.5rem 1rem;
-    border-radius: 4px;
-    font-weight: 500;
-    width: 100%;
-    font-size: 0.9rem;
-  }
-
-  .thrust-toc__list {
-    border-left: none;
     display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-
-  .thrust-toc__link {
-    border-left: none;
-    padding: 0.5rem 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    width: 100%;
+    color: var(--green-deep);
+    font-weight: 700;
+    font-size: 0.92rem;
+    line-height: 1.25;
   }
 }
