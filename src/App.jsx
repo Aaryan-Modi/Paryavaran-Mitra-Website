@@ -15,6 +15,7 @@ import Contribute from "./pages/Contribute";
 import Publications from "./pages/Publications";
 import Donate from "./pages/Donate";
 import Projects from "./pages/Projects";
+import Media from "./pages/Media";
 
 import AdminLogin from "./admin/AdminLogin";
 import AdminGuard from "./admin/AdminGuard";
@@ -55,6 +56,7 @@ export default function App() {
         <Route path="/contribute/part-time" element={<PublicLayout><PartTime /></PublicLayout>} />
         <Route path="/contribute/internships" element={<PublicLayout><Internship /></PublicLayout>} />
         <Route path="/publications" element={<PublicLayout><Publications /></PublicLayout>} />
+        <Route path="/media" element={<PublicLayout><Media /></PublicLayout>} />
         <Route path="/donate" element={<PublicLayout><Donate /></PublicLayout>} />
         <Route path="/projects" element={<PublicLayout><Projects /></PublicLayout>} />
 

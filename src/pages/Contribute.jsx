@@ -10,6 +10,9 @@ import {
   GraduationCap,
   ChevronLeft,
   ChevronRight,
+  PenLine,
+  Share2,
+  Handshake,
 } from "lucide-react";
 import PageHero from "../components/PageHero/PageHero";
 import "./Contribute.css";
@@ -23,6 +26,29 @@ const Contribute = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
 
   const gcImages = ["/hero1.png", "/hero2.png", "/hero3.png"];
+
+  const supportWays = [
+    {
+      title: "Volunteer with Paryavaran Mitra",
+      text: "Work with the team on environmental education, public programmes, documentation, and community outreach.",
+      Icon: Handshake,
+    },
+    {
+      title: "Share your skill or research",
+      text: "Contribute legal, technical, communication, teaching, documentation, or research expertise to strengthen environmental advocacy.",
+      Icon: Users,
+    },
+    {
+      title: "Be a communicator",
+      text: "Help friends, family, institutions, and local groups understand environmental issues and participate in public-interest action.",
+      Icon: Share2,
+    },
+    {
+      title: "Write for the magazine",
+      text: "Send articles on environment, pollution, law, policy, climate, and local ecological concerns for Paryavaran Mitra magazine.",
+      Icon: PenLine,
+    },
+  ];
 
   const staffData = {
     "full-time": [
@@ -196,7 +222,32 @@ const Contribute = () => {
               </div>
             </div>
           </div>
-        )}
+      )}
+
+      <section className="contribute-support">
+        <div className="contribute-support__inner">
+          <div className="contribute-support__header">
+            <span className="contribute-gc__tag">SUPPORT US</span>
+            <h2>How You Can Support Us</h2>
+            <p>
+              Paryavaran Mitra welcomes people who want to work for the
+              environment, contribute skills, share research, or support public
+              environmental communication.
+            </p>
+          </div>
+          <div className="contribute-support__grid">
+            {supportWays.map(({ title, text, Icon }) => (
+              <article className="contribute-support__card" key={title}>
+                <span>
+                  <Icon size={20} strokeWidth={1.6} />
+                </span>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* SECTION 2: SINGLE DONATE BLOCK */}
       <section className="contribute-donate">

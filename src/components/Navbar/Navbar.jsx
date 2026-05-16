@@ -133,6 +133,15 @@ export default function Navbar() {
             Publications
           </NavLink>
           <NavLink
+            to="/media"
+            onClick={() => resetRouteScroll("/media")}
+            className={({ isActive }) =>
+              isActive ? "navbar__link active" : "navbar__link"
+            }
+          >
+            Media
+          </NavLink>
+          <NavLink
             to="/projects"
             onClick={() => resetRouteScroll("/projects")}
             className={({ isActive }) =>

@@ -5,16 +5,16 @@ import './CareerPages.css';
 
 const internExperiences = [
   {
-    img: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80",
-    name: "Sneha Kapoor",
-    role: "Green Catalyst Intern",
-    text: "This wasn't just an internship — it was a real leadership test. I led a plantation drive for 500 students and wrote the proposal myself."
+    img: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800",
+    name: "Akshay Menon",
+    role: "S.P. Jain Institute of Management and Research",
+    text: "Field visits and community drives made the organisation's grassroots environmental work visible in a way classroom learning could not."
   },
   {
-    img: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6",
-    name: "Aaryan Verma",
-    role: "Eco-Club Intern",
-    text: "Working with municipal schools showed me the actual power of environmental education — not the classroom version, but the street-level one."
+    img: "https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=800",
+    name: "Sarbajeet Jena",
+    role: "Indian Institute of Foreign Trade, Kolkata",
+    text: "The internship included EIA report reading, environmental public hearing records, research work, and direct mentoring from the team."
   }
 ];
 
@@ -24,15 +24,15 @@ export default function Internship() {
   return (
     <div className="career-subpage in-theme">
       <PageHero
-        eyebrow="The Green Catalyst"
+        eyebrow="Internship Program"
         title="Nurturing Future Leaders"
-        subtitle="Hands-on field experience, direct mentorship, and a platform to launch your own eco-initiatives."
+        subtitle="Internships for students across disciplines to learn environmental law, advocacy, education, research, and field documentation."
         bgImage="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1920"
       >
         <div className="career-hero-features">
           <span><GraduationCap size={15} /> Mentorship</span>
-          <span><Award size={15} /> Certification</span>
-          <span><Zap size={15} /> Field Work</span>
+          <span><Award size={15} /> Field Exposure</span>
+          <span><Zap size={15} /> Research</span>
         </div>
       </PageHero>
 
@@ -40,7 +40,11 @@ export default function Internship() {
         <div className="exp-inner">
           <div className="exp-text-side">
             <h2>Student Stories</h2>
-            <p>Our interns don't observe — they lead. Students from across India are becoming catalysts for real, measurable change.</p>
+            <p>
+              Paryavaran Mitra has hosted interns for more than 15 years,
+              including around 143 students in the last 10 years from 23
+              universities and over 5 countries.
+            </p>
           </div>
           <div className="editorial-stack">
             {internExperiences.map((exp, idx) => (
@@ -48,7 +52,7 @@ export default function Internship() {
                 <img src={exp.img} alt={exp.name} />
                 <div className="exp-quote">
                   <p>"{exp.text}"</p>
-                  <h4>— {exp.name}, {exp.role}</h4>
+                  <h4>- {exp.name}, {exp.role}</h4>
                 </div>
               </div>
             ))}
@@ -62,7 +66,16 @@ export default function Internship() {
       <section className="career-recruitment">
         <div className="form-container">
           <h2>Apply for Internship</h2>
-          <p className="form-subtext">We accept students across disciplines — ecology, law, journalism, design, and more. What matters is genuine curiosity and willingness to get into the field.</p>
+          <p className="form-subtext">
+            Young students from India and abroad can apply. We accept students
+            from environmental science, environmental engineering, law,
+            journalism, social work, management, and allied disciplines.
+          </p>
+          <p className="form-subtext">
+            Students can also mail their CV with a college permission letter to
+            paryavaranmitra@yahoo.com. Duration and working hours are mutually
+            decided to balance academic requirements.
+          </p>
           <form className="recruitment-form">
             <div className="form-grid">
               <div className="form-field">
@@ -106,7 +119,7 @@ export default function Internship() {
                 <label>Preferred Duration</label>
                 <select required>
                   <option value="">Select duration</option>
-                  <option>4–6 weeks</option>
+                  <option>4-6 weeks</option>
                   <option>2 months</option>
                   <option>3 months</option>
                   <option>6 months</option>
@@ -115,7 +128,7 @@ export default function Internship() {
               </div>
               <div className="form-field">
                 <label>Preferred Start Period</label>
-                <input type="text" placeholder="e.g. June 2025, flexible" />
+                <input type="text" placeholder="e.g. June 2026, flexible" />
               </div>
             </div>
             <div className="form-field">
@@ -132,14 +145,14 @@ export default function Internship() {
             </div>
             <div className="form-field">
               <label>Have you done any prior environmental or social work?</label>
-              <textarea rows="2" placeholder="Clubs, projects, volunteer work, research — even informal experience counts..."></textarea>
+              <textarea rows="2" placeholder="Clubs, projects, volunteer work, research, or informal experience..."></textarea>
             </div>
             <div className="form-field">
-              <label>What specific environmental issue are you most passionate about — and why?</label>
-              <textarea rows="4" placeholder="Be honest and specific. We're more interested in your thinking than the 'right' answer..."></textarea>
+              <label>What specific environmental issue are you most passionate about and why?</label>
+              <textarea rows="4" placeholder="Be honest and specific. We are interested in your thinking and commitment."></textarea>
             </div>
             <button type="submit" className="submit-btn in-btn">
-              Apply as Green Catalyst <Send size={16} />
+              Apply for Internship <Send size={16} />
             </button>
           </form>
         </div>

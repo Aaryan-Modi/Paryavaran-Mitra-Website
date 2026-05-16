@@ -125,6 +125,71 @@
   background: var(--green-pale);
 }
 
+.donate-bank-section {
+  padding: var(--spacing-block) 0;
+  background: var(--off-white);
+}
+
+.donate-bank-card {
+  background: white;
+  border: 1px solid rgba(58, 90, 64, 0.08);
+  border-left: 5px solid var(--green-deep);
+  border-radius: 6px;
+  padding: 2rem;
+  display: grid;
+  grid-template-columns: 1.1fr 1.4fr;
+  gap: 2rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.035);
+}
+
+.donate-bank-card h2 {
+  font-family: var(--font-serif);
+  color: var(--green-deep);
+  font-size: 1.7rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.donate-bank-card p {
+  color: var(--text-mid);
+  line-height: 1.6;
+}
+
+.donate-bank-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin: 0;
+}
+
+.donate-bank-list div {
+  background: var(--off-white);
+  border: 1px solid rgba(58, 90, 64, 0.08);
+  border-radius: 4px;
+  padding: 0.9rem 1rem;
+}
+
+.donate-bank-list dt {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-terracotta);
+  margin-bottom: 0.35rem;
+}
+
+.donate-bank-list dd {
+  margin: 0;
+  color: var(--text-dark);
+  font-weight: 600;
+}
+
+.donate-bank-note {
+  grid-column: 1 / -1;
+  border-top: 1px solid rgba(58, 90, 64, 0.08);
+  padding-top: 1rem;
+  font-size: 0.9rem;
+}
+
 .custom-donate-block {
   background: white;
   padding: 2.5rem 2.75rem;
@@ -335,6 +400,10 @@
     grid-template-columns: 1fr;
     max-width: 380px;
     margin: 0 auto;
+  }
+  .donate-bank-card,
+  .donate-bank-list {
+    grid-template-columns: 1fr;
   }
   .form-row {
     flex-direction: column;

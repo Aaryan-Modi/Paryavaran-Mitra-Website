@@ -7,20 +7,20 @@ import "./Donate.css";
 const impactTiers = [
   {
     amount: 500,
-    title: "Plant & Maintain",
-    desc: "Plant and maintain 5 native saplings in community green spaces",
+    title: "Awareness Material",
+    desc: "Help circulate environmental education and public-interest resources",
     Icon: Leaf,
   },
   {
     amount: 2000,
-    title: "Environmental Education",
-    desc: "Fund an environmental workshop for 50 students",
+    title: "Magazine Outreach",
+    desc: "Support the bi-monthly Paryavaran Mitra magazine and public updates",
     Icon: BookOpen,
   },
   {
     amount: 5000,
-    title: "Water Conservation",
-    desc: "Support a community rainwater harvesting initiative",
+    title: "Community Support",
+    desc: "Strengthen environmental hearings, trainings, and field follow-up",
     Icon: Droplets,
   },
 ];
@@ -69,7 +69,7 @@ export default function Donate() {
       <PageHero
         eyebrow="Make a Difference"
         title="Support Environmental Justice"
-        subtitle='"The earth is what we all have in common." — Wendell Berry'
+        subtitle="Your support can help us move towards a sustainable well-being and climate resilience society."
         bgImage="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1920"
       />
 
@@ -90,11 +90,48 @@ export default function Donate() {
                 <div className="impact-icon-wrap">
                   <tier.Icon size={24} strokeWidth={1.5} />
                 </div>
-                <h3 className="impact-price">₹{tier.amount.toLocaleString()}</h3>
+                <h3 className="impact-price">Rs. {tier.amount.toLocaleString()}</h3>
                 <h4 className="impact-title">{tier.title}</h4>
                 <p className="impact-desc">{tier.desc}</p>
               </button>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="donate-bank-section">
+        <div className="donate-container">
+          <div className="donate-bank-card">
+            <div>
+              <span className="donate-eyebrow">Direct donation</span>
+              <h2>Bank Transfer Details</h2>
+              <p>
+                Donations can be made by cheque, DD, money order, or direct
+                transfer to the Paryavaran Mitra account.
+              </p>
+            </div>
+            <dl className="donate-bank-list">
+              <div>
+                <dt>Account Name</dt>
+                <dd>Paryavaran Mitra</dd>
+              </div>
+              <div>
+                <dt>Account No.</dt>
+                <dd>919010029077212</dd>
+              </div>
+              <div>
+                <dt>IFSC</dt>
+                <dd>UTIB0002998</dd>
+              </div>
+              <div>
+                <dt>Bank</dt>
+                <dd>Axis Bank, Thaltej Branch</dd>
+              </div>
+            </dl>
+            <p className="donate-bank-note">
+              For donation queries and 80G receipt support: 97148 39280 /
+              94271 73787, paryavaranmitra@yahoo.com
+            </p>
           </div>
         </div>
       </section>
@@ -104,12 +141,14 @@ export default function Donate() {
           <div className="custom-donate-block">
             <h2>Complete Your Donation</h2>
             <p className="custom-donate-text">
-              Every rupee strengthens community voices and environmental protection across Gujarat.
+              Every contribution strengthens community voices, environmental
+              education, legal awareness, and public participation across
+              Gujarat.
             </p>
 
             <form className="donate-form" onSubmit={handleDonate}>
               <div className="form-group amount-group">
-                <label>Donation Amount (₹)</label>
+                <label>Donation Amount (Rs.)</label>
                 <input
                   type="number"
                   min="100"
@@ -147,19 +186,18 @@ export default function Donate() {
               </div>
 
               <button type="submit" className="donate-submit-btn">
-                Donate{currentDonationVal ? ` ₹${currentDonationVal}` : ""} Securely
+                Donate{currentDonationVal ? ` Rs. ${currentDonationVal}` : ""} Securely
               </button>
 
               <p className="donate-security-text">
                 <ShieldCheck size={14} strokeWidth={2} />
-                80G Tax Exempted. Secure Payment.
+                80G tax exemption available. Please share payment details for receipt processing.
               </p>
             </form>
           </div>
         </div>
       </section>
 
-      {/* QR Code Modal */}
       {showQR && (
         <div className="qr-overlay" onClick={() => setShowQR(false)}>
           <div className="qr-modal" onClick={(e) => e.stopPropagation()}>
@@ -168,16 +206,16 @@ export default function Donate() {
             </button>
             <span className="qr-eyebrow">Scan to Pay</span>
             <h3 className="qr-title">
-              {currentDonationVal ? `₹${currentDonationVal}` : "Any Amount"}
+              {currentDonationVal ? `Rs. ${currentDonationVal}` : "Any Amount"}
             </h3>
             <div className="qr-img-wrap">
               <img src="/donate-qr.png" alt="Payment QR Code" className="qr-img" />
             </div>
             <p className="qr-note">
-              Scan with any UPI app — GPay, PhonePe, Paytm, or your bank app.
+              Scan with any UPI app: GPay, PhonePe, Paytm, or your bank app.
             </p>
             <p className="qr-note qr-note--small">
-              After payment, please send your transaction ID to <strong>info@paryavaranmitra.org.in</strong> for your 80G receipt.
+              After payment, please send your transaction ID to <strong>paryavaranmitra@yahoo.com</strong> for your 80G receipt.
             </p>
           </div>
         </div>

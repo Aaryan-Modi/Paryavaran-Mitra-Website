@@ -4,71 +4,137 @@ import TeamCarousel from "../../components/TeamCarousel/TeamCarousel";
 import PersonModal from "../../components/PersonModal/PersonModal";
 import "./Team.css";
 
-const teamData = [
+const directorData = [
   {
     name: "Mahesh Pandya",
     role: "Director",
-    tagline: "Environmental & human rights activist",
+    tagline: "Environmental and human rights activist, Editor since 1997",
     photoUrl: "",
     bio: [
-      "Mahesh Pandya is an Environmental & human rights activist and has been the Editor of Paryavaran Mitra since 1997.",
+      "Mahesh Pandya is Director of Paryavaran Mitra and has been associated with the organisation's environmental advocacy and publication work since 1997.",
+      "The original internship archive records his role in mentoring students on EIA reports, environmental public hearings, research work, and environmental justice questions.",
+      "As Director, he is responsible for the overall direction of the NGO and day-to-day management of its activities.",
+    ],
+  },
+];
+
+const trusteesData = [
+  {
+    name: "Mahesh Pandya",
+    role: "Director / Trustee",
+    tagline: "Board of Trustees",
+    photoUrl: "",
+    bio: [
+      "Listed on the original website as Shri. Mahesh Pandya (Director) in the Board of Trustees.",
+      "The Director is responsible for the overall direction of the NGO and manages day-to-day activities.",
     ],
   },
   {
     name: "Alka Palrecha Rawal",
     role: "Trustee",
-    tagline: "Board Member",
+    tagline: "Board of Trustees",
     photoUrl: "",
     bio: [
-      "Alka Palrecha Rawal is a dedicated member of the Board of Trustees, guiding the strategic direction of Paryavaran Mitra.",
+      "Listed on the original website as Shri. Alka Palrecha Rawal in the Board of Trustees.",
     ],
   },
   {
     name: "Pankajbhai Buch",
     role: "Trustee",
-    tagline: "Board Member",
+    tagline: "Board of Trustees",
     photoUrl: "",
     bio: [
-      "Pankajbhai Buch serves on the Board of Trustees, contributing to the organization's governance.",
+      "Listed on the original website as Shri. Pankajbhai Buch in the Board of Trustees.",
     ],
   },
   {
     name: "Persis Ginwala",
     role: "Trustee",
-    tagline: "Board Member",
+    tagline: "Board of Trustees",
     photoUrl: "",
     bio: [
-      "Persis Ginwala is a key advisor and Trustee on the Paryavaran Mitra Board.",
+      "Listed on the original website as Shri. Persis Ginwala in the Board of Trustees.",
     ],
   },
 ];
 
-const staffData = [
+const advisorsData = [
   {
-    name: "Aarti Patel",
-    role: "Legal Coordinator",
-    tagline: "Specializes in environmental litigation",
+    name: "Prof. (Dr.) Gitanjali Nain Gill",
+    role: "Advisor",
+    tagline: "Professor of Environmental Law, Northumbria University",
     photoUrl: "",
     bio: [
-      "Aarti handles NGT applications and coordinates with pro-bono lawyers across Gujarat to ensure communities have legal representation.",
+      "Prof. Gitanjali Nain Gill is Professor of Environmental Law at Northumbria University.",
+      "Her research focuses on access to environmental justice, specialised environmental tribunals and courts, climate change, human rights, public interest litigation, and sustainable development in the Indian context.",
+      "She is a recipient of British Academy/Leverhulme Research Grants, including work on the National Green Tribunal of India and on Rehabilitation and Resettlement provisions under the LARR Act.",
     ],
   },
   {
-    name: "Rajesh Kumar",
-    role: "Field Researcher",
-    tagline: "Community mobilization expert",
+    name: "Prof. (Dr.) Madhuri Parikh",
+    role: "Advisor",
+    tagline: "Director and Dean (I/c.), Institute of Law, Nirma University",
     photoUrl: "",
     bio: [
-      "Rajesh travels extensively to document environmental violations and prepare communities for Public Hearings.",
+      "Prof. Madhuri Parikh works in environmental law, forest law, legal research, and law of torts.",
+      "Her research includes environment and forest law, Coastal Regulation Zone notification implementation, and public participation in environmental decision-making.",
+      "She has worked on stakeholder engagement and implementation questions around Sustainable Development Goals.",
     ],
   },
   {
-    name: "Sneha Shah",
-    role: "Education Officer",
-    tagline: "Youth awareness coordinator",
+    name: "Ms. Eva Flizmoser",
+    role: "Advisor",
+    tagline: "Climate, environment, and development policy professional",
     photoUrl: "",
     bio: [
-      "Sneha designs and implements school programs and eco-club activities reaching thousands of students annually.",
+      "Eva Flizmoser has more than 10 years of experience in climate, environment and development policy strategies, NGO management, and project development.",
+      "Her work includes climate and environmental law, campaigns influencing EU and international policy, and sustainable climate solutions that protect human rights and promote development in the Global South.",
+    ],
+  },
+  {
+    name: "Ramesh Sharma",
+    role: "Advisor",
+    tagline: "National Coordinator, Ekta Parishad",
+    photoUrl: "",
+    bio: [
+      "Ramesh Sharma works as the National Coordinator of Ekta Parishad, a people's movement for land rights.",
+      "His work includes campaign planning, advocacy, peace-building initiatives, land rights, farmers' rights, tribal and dalit community rights, and women land rights.",
+      "He has been associated with research and advocacy projects connected to FAO, Cambridge University, Rutgers University, and LBS National Academy of Administration.",
+    ],
+  },
+  {
+    name: "Dr. Chirag Bhimani",
+    role: "Advisor",
+    tagline: "Sustainability and climate change mitigation professional",
+    photoUrl: "",
+    bio: [
+      "Dr. Chirag Bhimani has more than 25 years of experience in pollution control, sustainability, and climate change mitigation.",
+      "His areas of interest include coastal carbon capture, climate and environmental policy, data analytics, market-based instruments, carbon and water credit, and environmental management technologies.",
+    ],
+  },
+  {
+    name: "Piyush Mohapatra",
+    role: "Advisor",
+    tagline: "Chemicals, health, and environmental policy specialist",
+    photoUrl: "",
+    bio: [
+      "Piyush Mohapatra has a background in Botany, Environmental Toxicology, law, biodiversity, intellectual property rights, and GM technology policy.",
+      "Since 2006, he has been associated with Toxics Link and has contributed to research on chemical safety, POPs, heavy metals, endocrine disrupting chemicals, and related conventions.",
+      "He works on chemicals and health with a focus on research and policy aspects of chemical management.",
+    ],
+  },
+];
+
+const contributorsData = [
+  {
+    name: "Contributors / Team",
+    role: "Programme contributors, volunteers, interns, and collaborators",
+    tagline: "Original page currently lists this category without individual names",
+    photoUrl: "",
+    bio: [
+      "The original Contributors / Team page is present in the navigation but does not publish an individual roster in the available page content.",
+      "This section is reserved for verified programme contributors, staff, volunteers, interns, and collaborators once their names, roles, and permissions are confirmed.",
+      "Until then, the page avoids adding placeholder staff identities.",
     ],
   },
 ];
@@ -79,7 +145,7 @@ export default function Team() {
   return (
     <main className="team-page">
       <div className="team-page__print-area">
-        <h1>Paryavaran Mitra - Board & Leadership</h1>
+        <h1>Paryavaran Mitra - Governance, Advisors & Team</h1>
       </div>
 
       <header className="team-page__header">
@@ -87,75 +153,90 @@ export default function Team() {
           <Link to="/about" className="team-page__back">
             &larr; Back to About
           </Link>
-          <h1 className="team-page__title">Our Team & Governance</h1>
+          <h1 className="team-page__title">Governance, Advisors & Team</h1>
           <p className="team-page__lead">
-            Paryavaran Mitra is governed by a dedicated Board of Trustees drawn
-            from diverse fields including social work, law, and environmental
-            science. We operate with transparency and an unwavering commitment
-            to grassroots empowerment.
+            Paryavaran Mitra is governed by a Board of Trustees and supported
+            by advisors who provide specialised guidance on law, climate,
+            policy, land rights, sustainability, and environmental health.
           </p>
         </div>
       </header>
 
       <section className="team-content">
         <div className="team-page__container">
-          {/* BOARD OF TRUSTEES */}
           <div className="team-section team-governance">
             <div className="team-governance__header">
-              <h2 className="team-section__title">Board of Trustees</h2>
+              <h2 className="team-section__title">Organisation Structure</h2>
               <button
                 className="team-governance__print"
                 onClick={() => window.print()}
               >
-                Download Board PDF &darr;
+                Download PDF
               </button>
             </div>
 
-            <ul className="team-trustees__list">
-              <li>
-                <strong>Mahesh Pandya</strong>{" "}
-                <span className="team-trustees__role">Director</span>
-              </li>
-              <li>
-                <strong>Alka Palrecha Rawal</strong>{" "}
-                <span className="team-trustees__role">Trustee</span>
-              </li>
-              <li>
-                <strong>Pankajbhai Buch</strong>{" "}
-                <span className="team-trustees__role">Trustee</span>
-              </li>
-              <li>
-                <strong>Persis Ginwala</strong>{" "}
-                <span className="team-trustees__role">Trustee</span>
-              </li>
-            </ul>
-
             <p className="team-governance__note">
-              The Board oversees the organization's strategic programmatic
-              direction, ensures financial compliance, and holds an annual
-              meeting to review operational impacts and policy advocacy
-              strategies.
+              Paryavaran Mitra is governed by a Board of Trustees which
+              approves and monitors the annual plan, takes decisions on planning
+              and strategy, and is assisted by a Board of Advisors who provide
+              special advice as required. The Director is responsible for the
+              overall direction and day-to-day activities of the NGO. Trustee
+              Board meetings are held at least once a year or as required.
             </p>
           </div>
 
           <hr className="team-divider" />
 
-          {/* LEADERSHIP PROFILES */}
-          <div className="team-section team-leadership">
-            <h2 className="team-section__title">Leadership Profiles</h2>
+          <div className="team-section">
+            <h2 className="team-section__title">Director</h2>
             <TeamCarousel
-              members={teamData}
+              members={directorData}
               onMemberClick={(person) => setSelectedPerson(person)}
             />
           </div>
 
           <hr className="team-divider" />
 
-          {/* FULL TIME STAFF */}
-          <div className="team-section team-staff">
-            <h2 className="team-section__title">Full-Time Staff</h2>
+          <div className="team-section team-governance">
+            <h2 className="team-section__title">Board of Trustees</h2>
+            <ul className="team-trustees__list">
+              {trusteesData.map((member) => (
+                <li key={member.name}>
+                  <strong>{member.name}</strong>
+                  <span className="team-trustees__role">{member.role}</span>
+                </li>
+              ))}
+            </ul>
             <TeamCarousel
-              members={staffData}
+              members={trusteesData}
+              onMemberClick={(person) => setSelectedPerson(person)}
+            />
+          </div>
+
+          <hr className="team-divider" />
+
+          <div className="team-section team-advisors">
+            <h2 className="team-section__title">Advisors</h2>
+            <TeamCarousel
+              members={advisorsData}
+              onMemberClick={(person) => setSelectedPerson(person)}
+            />
+          </div>
+
+          <hr className="team-divider" />
+
+          <div className="team-section team-contributors">
+            <h2 className="team-section__title">Contributors / Team</h2>
+            <div className="team-contributors__note">
+              <p>
+                The original website includes a Contributors / Team page, but
+                the available page content does not publish individual names.
+                This section is therefore kept as a verified category rather
+                than filled with placeholder staff.
+              </p>
+            </div>
+            <TeamCarousel
+              members={contributorsData}
               onMemberClick={(person) => setSelectedPerson(person)}
             />
           </div>

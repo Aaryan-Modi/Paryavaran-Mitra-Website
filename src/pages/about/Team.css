@@ -140,6 +140,20 @@
   max-width: 800px;
 }
 
+.team-contributors__note {
+  max-width: 800px;
+  margin-bottom: 2rem;
+  background: white;
+  border: 1px solid rgba(58, 90, 64, 0.08);
+  border-radius: 6px;
+  padding: 1.25rem 1.5rem;
+}
+
+.team-contributors__note p {
+  color: var(--text-mid);
+  line-height: 1.7;
+}
+
 @media (max-width: 1024px) {
   .team-trustees__list {
     grid-template-columns: repeat(2, 1fr);

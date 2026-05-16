@@ -107,6 +107,28 @@
   background: var(--green-mid);
 }
 
+.pub-card__meta {
+  margin-top: auto;
+  align-self: flex-start;
+  color: var(--text-mid);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.pub-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 0.9rem;
+  margin-top: 1rem;
+}
+
+.pub-card__links a {
+  color: var(--green-deep);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
 /* Magazines Section */
 .pub-magazines {
   padding: 3.5rem 2rem;
@@ -219,6 +241,7 @@
   flex-direction: column;
   gap: 0.75rem;
   cursor: pointer;
+  text-decoration: none;
 }
 
 .pub-archive-item:hover .pub-archive-item__img {
@@ -240,6 +263,52 @@
   font-weight: 500;
   color: var(--text-dark);
   text-align: center;
+}
+
+.pub-media {
+  padding: 3.5rem 2rem;
+  background: var(--green-pale);
+}
+
+.pub-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.pub-gallery__item {
+  display: block;
+  background: white;
+  border: 1px solid rgba(58, 90, 64, 0.08);
+  border-radius: 8px;
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--text-dark);
+}
+
+.pub-gallery__item img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  display: block;
+}
+
+.pub-gallery__item span {
+  display: block;
+  padding: 0.85rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.pub-media__video {
+  display: inline-flex;
+  margin-top: 1.5rem;
+  background: var(--green-deep);
+  color: white;
+  border-radius: 4px;
+  padding: 0.7rem 1.2rem;
+  text-decoration: none;
+  font-weight: 600;
 }
 
 @media (max-width: 768px) {

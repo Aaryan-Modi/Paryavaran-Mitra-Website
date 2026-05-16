@@ -104,6 +104,13 @@
   color: rgba(255, 255, 255, 0.85);
 }
 
+.footer__social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 1rem;
+  margin-top: 1rem;
+}
+
 .footer__office-hours {
   color: rgba(255, 255, 255, 0.5) !important;
   font-size: 0.75rem !important;
