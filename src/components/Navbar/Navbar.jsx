@@ -1,10 +1,12 @@
 import { useState, useEffect } from "react";
 import { NavLink, Link, useLocation } from "react-router-dom";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import "./Navbar.css";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [contributeOpen, setContributeOpen] = useState(false);
   const location = useLocation();
 
   const isDeepAbout =
@@ -56,9 +58,34 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    setMobileOpen(false);
+    setContributeOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    document.body.style.overflow = mobileOpen ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
+  }, [mobileOpen]);
+
+  const closeMobile = (path) => {
+    setMobileOpen(false);
+    resetRouteScroll(path);
+  };
+
   return (
     <>
       <nav className={`navbar ${scrolled ? "navbar--scrolled" : ""}`}>
+        {/* Hamburger — mobile only */}
+        <button
+          className="navbar__hamburger"
+          aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          aria-expanded={mobileOpen}
+          onClick={() => setMobileOpen((o) => !o)}
+        >
+          {mobileOpen ? <X size={22} /> : <Menu size={22} />}
+        </button>
+
         <Link
           to="/"
           className="navbar__brand"
@@ -162,6 +189,42 @@ export default function Navbar() {
           </Link>
         </div>
       </nav>
+
+      {/* Mobile drawer */}
+      {mobileOpen && (
+        <div className="navbar__mobile-overlay" onClick={() => setMobileOpen(false)} />
+      )}
+      <div className={`navbar__mobile-drawer ${mobileOpen ? "navbar__mobile-drawer--open" : ""}`}>
+        <nav className="navbar__mobile-nav">
+          <NavLink to="/" className={({ isActive }) => isActive ? "mobile-nav__link active" : "mobile-nav__link"} onClick={() => closeMobile("/")}>Home</NavLink>
+          <NavLink to="/about" className={({ isActive }) => isActive ? "mobile-nav__link active" : "mobile-nav__link"} onClick={() => closeMobile("/about")}>About Us</NavLink>
+
+          <div className="mobile-nav__group">
+            <button
+              className="mobile-nav__link mobile-nav__accordion"
+              onClick={() => setContributeOpen((o) => !o)}
+              aria-expanded={contributeOpen}
+            >
+              <span>Contribute</span>
+              <ChevronDown size={16} className={contributeOpen ? "mobile-nav__chevron--open" : ""} />
+            </button>
+            {contributeOpen && (
+              <div className="mobile-nav__sub">
+                <Link to="/contribute" className="mobile-nav__sublink" onClick={() => closeMobile("/contribute")}>Overview</Link>
+                <Link to="/contribute/full-time" className="mobile-nav__sublink" onClick={() => closeMobile("/contribute/full-time")}>Full-Time Roles</Link>
+                <Link to="/contribute/part-time" className="mobile-nav__sublink" onClick={() => closeMobile("/contribute/part-time")}>Part-Time Roles</Link>
+                <Link to="/contribute/internships" className="mobile-nav__sublink" onClick={() => closeMobile("/contribute/internships")}>Internships</Link>
+              </div>
+            )}
+          </div>
+
+          <NavLink to="/publications" className={({ isActive }) => isActive ? "mobile-nav__link active" : "mobile-nav__link"} onClick={() => closeMobile("/publications")}>Publications</NavLink>
+          <NavLink to="/media" className={({ isActive }) => isActive ? "mobile-nav__link active" : "mobile-nav__link"} onClick={() => closeMobile("/media")}>Media</NavLink>
+          <NavLink to="/projects" className={({ isActive }) => isActive ? "mobile-nav__link active" : "mobile-nav__link"} onClick={() => closeMobile("/projects")}>Projects</NavLink>
+
+          <Link to="/donate" className="mobile-nav__donate" onClick={() => closeMobile("/donate")}>Donate</Link>
+        </nav>
+      </div>
 
       {/* Breadcrumb outside navbar flow */}
       {(isDeepAbout || isDeepContribute) && (

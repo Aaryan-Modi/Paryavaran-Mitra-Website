@@ -291,6 +291,7 @@
   .about-objectives__list li {
     grid-template-columns: 2.5rem 1fr;
     padding: 0.95rem;
+    font-size: 0.95rem;
   }
 
   .about-team-preview__header {
@@ -301,5 +302,16 @@
 
   .about-hero__credentials {
     align-items: flex-start;
+  }
+
+  .about-section-heading {
+    font-size: 1.7rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .about-objectives__list li {
+    grid-template-columns: 2rem 1fr;
+    font-size: 0.9rem;
   }
 }

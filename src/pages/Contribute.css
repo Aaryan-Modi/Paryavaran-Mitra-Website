@@ -431,4 +431,33 @@
   .contribute-support__grid {
     grid-template-columns: 1fr;
   }
+  .modal-overlay {
+    padding: 0;
+    align-items: flex-end;
+  }
+  .modal-container {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    max-height: 92vh;
+    padding: 2rem 1.25rem;
+  }
+  .modal-tabs {
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .contribute-donate__inner {
+    padding: 1.5rem;
+  }
+  .contribute-donate__title {
+    font-size: 1.8rem;
+  }
+  .contribute-gc__title {
+    font-size: 2rem;
+  }
+  .contribute-gc__stats {
+    gap: 1.5rem;
+  }
+  .gc-carousel {
+    height: 300px;
+  }
 }

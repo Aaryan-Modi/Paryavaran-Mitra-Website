@@ -298,3 +298,9 @@
     line-height: 1.25;
   }
 }
+
+@media (max-width: 768px) {
+  .thrust-toc__mobile-toggle {
+    display: none;
+  }
+}
