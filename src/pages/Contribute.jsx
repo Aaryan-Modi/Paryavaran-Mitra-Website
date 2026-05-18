@@ -5,8 +5,6 @@ import {
   ArrowRight,
   X,
   Quote,
-  Briefcase,
-  Clock,
   GraduationCap,
   ChevronLeft,
   ChevronRight,
@@ -21,7 +19,7 @@ const Contribute = () => {
   const navigate = useNavigate();
 
   const [isJoinMenuOpen, setIsJoinMenuOpen] = useState(false);
-  const [activeTab, setActiveTab] = useState("full-time");
+  const [activeTab, setActiveTab] = useState("intern");
   const [currentIdx, setCurrentIdx] = useState(0);
   const [currentSlide, setCurrentSlide] = useState(0);
 
@@ -51,70 +49,26 @@ const Contribute = () => {
   ];
 
   const staffData = {
-    "full-time": [
-      {
-        id: "ananya-iyer",
-        name: "Ananya Iyer",
-        tag: "Staff Experience",
-        quote: "Impact isn't just a goal; it's our daily culture.",
-        shortExp:
-          "Joining as a Senior Researcher 4 years ago, I've seen our projects grow from workshops to state-wide policy changes...",
-        image:
-          "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800",
-      },
-      {
-        id: "vikram-mehta",
-        name: "Vikram Mehta",
-        tag: "Staff Experience",
-        quote: "We don't just work; we restore.",
-        shortExp:
-          "Managing the rural reforestation wing has been a rewarding journey. Seeing dry patches turn green is a feeling words can't describe...",
-        image:
-          "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=800",
-      },
-    ],
-    "part-time": [
-      {
-        id: "rohit-sharma",
-        name: "Rohit Sharma",
-        tag: "Expert Consultant",
-        quote: "Balance is the key to sustainable living.",
-        shortExp:
-          "As a part-time urban planner, I help the NGO integrate green pockets into smart city designs without leaving my day job...",
-        image:
-          "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800",
-      },
-      {
-        id: "priya-das",
-        name: "Priya Das",
-        tag: "Community Liaison",
-        quote: "Every weekend is an opportunity to heal the earth.",
-        shortExp:
-          "I lead community drives every Saturday. It’s amazing how much a group of dedicated part-timers can achieve in just a few hours...",
-        image:
-          "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800",
-      },
-    ],
     intern: [
       {
-        id: "sneha-kapoor",
-        name: "Sneha Kapoor",
+        id: "akshay-menon",
+        name: "Akshay Menon",
         tag: "Student Intern",
-        quote: "This internship changed my career path.",
+        quote: "A truly noble cause.",
         shortExp:
-          "I came here for a certificate but stayed for the cause. Learning about grassroots conservation has been eye-opening...",
+          "Field visits, community drives, and Green Catalyst strategy work showed how grassroots environmental action is built...",
         image:
-          "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=800",
+          "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/01.jpg",
       },
       {
-        id: "arjun-v",
-        name: "Arjun V",
-        tag: "Tech Intern",
-        quote: "Coding for a cause feels different.",
+        id: "sarbajeet-jena",
+        name: "Sarbajeet Jena",
+        tag: "Student Intern",
+        quote: "Learning through research and mentorship.",
         shortExp:
-          "Helping build the digital infrastructure for tree tracking was my project. It’s great to see my code making a real-world impact...",
+          "His internship focused on EIA reports, Environmental Public Hearing records, and ongoing research work in Gujarat...",
         image:
-          "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800",
+          "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/04-610x380-1.jpg",
       },
     ],
   };
@@ -170,18 +124,6 @@ const Contribute = () => {
                 <X size={24} />
               </button>
               <div className="modal-tabs">
-                <button
-                  onClick={() => setActiveTab("full-time")}
-                  className={activeTab === "full-time" ? "active" : ""}
-                >
-                  <Briefcase size={18} /> Full-Time
-                </button>
-                <button
-                  onClick={() => setActiveTab("part-time")}
-                  className={activeTab === "part-time" ? "active" : ""}
-                >
-                  <Clock size={18} /> Part-Time
-                </button>
                 <button
                   onClick={() => setActiveTab("intern")}
                   className={activeTab === "intern" ? "active" : ""}

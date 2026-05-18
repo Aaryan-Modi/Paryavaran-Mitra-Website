@@ -7,7 +7,6 @@ import {
   FileText,
   Globe,
   GraduationCap,
-  Image as ImageIcon,
   Leaf,
   Network,
   Scale,
@@ -20,13 +19,28 @@ import {
 } from "../../data/thrustAreas";
 import "./ThrustAreas.css";
 
+const originalMediaImages = [
+  "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/01.jpg",
+  "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/02.jpg",
+  "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/03-610x380-1.jpg",
+  "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/04-610x380-1.jpg",
+  "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/05.jpg",
+  "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/06.jpg",
+  "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/07-610x380-1.jpg",
+  "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/08-610x380-1.jpg",
+  "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/09-610x380-1.jpg",
+  "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/10-610x380-1.jpg",
+  "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/11-610x380-1.jpg",
+  "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/12-610x380-1.jpg",
+];
+
 const thrustAreas = [
   {
     id: "environmental-public-hearing",
     title: "Environmental Public Hearing",
     label: "Environmental clearance and public participation",
     icon: Leaf,
-    image: "/work-community.jpg",
+    image: "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/01.jpg",
     summary:
       "Paryavaran Mitra's Environmental Public Hearing work is rooted in the Environmental Impact Assessment process, local participation and environmental justice across Gujarat.",
     quote:
@@ -78,7 +92,7 @@ const thrustAreas = [
     title: "Awareness Programs",
     label: "Public climate and ecological literacy",
     icon: BookOpen,
-    image: "/work-education.jpg",
+    image: "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/02.jpg",
     summary:
       "Awareness programs create public platforms for environmental discussion through lectures, school sessions and classroom-based ecological learning.",
     quote:
@@ -169,7 +183,7 @@ const thrustAreas = [
     title: "Training & Capacity Building",
     label: "Environmental law, pedagogy and field capacity",
     icon: Users,
-    image: "/work-research.jpg",
+    image: "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/06.jpg",
     summary:
       "Training work builds the capacity of community intermediaries, teachers, B.Ed students and social workers to understand environmental law, EIA processes and public participation.",
     quote:
@@ -277,7 +291,7 @@ const thrustAreas = [
     title: "Advocacy & Policy Intervention",
     label: "Law, policy and accountability",
     icon: Scale,
-    image: "/hero2.png",
+    image: "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/07-610x380-1.jpg",
     summary:
       "Advocacy work links local environmental harm with policy processes, legal remedies and public accountability.",
     quote:
@@ -313,7 +327,7 @@ const thrustAreas = [
     title: "Networking & Collaboration",
     label: "Collective environmental action",
     icon: Network,
-    image: "/hero3.png",
+    image: "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/08-610x380-1.jpg",
     summary:
       "Paryavaran Mitra works as a bridge between grassroots groups, civil society organizations, educators, experts and public institutions.",
     quote:
@@ -349,7 +363,7 @@ const thrustAreas = [
     title: "International Engagement",
     label: "SDGs, CDM and climate forums",
     icon: Globe,
-    image: "/hero1.png",
+    image: "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/09-610x380-1.jpg",
     summary:
       "International engagement connects local environmental evidence with sustainable development, climate negotiations and carbon-market accountability.",
     quote:
@@ -630,12 +644,15 @@ function CDMStats() {
 
 function ArchiveMedia({ labels = [], title }) {
   return (
-    <div className="archive-media" aria-label={`${title} image placeholders`}>
-      {labels.map((label) => (
+    <div className="archive-media" aria-label={`${title} original media archive`}>
+      {labels.map((label, index) => (
         <figure className="archive-media__slot" key={label}>
           <div>
-            <ImageIcon size={18} strokeWidth={1.5} />
-            <span>Image placeholder</span>
+            <img
+              src={originalMediaImages[index % originalMediaImages.length]}
+              alt={label}
+              loading="lazy"
+            />
           </div>
           <figcaption>{label}</figcaption>
         </figure>
@@ -835,7 +852,7 @@ export default function ThrustAreas() {
         eyebrow="About / Thrust Areas"
         title="Thrust Areas"
         subtitle="An institutional archive of Paryavaran Mitra's environmental governance, education, training, advocacy, network and global engagement work."
-        bgImage="/work-research.jpg"
+        bgImage="https://paryavaranmitra.org.in/wp-content/uploads/2024/07/06.jpg"
         align="left"
       >
         <div className="thrust-hero__links">

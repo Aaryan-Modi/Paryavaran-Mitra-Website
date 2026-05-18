@@ -23,6 +23,7 @@ const PUBLICATIONS = [
     cover: publicationCovers.millets,
     link: "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/Millets-Gujarati-booklet.pdf",
     cta: "Read PDF",
+    price: "Free PDF",
   },
   {
     id: "pub-2",
@@ -30,6 +31,7 @@ const PUBLICATIONS = [
     author: "Mahesh Pandya & Kinnari Shah",
     blurb: "Coastal Regulation Zone and Special Economic Zone issues with case studies.",
     cover: publicationCovers.coastal,
+    price: "Gujarati: Rs. 50/-",
   },
   {
     id: "pub-3",
@@ -37,6 +39,7 @@ const PUBLICATIONS = [
     author: "Paryavaran Mitra team",
     blurb: "Environmental law explained in a simple question-answer format.",
     cover: publicationCovers.law,
+    price: "Gujarati: Rs. 50/-",
   },
   {
     id: "pub-4",
@@ -44,6 +47,7 @@ const PUBLICATIONS = [
     author: "Prof. J. N. Joshi",
     blurb: "Simple explanations of environment and pollution terminology.",
     cover: publicationCovers.terminology,
+    price: "Old edition: Rs. 30/-; revised edition: Rs. 50/-",
   },
   {
     id: "pub-5",
@@ -51,12 +55,14 @@ const PUBLICATIONS = [
     author: "Vipin Makwana",
     blurb: "Environmental law, case studies, and village-level conservation guidance for panchayats.",
     cover: publicationCovers.panchayat,
+    price: "Gujarati: Rs. 50/-",
   },
   {
     id: "pub-6",
     title: "Paryavaran Mitra na Sankalit Ansho (1998-2005)",
     blurb: "Compilation of articles from Paryavaran Mitra issues from 1998 to 2005.",
     cover: publicationCovers.compilation,
+    price: "Gujarati: Rs. 200/-",
   },
   {
     id: "pub-7",
@@ -64,6 +70,7 @@ const PUBLICATIONS = [
     author: "Mahesh Pandya",
     blurb: "A guide to Environmental Public Hearing in English and Gujarati.",
     cover: publicationCovers.hearing,
+    price: "English: Rs. 75/-; Gujarati: Rs. 30/-",
   },
   {
     id: "pub-8",
@@ -72,6 +79,7 @@ const PUBLICATIONS = [
     cover: publicationCovers.justice,
     link: "https://paryavaranmitra.org.in/wp-content/uploads/2020/02/English-Toolkit.pdf",
     cta: "English Toolkit",
+    price: "Free PDF",
     secondaryLinks: [
       { label: "Gujarati Toolkit", href: "https://paryavaranmitra.org.in/wp-content/uploads/2020/02/Gujarati-Toolkit.pdf" },
       { label: "Hindi Toolkit", href: "https://paryavaranmitra.org.in/wp-content/uploads/2020/02/Hindi-Toolkit.pdf" },
@@ -82,18 +90,21 @@ const PUBLICATIONS = [
     title: "Bharat ane Global Warming",
     blurb: "Gujarati booklet on global warming for students, teachers, youth, and activists.",
     cover: publicationCovers.gaia,
+    price: "Price not listed",
   },
   {
     id: "pub-10",
     title: "Inclusive Recovery with Informal Recyclers",
     blurb: "Gujarati publication on social, environmental, and economic benefits of working with informal recyclers.",
     cover: publicationCovers.compilation,
+    price: "Free PDF",
   },
   {
     id: "pub-11",
     title: "Plastic Waste Management Rules: Responsibilities of Local Bodies and Producers",
     blurb: "Gujarati guidance on plastic waste management rules and public responsibilities.",
     cover: publicationCovers.law,
+    price: "Free PDF",
   },
 ];
 
@@ -218,6 +229,7 @@ export default function Publications() {
           cover: item.cover_url || PUBLICATIONS[index % PUBLICATIONS.length]?.cover || publicationCovers.hearing,
           link: item.pdf_url || "",
           cta: item.pdf_url ? "Read PDF" : "Details",
+          price: item.pdf_url ? "Free PDF" : "Price not listed",
         }))
 
       const dbMagazines = data
@@ -393,6 +405,7 @@ export default function Publications() {
                     ) : (
                       <span className="pub-card__meta">Archive reference</span>
                     )}
+                    <span className="pub-card__meta">{book.price || "Price not listed"}</span>
                     {book.secondaryLinks?.length ? (
                       <div className="pub-card__links">
                         {book.secondaryLinks.map((link) => (

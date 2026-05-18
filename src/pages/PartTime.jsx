@@ -4,23 +4,7 @@ import PageHero from '../components/PageHero/PageHero';
 import { submitApplication, useOpenings } from '../lib/useOpenings';
 import './CareerPages.css';
 
-const ptExperiences = [
-  {
-    img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d",
-    name: "Dr. Rohit Sharma",
-    role: "GIS Consultant",
-    text: "Contributing 15 hours a week lets me bring real technical expertise to on-ground problems without stepping away from my own research."
-  },
-  {
-    img: "https://images.unsplash.com/photo-1494790108377-be9c29b29330",
-    name: "Meera Deshmukh",
-    role: "Policy Consultant",
-    text: "The flexible culture here is perfect for professionals who want meaningful impact without a 9-to-5 desk commitment."
-  }
-];
-
 export default function PartTime() {
-  const [currentSlide, setCurrentSlide] = useState(0);
   const [formStatus, setFormStatus] = useState("");
   const { openings } = useOpenings("part-time");
 
@@ -50,29 +34,6 @@ export default function PartTime() {
           <span><CheckCircle size={15} /> Expert Roles</span>
         </div>
       </PageHero>
-
-      <section className="career-experience">
-        <div className="exp-inner">
-          <div className="exp-text-side">
-            <h2>Specialised Impact</h2>
-            <p>Meet the experts who bridge high-level strategy and grassroots implementation through flexible, focused collaboration.</p>
-          </div>
-          <div className="editorial-stack">
-            {ptExperiences.map((exp, idx) => (
-              <div key={idx} className={`exp-card ${idx === currentSlide ? "active" : "hidden"}`}>
-                <img src={exp.img} alt={exp.name} />
-                <div className="exp-quote">
-                  <p>"{exp.text}"</p>
-                  <h4>- {exp.name}, {exp.role}</h4>
-                </div>
-              </div>
-            ))}
-            <button className="stack-next pt-btn" onClick={() => setCurrentSlide((currentSlide + 1) % ptExperiences.length)}>
-              Next Story
-            </button>
-          </div>
-        </div>
-      </section>
 
       {openings.length ? (
         <section className="career-openings">

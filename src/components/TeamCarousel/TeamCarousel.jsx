@@ -1,7 +1,7 @@
 import { useState, useRef } from "react";
 import "./TeamCarousel.css";
 
-export default function TeamCarousel({ members, onMemberClick }) {
+export default function TeamCarousel({ members, onMemberClick, showPhotos = true }) {
   const scrollRef = useRef(null);
 
   const scroll = (direction) => {
@@ -45,13 +45,15 @@ export default function TeamCarousel({ members, onMemberClick }) {
             onClick={() => onMemberClick(member)}
             aria-label={`View biography of ${member.name}`}
           >
-            <div className="team-carousel__photo">
-              {member.photoUrl ? (
-                <img src={member.photoUrl} alt="" />
-              ) : (
-                <div className="team-carousel__placeholder"></div>
-              )}
-            </div>
+            {showPhotos ? (
+              <div className="team-carousel__photo">
+                {member.photoUrl ? (
+                  <img src={member.photoUrl} alt="" />
+                ) : (
+                  <div className="team-carousel__placeholder"></div>
+                )}
+              </div>
+            ) : null}
             <div className="team-carousel__info">
               <h4 className="team-carousel__name">{member.name}</h4>
               <p className="team-carousel__role">{member.role}</p>

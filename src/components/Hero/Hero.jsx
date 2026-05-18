@@ -2,12 +2,14 @@ import { Link } from "react-router-dom";
 import "./Hero.css";
 
 const images = [
-  { src: "/hero1.png", alt: "Environmental fieldwork" },
-  { src: "/hero2.png", alt: "Community engagement" },
-  { src: "/hero3.png", alt: "Understanding nature" },
-  { src: "/work-community.jpg", alt: "Community work" },
-  { src: "/work-education.jpg", alt: "Environmental education" },
-  { src: "/work-research.jpg", alt: "Field research" },
+  { src: "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/01.jpg", alt: "Paryavaran Mitra media archive field documentation" },
+  { src: "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/02.jpg", alt: "Paryavaran Mitra community engagement" },
+  { src: "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/03-610x380-1.jpg", alt: "Paryavaran Mitra programme archive" },
+  { src: "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/04-610x380-1.jpg", alt: "Paryavaran Mitra environmental awareness activity" },
+  { src: "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/05.jpg", alt: "Paryavaran Mitra public programme" },
+  { src: "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/06.jpg", alt: "Paryavaran Mitra training and meeting" },
+  { src: "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/07-610x380-1.jpg", alt: "Paryavaran Mitra community programme" },
+  { src: "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/08-610x380-1.jpg", alt: "Paryavaran Mitra environmental event" },
 ];
 
 export default function Hero() {

@@ -11,9 +11,11 @@ const directorData = [
     role: "Director",
     tagline: "Environmental and human rights activist, Editor since 1997",
     photoUrl: "",
+    hidePhoto: true,
     bio: [
       "Mahesh Pandya is Director of Paryavaran Mitra and has been associated with the organisation's environmental advocacy and publication work since 1997.",
       "The original internship archive records his role in mentoring students on EIA reports, environmental public hearings, research work, and environmental justice questions.",
+      "The original organisation structure identifies the Director as responsible for the overall direction of the NGO and day-to-day management of activities.",
       "As Director, he is responsible for the overall direction of the NGO and day-to-day management of its activities.",
     ],
   },
@@ -25,9 +27,11 @@ const trusteesData = [
     role: "Director / Trustee",
     tagline: "Board of Trustees",
     photoUrl: "",
+    hidePhoto: true,
     bio: [
       "Listed on the original website as Shri. Mahesh Pandya (Director) in the Board of Trustees.",
-      "The Director is responsible for the overall direction of the NGO and manages day-to-day activities.",
+      "He contributes to governance as Director / Trustee and is responsible for overall direction and day-to-day activities of the NGO.",
+      "His project involvement includes environmental public hearings, EIA report mentoring, SDG discussions, carbon market case discussions, and the UK-India collaborative research partnership.",
     ],
   },
   {
@@ -35,8 +39,10 @@ const trusteesData = [
     role: "Trustee",
     tagline: "Board of Trustees",
     photoUrl: "",
+    hidePhoto: true,
     bio: [
       "Listed on the original website as Shri. Alka Palrecha Rawal in the Board of Trustees.",
+      "As a trustee, Alka Palrecha Rawal contributes to the governance structure that approves and monitors annual plans, planning and strategy for Paryavaran Mitra.",
     ],
   },
   {
@@ -44,8 +50,10 @@ const trusteesData = [
     role: "Trustee",
     tagline: "Board of Trustees",
     photoUrl: "",
+    hidePhoto: true,
     bio: [
       "Listed on the original website as Shri. Pankajbhai Buch in the Board of Trustees.",
+      "As a trustee, Pankajbhai Buch contributes to the Board's oversight role in planning, strategy and monitoring of the organization's work.",
     ],
   },
   {
@@ -53,8 +61,10 @@ const trusteesData = [
     role: "Trustee",
     tagline: "Board of Trustees",
     photoUrl: "",
+    hidePhoto: true,
     bio: [
       "Listed on the original website as Shri. Persis Ginwala in the Board of Trustees.",
+      "As a trustee, Persis Ginwala contributes to the governance structure that supports Paryavaran Mitra's environmental education, advocacy and public participation work.",
     ],
   },
 ];
@@ -65,10 +75,12 @@ const advisorsData = [
     role: "Advisor",
     tagline: "Professor of Environmental Law, Northumbria University",
     photoUrl: "",
+    hidePhoto: true,
     bio: [
       "Prof. Gitanjali Nain Gill is Professor of Environmental Law at Northumbria University.",
       "Her research focuses on access to environmental justice, specialised environmental tribunals and courts, climate change, human rights, public interest litigation, and sustainable development in the Indian context.",
       "She is a recipient of British Academy/Leverhulme Research Grants, including work on the National Green Tribunal of India and on Rehabilitation and Resettlement provisions under the LARR Act.",
+      "She led the UK-India Collaborative Research Project from Northumbria University as Principal Investigator.",
     ],
   },
   {
@@ -76,6 +88,7 @@ const advisorsData = [
     role: "Advisor",
     tagline: "Director and Dean (I/c.), Institute of Law, Nirma University",
     photoUrl: "",
+    hidePhoto: true,
     bio: [
       "Prof. Madhuri Parikh works in environmental law, forest law, legal research, and law of torts.",
       "Her research includes environment and forest law, Coastal Regulation Zone notification implementation, and public participation in environmental decision-making.",
@@ -87,6 +100,7 @@ const advisorsData = [
     role: "Advisor",
     tagline: "Climate, environment, and development policy professional",
     photoUrl: "",
+    hidePhoto: true,
     bio: [
       "Eva Flizmoser has more than 10 years of experience in climate, environment and development policy strategies, NGO management, and project development.",
       "Her work includes climate and environmental law, campaigns influencing EU and international policy, and sustainable climate solutions that protect human rights and promote development in the Global South.",
@@ -97,6 +111,7 @@ const advisorsData = [
     role: "Advisor",
     tagline: "National Coordinator, Ekta Parishad",
     photoUrl: "",
+    hidePhoto: true,
     bio: [
       "Ramesh Sharma works as the National Coordinator of Ekta Parishad, a people's movement for land rights.",
       "His work includes campaign planning, advocacy, peace-building initiatives, land rights, farmers' rights, tribal and dalit community rights, and women land rights.",
@@ -108,6 +123,7 @@ const advisorsData = [
     role: "Advisor",
     tagline: "Sustainability and climate change mitigation professional",
     photoUrl: "",
+    hidePhoto: true,
     bio: [
       "Dr. Chirag Bhimani has more than 25 years of experience in pollution control, sustainability, and climate change mitigation.",
       "His areas of interest include coastal carbon capture, climate and environmental policy, data analytics, market-based instruments, carbon and water credit, and environmental management technologies.",
@@ -118,6 +134,7 @@ const advisorsData = [
     role: "Advisor",
     tagline: "Chemicals, health, and environmental policy specialist",
     photoUrl: "",
+    hidePhoto: true,
     bio: [
       "Piyush Mohapatra has a background in Botany, Environmental Toxicology, law, biodiversity, intellectual property rights, and GM technology policy.",
       "Since 2006, he has been associated with Toxics Link and has contributed to research on chemical safety, POPs, heavy metals, endocrine disrupting chemicals, and related conventions.",
@@ -132,6 +149,7 @@ const contributorsData = [
     role: "Programme contributors, volunteers, interns, and collaborators",
     tagline: "Original page currently lists this category without individual names",
     photoUrl: "",
+    hidePhoto: true,
     bio: [
       "The original Contributors / Team page is present in the navigation but does not publish an individual roster in the available page content.",
       "This section is reserved for verified programme contributors, staff, volunteers, interns, and collaborators once their names, roles, and permissions are confirmed.",
@@ -171,6 +189,7 @@ export default function Team() {
           role: member.role || "Team Member",
           tagline: member.role || "Paryavaran Mitra",
           photoUrl: member.photo_url || "",
+          hidePhoto: true,
           bio: member.bio
             ? member.bio.split(/\n{2,}/).map((paragraph) => paragraph.trim()).filter(Boolean)
             : [`${member.name} is listed as ${member.role || "a team member"} in the database.`],
@@ -255,6 +274,7 @@ export default function Team() {
             <TeamCarousel
               members={dynamicTeam.directors}
               onMemberClick={(person) => setSelectedPerson(person)}
+              showPhotos={false}
             />
           </div>
 
@@ -273,6 +293,7 @@ export default function Team() {
             <TeamCarousel
               members={dynamicTeam.trustees}
               onMemberClick={(person) => setSelectedPerson(person)}
+              showPhotos={false}
             />
           </div>
 
@@ -283,6 +304,7 @@ export default function Team() {
             <TeamCarousel
               members={dynamicTeam.advisors}
               onMemberClick={(person) => setSelectedPerson(person)}
+              showPhotos={false}
             />
           </div>
 
@@ -301,6 +323,7 @@ export default function Team() {
             <TeamCarousel
               members={dynamicTeam.contributors}
               onMemberClick={(person) => setSelectedPerson(person)}
+              showPhotos={false}
             />
           </div>
         </div>

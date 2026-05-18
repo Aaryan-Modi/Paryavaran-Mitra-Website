@@ -98,6 +98,24 @@
   object-fit: cover;
 }
 
+.exp-card__image-note {
+  height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--green-pale);
+  color: var(--green-deep);
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  text-align: center;
+  padding: 1.5rem;
+}
+
+.exp-card__image-note span {
+  max-width: 12rem;
+  line-height: 1.4;
+}
+
 .exp-quote {
   padding: 1.5rem 1.75rem;
 }

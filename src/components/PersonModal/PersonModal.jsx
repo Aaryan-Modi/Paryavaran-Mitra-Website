@@ -58,13 +58,15 @@ export default function PersonModal({ isOpen, onClose, person }) {
 
         <div className="person-modal__body">
           <div className="person-modal__top">
-            <div className="person-modal__photo">
-              {person.photoUrl ? (
-                <img src={person.photoUrl} alt={person.name} />
-              ) : (
-                <div className="person-modal__placeholder"></div>
-              )}
-            </div>
+            {person.hidePhoto ? null : (
+              <div className="person-modal__photo">
+                {person.photoUrl ? (
+                  <img src={person.photoUrl} alt={person.name} />
+                ) : (
+                  <div className="person-modal__placeholder"></div>
+                )}
+              </div>
+            )}
             <div className="person-modal__title-area">
               <h2 id="modal-title" className="person-modal__name">
                 {person.name}

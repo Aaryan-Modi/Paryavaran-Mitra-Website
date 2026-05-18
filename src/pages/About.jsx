@@ -12,9 +12,11 @@ const teamData = [
     role: "Director",
     tagline: "Environmental & human rights activist, Editor since 1997",
     photoUrl: "",
+    hidePhoto: true,
     bio: [
       "Mahesh Pandya is an Environmental & human rights activist and has been the Editor of Paryavaran Mitra since 1997.",
       "His work bridges the gap between grassroots environmental concerns and policy-level interventions.",
+      "The original organization structure identifies the Director as responsible for the overall direction of the NGO and day-to-day activities.",
     ],
   },
   {
@@ -22,8 +24,10 @@ const teamData = [
     role: "Trustee",
     tagline: "Board Member",
     photoUrl: "",
+    hidePhoto: true,
     bio: [
-      "Alka Palrecha Rawal is a dedicated member of the Board of Trustees, guiding the strategic direction of Paryavaran Mitra.",
+      "Alka Palrecha Rawal is listed on the original website as a member of the Board of Trustees.",
+      "As a trustee, she contributes to the governance structure that approves and monitors annual plans, planning and strategy for Paryavaran Mitra.",
     ],
   },
   {
@@ -31,8 +35,10 @@ const teamData = [
     role: "Trustee",
     tagline: "Board Member",
     photoUrl: "",
+    hidePhoto: true,
     bio: [
-      "Pankajbhai Buch serves on the Board of Trustees, contributing to the organization's governance.",
+      "Pankajbhai Buch is listed on the original website as a member of the Board of Trustees.",
+      "As a trustee, he contributes to Board oversight, planning and strategy for the organization's environmental education and advocacy work.",
     ],
   },
   {
@@ -40,8 +46,10 @@ const teamData = [
     role: "Trustee",
     tagline: "Board Member",
     photoUrl: "",
+    hidePhoto: true,
     bio: [
-      "Persis Ginwala is a key advisor and Trustee on the Paryavaran Mitra Board.",
+      "Persis Ginwala is listed on the original website as a member of the Board of Trustees.",
+      "As a trustee, she contributes to the governance structure supporting Paryavaran Mitra's public participation, ecological justice and environmental awareness work.",
     ],
   },
 ];
@@ -55,7 +63,7 @@ export default function About() {
         eyebrow="Since 1997"
         title="About Paryavaran Mitra"
         subtitle="Gujarat-based environmental organization working on governance, public participation, and ecological justice."
-        bgImage="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=1920"
+        bgImage="https://paryavaranmitra.org.in/wp-content/uploads/2024/07/01.jpg"
       >
         <ul className="about-hero__credentials">
           <li>Observer organization to UNEP and UNFCCC</li>
@@ -222,6 +230,7 @@ export default function About() {
           <TeamCarousel
             members={teamData}
             onMemberClick={(person) => setSelectedPerson(person)}
+            showPhotos={false}
           />
         </div>
       </section>
