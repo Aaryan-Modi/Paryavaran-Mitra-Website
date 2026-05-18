@@ -765,6 +765,21 @@
   }
 }
 
+/* On mobile portrait, hide left nav and right context pane entirely */
+@media (max-width: 768px) {
+  .thrust-content__nav {
+    display: none;
+  }
+
+  .thrust-context {
+    display: none;
+  }
+
+  .thrust-content__layout {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 768px) {
   .thrust-intro,
   .thrust-content {

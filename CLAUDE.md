@@ -153,6 +153,13 @@ Admin pages bypass PublicLayout entirely — they have their own sidebar.
 - Section padding must use `var(--spacing-section)` (44px) or `var(--spacing-block)` (36px)
 - Alternate section backgrounds for visual rhythm: `--off-white` → `--green-pale` → `--green-numbers` etc.
 
+### Mobile (≤ 900px / ≤ 768px) — implemented 2026-05-18
+- **Navbar**: Hamburger button at top-left replaces the link row on mobile (≤ 900px). Slide-in drawer from the left with full nav links and accordion for Contribute sub-links. Web view unchanged.
+- **Footer**: Quick Links column (`footer__col:first-child`) is hidden on mobile via CSS. All other columns remain.
+- **Thrust Areas**: Left nav (`thrust-content__nav` / `ThrustTOC`) and right context pane (`thrust-context` — "Readable archives" / "Factual handling") are hidden on mobile. The full content center column is shown.
+- **Media page**: Gallery items open a custom card-stack image viewer instead of a new tab. The viewer shows cards in a 3-D stack; pressing Next slides the top card down (revealing the one below); pressing Previous brings the last card back to the top. Keyboard arrows + Escape are supported. Desktop and mobile both use this viewer.
+- All page grids collapse gracefully: 3-column → 2-column → 1-column at 900px / 768px / 420px thresholds. Do not add fixed column counts without responsive overrides.
+
 ### Donate QR Flow
 Donate page submit shows a QR code modal. QR image must be placed at `/public/donate-qr.png`. The modal includes UPI instructions and 80G receipt guidance.
 

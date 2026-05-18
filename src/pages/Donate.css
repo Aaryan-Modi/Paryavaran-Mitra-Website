@@ -404,9 +404,7 @@
 /* ---- Responsive ---- */
 @media (max-width: 900px) {
   .impact-cards-grid {
-    grid-template-columns: 1fr;
-    max-width: 380px;
-    margin: 0 auto;
+    grid-template-columns: repeat(2, 1fr);
   }
   .donate-bank-card,
   .donate-bank-list {
@@ -419,7 +417,15 @@
 }
 
 @media (max-width: 600px) {
+  .impact-cards-grid {
+    grid-template-columns: 1fr;
+    max-width: 380px;
+    margin: 0 auto;
+  }
   .custom-donate-block {
     padding: 1.75rem 1.25rem;
+  }
+  .donate-impact-header h2 {
+    font-size: 1.6rem;
   }
 }
