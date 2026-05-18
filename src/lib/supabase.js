@@ -4,7 +4,7 @@ const supabaseUrl = import.meta.env.VITE_SUPABASE_URL
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY
 
 if (!supabaseUrl || !supabaseAnonKey) {
-  console.warn('Supabase env vars not set — DB features will be disabled.')
+  console.warn('Supabase env vars not set - DB features will be disabled.')
 }
 
 export const supabase = supabaseUrl && supabaseAnonKey

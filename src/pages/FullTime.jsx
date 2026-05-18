@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Send, CheckCircle, Briefcase, MapPin, Link2, FileText } from 'lucide-react';
+import { Send, CheckCircle } from 'lucide-react';
 import PageHero from '../components/PageHero/PageHero';
+import { submitApplication, useOpenings } from '../lib/useOpenings';
 import './CareerPages.css';
 
 const fullTimeExp = [
@@ -20,6 +21,20 @@ const fullTimeExp = [
 
 export default function FullTime() {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [formStatus, setFormStatus] = useState("");
+  const { openings } = useOpenings("full-time");
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+    setFormStatus("");
+    const { error } = await submitApplication(event.currentTarget, "full-time");
+    if (error) {
+      setFormStatus("Application could not be saved to the database. Please email us directly if this persists.");
+    } else {
+      setFormStatus("Application saved. Thank you for applying.");
+      event.currentTarget.reset();
+    }
+  }
 
   return (
     <div className="career-subpage ft-theme">
@@ -40,7 +55,7 @@ export default function FullTime() {
         <div className="exp-inner">
           <div className="exp-text-side">
             <h2>Professional Journeys</h2>
-            <p>Our full-time members have grown from project leads to environmental pioneers — shaping policy, law, and practice across Gujarat.</p>
+            <p>Our full-time members have grown from project leads to environmental pioneers, shaping policy, law, and practice across Gujarat.</p>
           </div>
           <div className="editorial-stack">
             {fullTimeExp.map((exp, idx) => (
@@ -48,7 +63,7 @@ export default function FullTime() {
                 <img src={exp.img} alt={exp.name} />
                 <div className="exp-quote">
                   <p>"{exp.text}"</p>
-                  <h4>{exp.name} — {exp.role}</h4>
+                  <h4>{exp.name} - {exp.role}</h4>
                 </div>
               </div>
             ))}
@@ -59,35 +74,64 @@ export default function FullTime() {
         </div>
       </section>
 
+      {openings.length ? (
+        <section className="career-openings">
+          <div className="career-openings__inner">
+            <h2>Open Full-Time Roles</h2>
+            <div className="career-openings__grid">
+              {openings.map((opening) => (
+                <article className="career-opening-card" key={opening.id}>
+                  <span>{opening.department || "Open role"}</span>
+                  <h3>{opening.title}</h3>
+                  <p>{opening.description}</p>
+                  {opening.deadline ? <p>Deadline: {opening.deadline}</p> : null}
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
+
       <section className="career-recruitment">
         <div className="form-container">
           <h2>Apply for Full-Time</h2>
           <p className="form-subtext">We're looking for people who want to build careers at the intersection of ecology, law, education, and community.</p>
-          <form className="recruitment-form">
+          <form className="recruitment-form" onSubmit={handleSubmit}>
+            {openings.length ? (
+              <div className="form-field">
+                <label>Role Applying For</label>
+                <select name="opening_id">
+                  <option value="">General full-time application</option>
+                  {openings.map((opening) => (
+                    <option key={opening.id} value={opening.id}>{opening.title}</option>
+                  ))}
+                </select>
+              </div>
+            ) : null}
             <div className="form-grid">
               <div className="form-field">
                 <label>Full Name</label>
-                <input type="text" placeholder="Your full name" required />
+                <input name="name" type="text" placeholder="Your full name" required />
               </div>
               <div className="form-field">
                 <label>Email Address</label>
-                <input type="email" placeholder="your@email.com" required />
+                <input name="email" type="email" placeholder="your@email.com" required />
               </div>
             </div>
             <div className="form-grid">
               <div className="form-field">
                 <label>Phone Number</label>
-                <input type="tel" placeholder="+91 XXXXX XXXXX" required />
+                <input name="phone" type="tel" placeholder="+91 XXXXX XXXXX" required />
               </div>
               <div className="form-field">
                 <label>Years of Relevant Experience</label>
-                <input type="text" placeholder="e.g. 4 years" required />
+                <input name="experience" type="text" placeholder="e.g. 4 years" required />
               </div>
             </div>
             <div className="form-grid">
               <div className="form-field">
                 <label>Domain / Specialisation</label>
-                <select required>
+                <select name="domain" required>
                   <option value="">Select your primary domain</option>
                   <option>Environmental Law & Policy</option>
                   <option>Environmental Education</option>
@@ -100,28 +144,29 @@ export default function FullTime() {
               </div>
               <div className="form-field">
                 <label>Current or Most Recent Organisation</label>
-                <input type="text" placeholder="Organisation name" />
+                <input name="organization" type="text" placeholder="Organisation name" />
               </div>
             </div>
             <div className="form-field">
               <label>LinkedIn / Portfolio URL</label>
-              <input type="url" placeholder="https://" />
+              <input name="portfolio" type="url" placeholder="https://" />
             </div>
             <div className="form-field">
               <label>Preferred Location / Open to Relocation?</label>
-              <input type="text" placeholder="e.g. Ahmedabad, open to relocation" />
+              <input name="location" type="text" placeholder="e.g. Ahmedabad, open to relocation" />
             </div>
             <div className="form-field">
               <label>Describe one environmental issue in Gujarat you feel is critically under-addressed</label>
-              <textarea rows="3" placeholder="Be specific — what is the problem and what needs to happen?"></textarea>
+              <textarea name="issue" rows="3" placeholder="Be specific - what is the problem and what needs to happen?"></textarea>
             </div>
             <div className="form-field">
               <label>What is your long-term vision for this role?</label>
-              <textarea rows="4" placeholder="Tell us how you see your work here contributing to lasting change..."></textarea>
+              <textarea name="vision" rows="4" placeholder="Tell us how you see your work here contributing to lasting change..."></textarea>
             </div>
             <button type="submit" className="submit-btn ft-btn">
               Submit Application <Send size={16} />
             </button>
+            {formStatus ? <p className="form-status">{formStatus}</p> : null}
           </form>
         </div>
       </section>

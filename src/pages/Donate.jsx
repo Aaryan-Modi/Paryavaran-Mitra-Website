@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { Leaf, BookOpen, Droplets, ShieldCheck, X } from "lucide-react";
 import PageHero from "../components/PageHero/PageHero";
+import { supabase } from "../lib/supabase";
 import "./Donate.css";
 
 const impactTiers = [
@@ -30,6 +31,7 @@ export default function Donate() {
   const [selectedAmount, setSelectedAmount] = useState(null);
   const [customAmount, setCustomAmount] = useState("");
   const [showQR, setShowQR] = useState(false);
+  const [formMessage, setFormMessage] = useState("");
 
   useEffect(() => {
     const incomingAmount = location.state?.selectedAmount;
@@ -59,8 +61,29 @@ export default function Donate() {
   const currentDonationVal =
     selectedAmount === "custom" ? customAmount : selectedAmount;
 
-  const handleDonate = (e) => {
+  const handleDonate = async (e) => {
     e.preventDefault();
+    setFormMessage("");
+
+    if (supabase) {
+      const formData = new FormData(e.currentTarget);
+      const amount = Number(currentDonationVal);
+      const { error } = await supabase.from("payments").insert({
+        donor_name: String(formData.get("donor_name") || "").trim(),
+        donor_email: String(formData.get("donor_email") || "").trim(),
+        amount,
+        tier: selectedAmount === "custom" ? "custom" : String(selectedAmount || ""),
+        message: String(formData.get("address") || "").trim(),
+        status: "pending",
+      });
+
+      if (error) {
+        setFormMessage("Could not save the donation record. You can still complete the payment and share the transaction ID by email.");
+      } else {
+        setFormMessage("Donation record saved. Complete payment and share the transaction ID for receipt processing.");
+      }
+    }
+
     setShowQR(true);
   };
 
@@ -165,24 +188,24 @@ export default function Donate() {
               <div className="form-row">
                 <div className="form-group">
                   <label>Full Name</label>
-                  <input type="text" placeholder="Your Name" required />
+                  <input name="donor_name" type="text" placeholder="Your Name" required />
                 </div>
                 <div className="form-group">
                   <label>Phone Number</label>
-                  <input type="tel" placeholder="Your Phone" required />
+                  <input name="phone" type="tel" placeholder="Your Phone" required />
                 </div>
               </div>
 
               <div className="form-row">
                 <div className="form-group">
                   <label>Email Address <span className="form-optional">(optional)</span></label>
-                  <input type="email" placeholder="Your Email" />
+                  <input name="donor_email" type="email" placeholder="Your Email" />
                 </div>
               </div>
 
               <div className="form-group">
                 <label>Postal Address <span className="form-optional">(optional, for 80G receipt)</span></label>
-                <textarea placeholder="Enter full address" rows={3}></textarea>
+                <textarea name="address" placeholder="Enter full address" rows={3}></textarea>
               </div>
 
               <button type="submit" className="donate-submit-btn">
@@ -193,6 +216,7 @@ export default function Donate() {
                 <ShieldCheck size={14} strokeWidth={2} />
                 80G tax exemption available. Please share payment details for receipt processing.
               </p>
+              {formMessage ? <p className="donate-form-message">{formMessage}</p> : null}
             </form>
           </div>
         </div>

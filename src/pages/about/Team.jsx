@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import TeamCarousel from "../../components/TeamCarousel/TeamCarousel";
 import PersonModal from "../../components/PersonModal/PersonModal";
+import { supabase } from "../../lib/supabase";
 import "./Team.css";
 
 const directorData = [
@@ -141,6 +142,67 @@ const contributorsData = [
 
 export default function Team() {
   const [selectedPerson, setSelectedPerson] = useState(null);
+  const [dbMembers, setDbMembers] = useState([]);
+  const [dbNotice, setDbNotice] = useState("");
+
+  useEffect(() => {
+    let isCurrent = true;
+
+    async function fetchTeamMembers() {
+      if (!supabase) return;
+
+      const { data, error } = await supabase
+        .from("team_members")
+        .select("id,name,role,bio,photo_url,sort_order,is_active,created_at")
+        .eq("is_active", true)
+        .order("sort_order", { ascending: true })
+        .order("created_at", { ascending: false });
+
+      if (!isCurrent) return;
+
+      if (error) {
+        setDbNotice("Showing local team records because the database query failed.");
+        return;
+      }
+
+      setDbMembers(
+        (data || []).map((member) => ({
+          name: member.name,
+          role: member.role || "Team Member",
+          tagline: member.role || "Paryavaran Mitra",
+          photoUrl: member.photo_url || "",
+          bio: member.bio
+            ? member.bio.split(/\n{2,}/).map((paragraph) => paragraph.trim()).filter(Boolean)
+            : [`${member.name} is listed as ${member.role || "a team member"} in the database.`],
+        })),
+      );
+      setDbNotice("");
+    }
+
+    fetchTeamMembers();
+
+    return () => {
+      isCurrent = false;
+    };
+  }, []);
+
+  const dynamicTeam = useMemo(() => {
+    const byRole = (pattern) =>
+      dbMembers.filter((member) => pattern.test(member.role || ""));
+
+    const directors = byRole(/director/i);
+    const trustees = byRole(/trustee|board/i);
+    const advisors = byRole(/advisor/i);
+    const categorized = new Set([...directors, ...trustees, ...advisors]);
+    const contributors = dbMembers.filter((member) => !categorized.has(member));
+
+    return {
+      directors: directors.length ? directors : directorData,
+      trustees: trustees.length ? trustees : trusteesData,
+      advisors: advisors.length ? advisors : advisorsData,
+      contributors: contributors.length ? contributors : contributorsData,
+    };
+  }, [dbMembers]);
 
   return (
     <main className="team-page">
@@ -159,6 +221,7 @@ export default function Team() {
             by advisors who provide specialised guidance on law, climate,
             policy, land rights, sustainability, and environmental health.
           </p>
+          {dbNotice ? <p className="team-page__lead team-page__lead--notice">{dbNotice}</p> : null}
         </div>
       </header>
 
@@ -190,7 +253,7 @@ export default function Team() {
           <div className="team-section">
             <h2 className="team-section__title">Director</h2>
             <TeamCarousel
-              members={directorData}
+              members={dynamicTeam.directors}
               onMemberClick={(person) => setSelectedPerson(person)}
             />
           </div>
@@ -200,7 +263,7 @@ export default function Team() {
           <div className="team-section team-governance">
             <h2 className="team-section__title">Board of Trustees</h2>
             <ul className="team-trustees__list">
-              {trusteesData.map((member) => (
+              {dynamicTeam.trustees.map((member) => (
                 <li key={member.name}>
                   <strong>{member.name}</strong>
                   <span className="team-trustees__role">{member.role}</span>
@@ -208,7 +271,7 @@ export default function Team() {
               ))}
             </ul>
             <TeamCarousel
-              members={trusteesData}
+              members={dynamicTeam.trustees}
               onMemberClick={(person) => setSelectedPerson(person)}
             />
           </div>
@@ -218,7 +281,7 @@ export default function Team() {
           <div className="team-section team-advisors">
             <h2 className="team-section__title">Advisors</h2>
             <TeamCarousel
-              members={advisorsData}
+              members={dynamicTeam.advisors}
               onMemberClick={(person) => setSelectedPerson(person)}
             />
           </div>
@@ -227,16 +290,16 @@ export default function Team() {
 
           <div className="team-section team-contributors">
             <h2 className="team-section__title">Contributors / Team</h2>
-            <div className="team-contributors__note">
+            {!dbMembers.length ? <div className="team-contributors__note">
               <p>
                 The original website includes a Contributors / Team page, but
                 the available page content does not publish individual names.
                 This section is therefore kept as a verified category rather
                 than filled with placeholder staff.
               </p>
-            </div>
+            </div> : null}
             <TeamCarousel
-              members={contributorsData}
+              members={dynamicTeam.contributors}
               onMemberClick={(person) => setSelectedPerson(person)}
             />
           </div>

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Send, Clock, Laptop, CheckCircle } from 'lucide-react';
 import PageHero from '../components/PageHero/PageHero';
+import { submitApplication, useOpenings } from '../lib/useOpenings';
 import './CareerPages.css';
 
 const ptExperiences = [
@@ -8,7 +9,7 @@ const ptExperiences = [
     img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d",
     name: "Dr. Rohit Sharma",
     role: "GIS Consultant",
-    text: "Contributing 15 hours a week lets me bring real technical expertise to on-ground problems — without stepping away from my own research."
+    text: "Contributing 15 hours a week lets me bring real technical expertise to on-ground problems without stepping away from my own research."
   },
   {
     img: "https://images.unsplash.com/photo-1494790108377-be9c29b29330",
@@ -20,6 +21,20 @@ const ptExperiences = [
 
 export default function PartTime() {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [formStatus, setFormStatus] = useState("");
+  const { openings } = useOpenings("part-time");
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+    setFormStatus("");
+    const { error } = await submitApplication(event.currentTarget, "part-time");
+    if (error) {
+      setFormStatus("Inquiry could not be saved to the database. Please email us directly if this persists.");
+    } else {
+      setFormStatus("Inquiry saved. Thank you for reaching out.");
+      event.currentTarget.reset();
+    }
+  }
 
   return (
     <div className="career-subpage pt-theme">
@@ -48,7 +63,7 @@ export default function PartTime() {
                 <img src={exp.img} alt={exp.name} />
                 <div className="exp-quote">
                   <p>"{exp.text}"</p>
-                  <h4>— {exp.name}, {exp.role}</h4>
+                  <h4>- {exp.name}, {exp.role}</h4>
                 </div>
               </div>
             ))}
@@ -59,82 +74,81 @@ export default function PartTime() {
         </div>
       </section>
 
+      {openings.length ? (
+        <section className="career-openings">
+          <div className="career-openings__inner">
+            <h2>Open Part-Time Roles</h2>
+            <div className="career-openings__grid">
+              {openings.map((opening) => (
+                <article className="career-opening-card" key={opening.id}>
+                  <span>{opening.department || "Open role"}</span>
+                  <h3>{opening.title}</h3>
+                  <p>{opening.description}</p>
+                  {opening.deadline ? <p>Deadline: {opening.deadline}</p> : null}
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
+
       <section className="career-recruitment">
         <div className="form-container">
           <h2>Apply for Part-Time</h2>
-          <p className="form-subtext">Tell us how your expertise could address a specific need in our work — we tailor engagements to the person, not a job description.</p>
-          <form className="recruitment-form">
+          <p className="form-subtext">Tell us how your expertise could address a specific need in our work.</p>
+          <form className="recruitment-form" onSubmit={handleSubmit}>
+            {openings.length ? (
+              <div className="form-field">
+                <label>Role Applying For</label>
+                <select name="opening_id">
+                  <option value="">General part-time inquiry</option>
+                  {openings.map((opening) => (
+                    <option key={opening.id} value={opening.id}>{opening.title}</option>
+                  ))}
+                </select>
+              </div>
+            ) : null}
             <div className="form-grid">
               <div className="form-field">
                 <label>Full Name</label>
-                <input type="text" placeholder="Your full name" required />
+                <input name="name" type="text" placeholder="Your full name" required />
               </div>
               <div className="form-field">
                 <label>Email Address</label>
-                <input type="email" placeholder="your@email.com" required />
+                <input name="email" type="email" placeholder="your@email.com" required />
               </div>
             </div>
             <div className="form-grid">
               <div className="form-field">
                 <label>Phone Number</label>
-                <input type="tel" placeholder="+91 XXXXX XXXXX" />
+                <input name="phone" type="tel" placeholder="+91 XXXXX XXXXX" />
               </div>
               <div className="form-field">
                 <label>Professional Title / Role</label>
-                <input type="text" placeholder="e.g. Environmental Lawyer, GIS Analyst" required />
-              </div>
-            </div>
-            <div className="form-grid">
-              <div className="form-field">
-                <label>Current Organisation (if applicable)</label>
-                <input type="text" placeholder="Organisation or institution" />
-              </div>
-              <div className="form-field">
-                <label>Available Hours per Week</label>
-                <select required>
-                  <option value="">Select availability</option>
-                  <option>Up to 10 hours</option>
-                  <option>10–20 hours</option>
-                  <option>20–30 hours</option>
-                  <option>Project-based only</option>
-                </select>
+                <input name="professional_role" type="text" placeholder="e.g. Environmental Lawyer, GIS Analyst" required />
               </div>
             </div>
             <div className="form-field">
               <label>Primary Domain of Expertise</label>
-              <select required>
+              <select name="domain" required>
                 <option value="">Select domain</option>
                 <option>Environmental Law</option>
                 <option>GIS / Remote Sensing</option>
                 <option>Policy & Governance</option>
                 <option>Education & Training</option>
                 <option>Communications / Media</option>
-                <option>Water & Soil Science</option>
-                <option>Finance / Fundraising</option>
                 <option>Technology & Data</option>
                 <option>Other</option>
               </select>
             </div>
             <div className="form-field">
-              <label>Preferred mode of engagement</label>
-              <select>
-                <option value="">Select preference</option>
-                <option>Remote only</option>
-                <option>Hybrid (occasional field visits)</option>
-                <option>On-site when required</option>
-              </select>
-            </div>
-            <div className="form-field">
-              <label>Describe your current professional commitments</label>
-              <textarea rows="3" placeholder="Help us understand your schedule and constraints so we can propose the right fit..."></textarea>
-            </div>
-            <div className="form-field">
               <label>What specific contribution do you have in mind?</label>
-              <textarea rows="3" placeholder="e.g. Legal research on industrial pollution cases, curriculum design for municipal schools..."></textarea>
+              <textarea name="contribution" rows="3" placeholder="e.g. Legal research, curriculum design, documentation, communications..."></textarea>
             </div>
             <button type="submit" className="submit-btn pt-btn">
               Send Inquiry <Send size={16} />
             </button>
+            {formStatus ? <p className="form-status">{formStatus}</p> : null}
           </form>
         </div>
       </section>

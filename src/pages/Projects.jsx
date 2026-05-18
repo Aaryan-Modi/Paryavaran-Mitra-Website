@@ -1,6 +1,7 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import PageHero from "../components/PageHero/PageHero"
 import { projectsData } from "../data/projects"
+import { supabase } from "../lib/supabase"
 import "./Projects.css"
 
 const STATUS_LABELS = {
@@ -10,9 +11,49 @@ const STATUS_LABELS = {
 
 export default function Projects() {
   const [filter, setFilter] = useState("all")
+  const [projects, setProjects] = useState(projectsData)
+  const [dbNotice, setDbNotice] = useState("")
 
-  const featured = projectsData.find((p) => p.featured)
-  const rest = projectsData.filter((p) => !p.featured)
+  useEffect(() => {
+    let isCurrent = true
+
+    async function fetchProjects() {
+      if (!supabase) return
+
+      const { data, error } = await supabase
+        .from("projects")
+        .select("id,slug,title,subtitle,body,status,tags,partner,image_url,featured,sort_order,created_at")
+        .order("sort_order", { ascending: true })
+        .order("created_at", { ascending: false })
+
+      if (!isCurrent) return
+
+      if (error) {
+        setDbNotice("Showing local project records because the database query failed.")
+        return
+      }
+
+      if (data?.length) {
+        setProjects(
+          data.map((project) => ({
+            ...project,
+            id: project.slug || project.id,
+            tags: Array.isArray(project.tags) ? project.tags : [],
+          })),
+        )
+        setDbNotice("")
+      }
+    }
+
+    fetchProjects()
+
+    return () => {
+      isCurrent = false
+    }
+  }, [])
+
+  const featured = projects.find((p) => p.featured) || projects[0]
+  const rest = projects.filter((p) => p.id !== featured?.id)
 
   const visible = filter === "all"
     ? rest
@@ -45,6 +86,8 @@ export default function Projects() {
               </button>
             ))}
           </div>
+
+          {dbNotice && <p className="proj-empty">{dbNotice}</p>}
 
           {/* Featured project */}
           {showFeatured && featured && (

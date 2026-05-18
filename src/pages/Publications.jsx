@@ -1,5 +1,6 @@
-import { useState, useMemo } from "react";
+import { useEffect, useState, useMemo } from "react";
 import PageHero from "../components/PageHero/PageHero";
+import { supabase } from "../lib/supabase";
 import "./Publications.css";
 
 const publicationCovers = {
@@ -141,6 +142,25 @@ const MAGAZINE_ISSUES = [
 const YEARS = [...new Set(MAGAZINE_ISSUES.map((issue) => issue.year))];
 const MONTHS = [...new Set(MAGAZINE_ISSUES.map((issue) => issue.month))];
 
+function monthName(value) {
+  if (!value) return "";
+  const months = [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
+  ];
+  return months[value - 1] || String(value);
+}
+
 const galleryItems = [
   { src: "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/01.jpg", label: "Field documentation" },
   { src: "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/02.jpg", label: "Community engagement" },
@@ -151,17 +171,89 @@ const galleryItems = [
 ];
 
 export default function Publications() {
-  const latestMagazine = MAGAZINE_ISSUES[0];
+  const [publications, setPublications] = useState(PUBLICATIONS);
+  const [magazines, setMagazines] = useState(MAGAZINE_ISSUES);
+  const [dbNotice, setDbNotice] = useState("");
+
+  const years = useMemo(
+    () => [...new Set(magazines.map((issue) => issue.year).filter(Boolean))],
+    [magazines],
+  );
+  const months = useMemo(
+    () => [...new Set(magazines.map((issue) => issue.month).filter(Boolean))],
+    [magazines],
+  );
+  const latestMagazine = magazines[0];
   const [filterYear, setFilterYear] = useState(YEARS[0]);
   const [filterMonth, setFilterMonth] = useState("");
 
+  useEffect(() => {
+    let isCurrent = true
+
+    async function fetchPublications() {
+      if (!supabase) return
+
+      const { data, error } = await supabase
+        .from("publications")
+        .select("id,type,title,year,month,cover_url,pdf_url,description,created_at")
+        .order("year", { ascending: false, nullsFirst: false })
+        .order("month", { ascending: false, nullsFirst: false })
+        .order("created_at", { ascending: false })
+
+      if (!isCurrent) return
+
+      if (error) {
+        setDbNotice("Showing local publication archive because the database query failed.")
+        return
+      }
+
+      if (!data?.length) return
+
+      const dbBooks = data
+        .filter((item) => item.type === "book" || item.type === "archive")
+        .map((item, index) => ({
+          id: item.id,
+          title: item.title,
+          blurb: item.description || "Paryavaran Mitra publication.",
+          cover: item.cover_url || PUBLICATIONS[index % PUBLICATIONS.length]?.cover || publicationCovers.hearing,
+          link: item.pdf_url || "",
+          cta: item.pdf_url ? "Read PDF" : "Details",
+        }))
+
+      const dbMagazines = data
+        .filter((item) => item.type === "magazine" || item.type === "newsletter")
+        .map((item) => ({
+          id: item.id,
+          title: item.title,
+          year: item.year,
+          month: monthName(item.month),
+          href: item.pdf_url,
+          cover: item.cover_url || publicationCovers.hearing,
+        }))
+        .filter((item) => item.href)
+
+      if (dbBooks.length) setPublications(dbBooks)
+      if (dbMagazines.length) {
+        setMagazines(dbMagazines)
+        setFilterYear(dbMagazines[0].year)
+      }
+      setDbNotice("")
+    }
+
+    fetchPublications()
+
+    return () => {
+      isCurrent = false
+    }
+  }, [])
+
   const filteredMagazines = useMemo(() => {
-    return MAGAZINE_ISSUES.filter(
+    return magazines.filter(
       (m) =>
         m.year === filterYear &&
         (filterMonth === "" || m.month === filterMonth),
     );
-  }, [filterYear, filterMonth]);
+  }, [magazines, filterYear, filterMonth]);
 
   return (
     <main className="pub-page">
@@ -175,6 +267,7 @@ export default function Publications() {
       <section className="pub-magazines">
         <div className="pub-section-inner">
           <h2 className="pub-section-heading">Bi-monthly Magazine Archive</h2>
+          {dbNotice && <p className="pub-empty">{dbNotice}</p>}
 
           <div className="pub-mag-highlight">
             <div className="pub-mag-highlight__img-wrap">
@@ -215,7 +308,7 @@ export default function Publications() {
                   onChange={(e) => setFilterYear(parseInt(e.target.value))}
                   className="pub-select"
                 >
-                  {YEARS.map((year) => (
+                  {years.map((year) => (
                     <option key={year} value={year}>
                       {year}
                     </option>
@@ -232,7 +325,7 @@ export default function Publications() {
                   className="pub-select"
                 >
                   <option value="">All Issues</option>
-                  {MONTHS.map((m) => (
+                  {months.map((m) => (
                     <option key={m} value={m}>
                       {m}
                     </option>
@@ -280,7 +373,7 @@ export default function Publications() {
             aria-label="Books scroll area"
           >
             <div className="pub-books__grid">
-              {PUBLICATIONS.map((book) => (
+              {publications.map((book) => (
                 <div key={book.id} className="pub-card">
                   <img
                     src={book.cover}
