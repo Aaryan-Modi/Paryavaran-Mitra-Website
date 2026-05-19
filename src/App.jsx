@@ -18,6 +18,7 @@ import Projects from "./pages/Projects";
 import Media from "./pages/Media";
 
 import AdminLogin from "./admin/AdminLogin";
+import AdminUpdatePassword from "./admin/AdminUpdatePassword";
 import AdminGuard from "./admin/AdminGuard";
 import AdminLayout from "./admin/AdminLayout";
 import AdminDashboard from "./admin/AdminDashboard";
@@ -62,6 +63,7 @@ export default function App() {
 
         {/* Admin — no public nav/footer */}
         <Route path="/admin/login" element={<AdminLogin />} />
+        <Route path="/admin/update-password" element={<AdminUpdatePassword />} />
         <Route
           path="/admin"
           element={

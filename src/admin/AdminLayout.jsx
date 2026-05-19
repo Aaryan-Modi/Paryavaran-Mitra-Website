@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react"
 import { NavLink, Outlet, useNavigate } from "react-router-dom"
 import {
   LayoutDashboard, Leaf, FileText, Briefcase, ClipboardList,
@@ -19,6 +20,25 @@ const NAV = [
 
 export default function AdminLayout() {
   const navigate = useNavigate()
+  const [userEmail, setUserEmail] = useState("")
+
+  useEffect(() => {
+    if (!supabase) return
+
+    // Get initial session
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      if (session?.user?.email) {
+        setUserEmail(session.user.email)
+      }
+    })
+
+    // Listen for auth changes
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUserEmail(session?.user?.email || "")
+    })
+
+    return () => subscription.unsubscribe()
+  }, [])
 
   async function handleLogout() {
     if (supabase) await supabase.auth.signOut()
@@ -35,6 +55,15 @@ export default function AdminLayout() {
             <p className="admin-sidebar__role">Admin Panel</p>
           </div>
         </div>
+
+        {userEmail && (
+          <div className="admin-sidebar__user">
+            <span className="admin-sidebar__user-label">Logged in as:</span>
+            <span className="admin-sidebar__user-email" title={userEmail}>
+              {userEmail}
+            </span>
+          </div>
+        )}
 
         <nav className="admin-sidebar__nav">
           {NAV.map((item) => (

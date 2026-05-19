@@ -2,12 +2,7 @@ import { useEffect, useState } from "react"
 import { Navigate } from "react-router-dom"
 import { supabase } from "../lib/supabase"
 
-const DEV_BYPASS = true
-
 export default function AdminGuard({ children }) {
-  if (DEV_BYPASS) {
-    return children
-  }
 
   const [checking, setChecking] = useState(true)
   const [authed, setAuthed] = useState(false)
