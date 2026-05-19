@@ -23,7 +23,7 @@ const Contribute = () => {
   const [currentIdx, setCurrentIdx] = useState(0);
   const [currentSlide, setCurrentSlide] = useState(0);
 
-  const gcImages = ["/hero1.png", "/hero2.png", "/hero3.png"];
+  const gcImages = ["/greencatalyst1.png", "/greencatalyst2.png", "/greencatalyst3.png"];
 
   const supportWays = [
     {
