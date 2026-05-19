@@ -47,9 +47,9 @@ src/
   data/
     projects.js         — Static seed data for 6 projects (swap to DB query when admin is connected)
   components/
-    Hero/               — Home hero: horizontal marquee filmstrip + editorial text + stat cards
+    Hero/               — Home hero: horizontal marquee filmstrip + editorial text (stat cards removed 2026-05-19)
     PageHero/           — Shared page header for all non-home pages
-    Timeline/           — GSAP horizontal story scroll (home page) — dark green bg, 460px cards, stagger animation
+    Timeline/           — GSAP horizontal story scroll — dark green bg, 460px cards, stagger animation (NOT used on home page; replaced by StoryTeaser in Home.jsx)
     Navbar/             — Sticky top nav
     Footer/             — Site footer (includes OTP newsletter flow + Staff Login link)
     WhyNow/             — "Why Now" section (home)
@@ -67,7 +67,7 @@ src/
     InfoButton/         — Floating info/help button
     donate/             — Donation card, form, event donation sub-components
   pages/
-    Home.jsx            — Hero + WhyNow + Timeline + ThrustAreasPreview + ImpactNumbers
+    Home.jsx            — Hero → ImpactNumbers → WhyNow → StoryTeaser → ThrustAreasPreview (StoryTeaser links to /about#journey; ImpactNumbers moved up from bottom)
     Projects.jsx        — Full projects page with PageHero, featured card, grid, filter
     About.jsx           — About overview (uses PageHero)
     about/
@@ -144,7 +144,11 @@ Public pages are wrapped in `<PublicLayout>` (Navbar + children + Footer + InfoB
 Admin pages bypass PublicLayout entirely — they have their own sidebar.
 
 ### GSAP Horizontal Scroll (Timeline)
-`src/components/Timeline/` implements a pinned horizontal GSAP scroll. 5 story chapters on a dark `--green-deep` background. Cards are 460px wide with frosted-glass styling, ghost numbers, per-chapter accent bars, and a staggered entrance animation. Last card links to `/about`.
+`src/components/Timeline/` implements a pinned horizontal GSAP scroll. 5 story chapters on a dark `--green-deep` background. Cards are 460px wide with frosted-glass styling, ghost numbers, per-chapter accent bars, and a staggered entrance animation. **As of 2026-05-19, Timeline is NOT rendered on the home page** — it was replaced by `StoryTeaser` (inline in `Home.jsx`). The component is preserved for possible future use.
+
+### Navbar
+- Fixed height 72px, always visible. Base background `rgba(255,255,255,0.22)` with `backdrop-filter: blur(12px)` ensures text is always legible regardless of dark/light backgrounds behind it. Scrolled state changes to full `--off-white`.
+- Hover-stuck active state fix: on every route change, a `requestAnimationFrame` trick briefly sets `pointer-events: none` on all `.navbar__link` elements to flush the browser's stuck `:hover` state.
 
 ### Design Rules (enforced)
 - Never use emojis in any public-facing component — use Lucide React icons instead
@@ -160,8 +164,17 @@ Admin pages bypass PublicLayout entirely — they have their own sidebar.
 - **Media page**: Gallery items open a custom card-stack image viewer instead of a new tab. The viewer shows cards in a 3-D stack; pressing Next slides the top card down (revealing the one below); pressing Previous brings the last card back to the top. Keyboard arrows + Escape are supported. Desktop and mobile both use this viewer.
 - All page grids collapse gracefully: 3-column → 2-column → 1-column at 900px / 768px / 420px thresholds. Do not add fixed column counts without responsive overrides.
 
+### Donate / Razorpay Flow — updated 2026-05-19
+- Donate page submits to `http://localhost:5000/create-order` (Express server in `server/server.js`, port 5000). Server must be running for payments to work.
+- Frontend guards: checks `window.Razorpay` exists, checks `orderResponse.ok`, checks `order.id` before calling `razor.open()`.
+- After payment, frontend calls `http://localhost:5000/verify-payment` which updates `payment_status` to "success" in Supabase and sends receipt email.
+- Razorpay test key: set `VITE_RAZORPAY_KEY_ID` in `.env.local` (must start with `rzp_test_` for test mode).
+
 ### Donate QR Flow
 Donate page submit shows a QR code modal. QR image must be placed at `/public/donate-qr.png`. The modal includes UPI instructions and 80G receipt guidance.
+
+### Payments DB Columns (actual Supabase, not migration file)
+The live Supabase `payments` table uses: `donor_name`, `donor_email`, `donor_phone`, `amount`, `tier`, `message`, `razorpay_order_id`, `razorpay_payment_id`, `payment_status` (values: "pending" / "success"), `created_at`. AdminPayments.jsx uses these column names. The migration file `001_initial_schema.sql` is outdated for this table — do NOT use it as source of truth for payments columns. **Never alter payments table columns.**
 
 ## Database Tables (Supabase)
 

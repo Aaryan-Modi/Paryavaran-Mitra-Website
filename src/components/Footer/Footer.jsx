@@ -64,9 +64,15 @@ export default function Footer() {
               <p>Special Consultative Status with ECOSOC since 2018</p>
             </div>
           </div>
-          <p className="footer__human-line">
-            "We're always open to classrooms, collaborations, and conversations."
-          </p>
+          <div className="footer__human-block">
+            <p className="footer__human-line">
+              "We're always open to classrooms, collaborations, and conversations."
+            </p>
+            <p className="footer__gujarati-quote">
+              વણ જોઈતું ન સંગ્રહીએ
+              <span className="footer__gujarati-attr">— Mahatma Gandhi</span>
+            </p>
+          </div>
         </div>
 
         <div className="footer__divider" />

@@ -49,20 +49,6 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="hero__aside">
-          <div className="hero__stat-card">
-            <span className="hero__stat-num">939<sup>+</sup></span>
-            <span className="hero__stat-label">Public Hearings Monitored</span>
-          </div>
-          <div className="hero__stat-card">
-            <span className="hero__stat-num">27</span>
-            <span className="hero__stat-label">Years of Practice</span>
-          </div>
-          <div className="hero__stat-card hero__stat-card--accent">
-            <span className="hero__stat-num">50k<sup>+</sup></span>
-            <span className="hero__stat-label">Students Reached</span>
-          </div>
-        </div>
       </div>
     </section>
   );

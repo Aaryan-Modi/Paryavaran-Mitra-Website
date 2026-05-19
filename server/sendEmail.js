@@ -19,7 +19,7 @@ export const sendDonationEmail = async ({
       subject: "Thank You for Your Donation 🌱",
 
       html: `
-        <div style="font-family: Arial; padding: 20px;">
+        <div style="font-family: DM Sans, sans-serif; padding: 20px;">
           
           <h2>
             Thank You, ${donor_name} 🌿

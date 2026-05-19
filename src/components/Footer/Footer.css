@@ -43,14 +43,39 @@
   color: rgba(255, 255, 255, 0.35);
 }
 
+.footer__human-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.6rem;
+  max-width: 38ch;
+}
+
 .footer__human-line {
   font-family: var(--font-serif);
   font-size: 0.95rem;
   font-style: italic;
   color: rgba(255, 255, 255, 0.45);
-  max-width: 38ch;
   line-height: 1.65;
   text-align: right;
+}
+
+.footer__gujarati-quote {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.38);
+  text-align: right;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+}
+
+.footer__gujarati-attr {
+  display: block;
+  font-size: 0.72rem;
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.25);
+  margin-top: 0.15rem;
+  letter-spacing: 0.04em;
 }
 
 /* Divider */

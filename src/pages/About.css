@@ -132,6 +132,64 @@
   background: var(--green-mid);
 }
 
+/* Journey chapters */
+.about-journey__chapter {
+  margin-bottom: 2.25rem;
+}
+
+.about-journey__chapter:last-child {
+  margin-bottom: 0;
+}
+
+.about-journey__chapter-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 0.85rem;
+}
+
+.about-journey__num {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--green-soft);
+  flex-shrink: 0;
+  min-width: 2.25rem;
+  padding-top: 2px;
+  opacity: 0.65;
+}
+
+.about-journey__phase {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-olive);
+  margin-bottom: 0.2rem;
+}
+
+.about-journey__title {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--green-deep);
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+.about-journey__detail {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  color: var(--text-light);
+}
+
+.about-journey__chapter--last {
+  padding-top: 1.75rem;
+  border-top: 1px dashed color-mix(in srgb, var(--green-soft) 48%, transparent);
+}
+
 /* Vision */
 .about-vision__grid {
   display: grid;

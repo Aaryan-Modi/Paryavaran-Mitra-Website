@@ -8,9 +8,10 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background-color: transparent;
+  background-color: rgba(255, 255, 255, 0.22);
   backdrop-filter: blur(12px);
-  border-bottom: 1px solid transparent;
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
   transition: all 0.3s ease;
   z-index: 1000;
   font-family: var(--font-sans);

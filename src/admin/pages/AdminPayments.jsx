@@ -29,7 +29,7 @@ function formatLabel(value) {
 }
 
 function getStatusBadge(status) {
-  if (status === "confirmed") return "admin-badge--green"
+  if (status === "success" || status === "confirmed") return "admin-badge--green"
   if (status === "failed") return "admin-badge--red"
   return "admin-badge--amber"
 }
@@ -58,7 +58,7 @@ export default function AdminPayments() {
 
     const { data, error: fetchError } = await supabase
       .from("payments")
-      .select("id,donor_name,donor_email,amount,tier,payment_ref,status,created_at")
+      .select("id,donor_name,donor_email,donor_phone,amount,tier,razorpay_payment_id,payment_status,created_at")
       .order("created_at", { ascending: false })
 
     if (fetchError) {
@@ -104,20 +104,26 @@ export default function AdminPayments() {
     })
   }, [payments, filters])
 
+  // alias for display: treat payment_status as status for badge logic
+  function resolvedStatus(payment) {
+    return payment.payment_status || payment.status || ""
+  }
+
   function handleFilterChange(event) {
     const { name, value } = event.target
     setFilters((current) => ({ ...current, [name]: value }))
   }
 
   function exportCsv() {
-    const headers = ["Donor Name", "Email", "Amount", "Tier", "Status", "Payment Ref", "Date"]
+    const headers = ["Donor Name", "Email", "Phone", "Amount", "Tier", "Status", "Razorpay Payment ID", "Date"]
     const rows = filteredPayments.map((payment) => [
       payment.donor_name,
       payment.donor_email,
+      payment.donor_phone,
       payment.amount,
       payment.tier,
-      payment.status,
-      payment.payment_ref,
+      resolvedStatus(payment),
+      payment.razorpay_payment_id,
       payment.created_at,
     ])
     const csv = [headers, ...rows]
@@ -187,35 +193,37 @@ export default function AdminPayments() {
             <tr>
               <th>Donor Name</th>
               <th>Email</th>
+              <th>Phone</th>
               <th>Amount</th>
               <th>Tier</th>
               <th>Status</th>
-              <th>Payment Ref</th>
+              <th>Razorpay Payment ID</th>
               <th>Date</th>
             </tr>
           </thead>
           <tbody>
             {loading ? (
               <tr>
-                <td colSpan="7" className="admin-empty">Loading donations...</td>
+                <td colSpan="8" className="admin-empty">Loading donations...</td>
               </tr>
             ) : filteredPayments.length === 0 ? (
               <tr>
-                <td colSpan="7" className="admin-empty">No donation records found.</td>
+                <td colSpan="8" className="admin-empty">No donation records found.</td>
               </tr>
             ) : (
               filteredPayments.map((payment) => (
                 <tr key={payment.id}>
                   <td>{payment.donor_name || "-"}</td>
                   <td>{payment.donor_email || "-"}</td>
+                  <td>{payment.donor_phone || "-"}</td>
                   <td>{formatCurrency(payment.amount)}</td>
                   <td>{formatLabel(payment.tier)}</td>
                   <td>
-                    <span className={`admin-badge ${getStatusBadge(payment.status)}`}>
-                      {formatLabel(payment.status)}
+                    <span className={`admin-badge ${getStatusBadge(resolvedStatus(payment))}`}>
+                      {formatLabel(resolvedStatus(payment))}
                     </span>
                   </td>
-                  <td>{payment.payment_ref || "-"}</td>
+                  <td>{payment.razorpay_payment_id || "-"}</td>
                   <td>{formatDate(payment.created_at)}</td>
                 </tr>
               ))

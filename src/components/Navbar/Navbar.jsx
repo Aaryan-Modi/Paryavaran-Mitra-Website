@@ -61,6 +61,14 @@ export default function Navbar() {
   useEffect(() => {
     setMobileOpen(false);
     setContributeOpen(false);
+
+    // Clear browser-stuck :hover states after navigation
+    const links = document.querySelectorAll(".navbar__link, .navbar__donate");
+    links.forEach((el) => { el.style.pointerEvents = "none"; });
+    const raf = requestAnimationFrame(() => {
+      links.forEach((el) => { el.style.pointerEvents = ""; });
+    });
+    return () => cancelAnimationFrame(raf);
   }, [location.pathname]);
 
   useEffect(() => {

@@ -72,35 +72,122 @@ export default function About() {
       </PageHero>
 
       {/* Organization History */}
-      <section className="about-section about-section--paper about-history">
+      <section className="about-section about-section--paper about-history" id="journey">
         <div className="about-section__inner about-history__inner">
           <div className="about-section__label">Institutional history</div>
           <div className="about-history__text-block">
             <h2 className="about-section-heading">Our Journey</h2>
             <div className="about-history__narrative">
-              <p>
-                The organisation traces its origins to grassroots environmental
-                struggles in Panchmahal district.
-              </p>
-              <p>
-                Industrial pollution from Gujarat Fluorochemicals Ltd. released
-                excessive fluoride, contaminating air, soil and water.
-              </p>
-              <p>Villagers experienced:</p>
-              <ul className="about-history__list">
-                <li>Unsafe groundwater</li>
-                <li>Crop damage</li>
-                <li>Environmental health risks</li>
-              </ul>
-              <p>
-                Local communities sought legal intervention and environmental
-                accountability.
-              </p>
-              <p>
-                This environmental struggle eventually led to the institutional
-                formation of Paryavaran Mitra, which continues to support
-                environmental justice movements and community rights.
-              </p>
+
+              <div className="about-journey__chapter">
+                <div className="about-journey__chapter-header">
+                  <span className="about-journey__num">01</span>
+                  <div>
+                    <span className="about-journey__phase">Origins</span>
+                    <h3 className="about-journey__title">Ranjitnagar Village, Panchmahal</h3>
+                    <span className="about-journey__detail">1990s · Panchmahal, Gujarat</span>
+                  </div>
+                </div>
+                <p>
+                  In the river valleys of Panchmahal, ordinary farming communities began to
+                  notice something wrong — with the air, the water, the crops. Their
+                  unease would become the seed of a movement. Villages close to industrial
+                  zones found their livelihoods quietly unravelling, and there was no
+                  organised body to help them name, document, or challenge what was happening.
+                </p>
+              </div>
+
+              <div className="about-journey__chapter">
+                <div className="about-journey__chapter-header">
+                  <span className="about-journey__num">02</span>
+                  <div>
+                    <span className="about-journey__phase">Crisis</span>
+                    <h3 className="about-journey__title">The Fluoride Emergency</h3>
+                    <span className="about-journey__detail">A regional health emergency unfolds</span>
+                  </div>
+                </div>
+                <p>
+                  Gujarat Fluorochemicals Ltd. discharged excessive fluoride into the
+                  surrounding environment. Cattle fell ill. Children's teeth turned brittle —
+                  a condition called fluorosis — and farmers reported unusual blemishing in
+                  their crops. The land itself bore the signature of industrial negligence,
+                  written in the bones and soil of the people who depended on it. The
+                  contamination was systematic, and the affected had no recourse.
+                </p>
+              </div>
+
+              <div className="about-journey__chapter">
+                <div className="about-journey__chapter-header">
+                  <span className="about-journey__num">03</span>
+                  <div>
+                    <span className="about-journey__phase">Devastation</span>
+                    <h3 className="about-journey__title">Land, Water &amp; Livelihood</h3>
+                    <span className="about-journey__detail">Communities lose what cannot be compensated</span>
+                  </div>
+                </div>
+                <p>
+                  Air, soil, and groundwater were contaminated in concentric circles
+                  outward from the plant. Farmers lost harvests they had tended for
+                  generations. Trust in the land — and in the state — collapsed. Safe
+                  drinking water became uncertain. The health of livestock, the staple
+                  of rural income, deteriorated. Communities were left to cope without
+                  information, without legal support, and without visibility in public
+                  discourse.
+                </p>
+                <ul className="about-history__list">
+                  <li>Groundwater rendered unsafe for drinking and irrigation</li>
+                  <li>Crop yields severely damaged across multiple seasons</li>
+                  <li>Livestock health deteriorated; rural income collapsed</li>
+                  <li>Children affected by fluorosis — a preventable industrial disease</li>
+                </ul>
+              </div>
+
+              <div className="about-journey__chapter">
+                <div className="about-journey__chapter-header">
+                  <span className="about-journey__num">04</span>
+                  <div>
+                    <span className="about-journey__phase">Resistance</span>
+                    <h3 className="about-journey__title">Legal Reckoning</h3>
+                    <span className="about-journey__detail">A precedent for grassroots environmental law</span>
+                  </div>
+                </div>
+                <p>
+                  Villagers and activists demanded accountability through the courts and
+                  public environmental hearings. For the first time, environmental law was
+                  wielded as a tool of justice by those it was meant to protect. These
+                  communities — farmers, women, students — stood before regulatory bodies
+                  and insisted that their voices be part of the official record. This
+                  engagement with environmental public hearing processes would shape
+                  the very institutional DNA of what came next.
+                </p>
+              </div>
+
+              <div className="about-journey__chapter about-journey__chapter--last">
+                <div className="about-journey__chapter-header">
+                  <span className="about-journey__num">05</span>
+                  <div>
+                    <span className="about-journey__phase">Formation</span>
+                    <h3 className="about-journey__title">Paryavaran Mitra is Born</h3>
+                    <span className="about-journey__detail">Founded 1997 · Ahmedabad, Gujarat</span>
+                  </div>
+                </div>
+                <p>
+                  Born from this struggle in 1997, Paryavaran Mitra was formed on a
+                  single conviction: no community should face environmental injustice
+                  without the knowledge, language, or allies to fight back. What began
+                  as a response to one industrial disaster became a sustained institution —
+                  one that would go on to monitor over 939 environmental public hearings,
+                  reach more than 50,000 students through awareness programmes, train
+                  youth environmental leaders across 13 states, and earn a Special
+                  Consultative Status with ECOSOC at the United Nations in 2018.
+                </p>
+                <p>
+                  The organisation's name means "Friend of the Environment" in Hindi and
+                  Gujarati. That friendship is not sentimental — it is legal, scientific,
+                  participatory, and relentless.
+                </p>
+              </div>
+
             </div>
           </div>
         </div>

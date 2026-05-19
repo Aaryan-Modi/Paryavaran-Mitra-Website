@@ -74,6 +74,11 @@ export default function Donate() {
       return;
     }
 
+    if (!window.Razorpay) {
+      setFormMessage("Payment system is still loading. Please refresh the page and try again.");
+      return;
+    }
+
     // Create Razorpay Order
     const orderResponse = await fetch(
       "http://localhost:5000/create-order",
@@ -83,20 +88,28 @@ export default function Donate() {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-  amount,
-  donor_name: formData.get("donor_name"),
-  donor_email: formData.get("donor_email"),
-  donor_phone: formData.get("phone"),
-  tier:
-    selectedAmount === "custom"
-      ? "custom"
-      : String(selectedAmount || ""),
-  message: formData.get("address"),
-}),
+          amount,
+          donor_name: formData.get("donor_name"),
+          donor_email: formData.get("donor_email"),
+          donor_phone: formData.get("phone"),
+          tier: selectedAmount === "custom" ? "custom" : String(selectedAmount || ""),
+          message: formData.get("address"),
+        }),
       }
     );
 
+    if (!orderResponse.ok) {
+      const errData = await orderResponse.json().catch(() => ({}));
+      setFormMessage(errData.message || "Failed to create order. Please ensure the payment server is running.");
+      return;
+    }
+
     const order = await orderResponse.json();
+
+    if (!order.id) {
+      setFormMessage("Invalid order response from server. Please try again.");
+      return;
+    }
 
     const options = {
       key: import.meta.env.VITE_RAZORPAY_KEY_ID,
