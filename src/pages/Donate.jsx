@@ -62,30 +62,122 @@ export default function Donate() {
     selectedAmount === "custom" ? customAmount : selectedAmount;
 
   const handleDonate = async (e) => {
-    e.preventDefault();
-    setFormMessage("");
+  e.preventDefault();
 
-    if (supabase) {
-      const formData = new FormData(e.currentTarget);
-      const amount = Number(currentDonationVal);
-      const { error } = await supabase.from("payments").insert({
-        donor_name: String(formData.get("donor_name") || "").trim(),
-        donor_email: String(formData.get("donor_email") || "").trim(),
-        amount,
-        tier: selectedAmount === "custom" ? "custom" : String(selectedAmount || ""),
-        message: String(formData.get("address") || "").trim(),
-        status: "pending",
-      });
+  try {
+    const formData = new FormData(e.currentTarget);
 
-      if (error) {
-        setFormMessage("Could not save the donation record. You can still complete the payment and share the transaction ID by email.");
-      } else {
-        setFormMessage("Donation record saved. Complete payment and share the transaction ID for receipt processing.");
-      }
+    const amount = Number(currentDonationVal);
+
+    if (!amount || amount < 100) {
+      setFormMessage("Please enter valid donation amount");
+      return;
     }
 
-    setShowQR(true);
-  };
+    // Create Razorpay Order
+    const orderResponse = await fetch(
+      "http://localhost:5000/create-order",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+  amount,
+  donor_name: formData.get("donor_name"),
+  donor_email: formData.get("donor_email"),
+  donor_phone: formData.get("phone"),
+  tier:
+    selectedAmount === "custom"
+      ? "custom"
+      : String(selectedAmount || ""),
+  message: formData.get("address"),
+}),
+      }
+    );
+
+    const order = await orderResponse.json();
+
+    const options = {
+      key: import.meta.env.VITE_RAZORPAY_KEY_ID,
+      amount: order.amount,
+      currency: order.currency,
+      name: "Paryavaran Mitra",
+      description: "Donation",
+      order_id: order.id,
+
+      handler: async function (response) {
+
+  console.log("RAZORPAY RESPONSE:", response);
+
+  try {
+
+    const verifyResponse = await fetch(
+      "http://localhost:5000/verify-payment",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(response),
+      }
+    );
+
+    console.log("VERIFY RESPONSE:", verifyResponse);
+
+    const verifyData = await verifyResponse.json();
+
+    console.log("VERIFY DATA:", verifyData);
+
+    if (verifyData.success) {
+
+      setFormMessage(
+        "Payment Successful! Thank you for your donation."
+      );
+
+    } else {
+
+      setFormMessage(
+        "Payment verification failed."
+      );
+
+    }
+
+  } catch (error) {
+
+    console.error("VERIFY ERROR:", error);
+
+  }
+},
+
+      prefill: {
+        name: formData.get("donor_name"),
+        email: formData.get("donor_email"),
+        contact: formData.get("phone"),
+      },
+
+      theme: {
+        color: "#2E7D32",
+      },
+
+      modal: {
+        ondismiss: function () {
+          setFormMessage("Payment cancelled.");
+        },
+      },
+    };
+
+    const razor = new window.Razorpay(options);
+
+    razor.open();
+  } catch (error) {
+    console.log(error);
+
+    setFormMessage(
+      "Something went wrong while processing payment."
+    );
+  }
+};
 
   return (
     <main className="donate-page">
