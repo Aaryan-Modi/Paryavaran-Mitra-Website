@@ -106,6 +106,10 @@ export default function PartTime() {
               <label>What specific contribution do you have in mind?</label>
               <textarea name="contribution" rows="3" placeholder="e.g. Legal research, curriculum design, documentation, communications..."></textarea>
             </div>
+            <div className="form-field">
+              <label>Resume / CV <span className="form-field__optional">(optional — PDF or Word, max 5 MB)</span></label>
+              <input name="resume" type="file" accept=".pdf,.doc,.docx" className="form-input-file" />
+            </div>
             <button type="submit" className="submit-btn pt-btn">
               Send Inquiry <Send size={16} />
             </button>

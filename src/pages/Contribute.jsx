@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import {
   Users,
   ArrowRight,
   X,
-  Quote,
   GraduationCap,
+  Briefcase,
+  Clock,
   ChevronLeft,
   ChevronRight,
   PenLine,
@@ -13,89 +14,75 @@ import {
   Handshake,
 } from "lucide-react";
 import PageHero from "../components/PageHero/PageHero";
+import { useAllOpenings } from "../lib/useOpenings";
 import "./Contribute.css";
 
+const typeConfig = {
+  internship: {
+    label: "Internship",
+    icon: GraduationCap,
+    path: "/contribute/internships",
+    color: "var(--green-mid)",
+  },
+  "full-time": {
+    label: "Full-Time",
+    icon: Briefcase,
+    path: "/contribute/full-time",
+    color: "var(--green-deep)",
+  },
+  "part-time": {
+    label: "Part-Time",
+    icon: Clock,
+    path: "/contribute/part-time",
+    color: "var(--accent-olive)",
+  },
+};
+
+const supportWays = [
+  {
+    title: "Volunteer with Paryavaran Mitra",
+    text: "Work with the team on environmental education, public programmes, documentation, and community outreach.",
+    Icon: Handshake,
+  },
+  {
+    title: "Share your skill or research",
+    text: "Contribute legal, technical, communication, teaching, documentation, or research expertise to strengthen environmental advocacy.",
+    Icon: Users,
+  },
+  {
+    title: "Be a communicator",
+    text: "Help friends, family, institutions, and local groups understand environmental issues and participate in public-interest action.",
+    Icon: Share2,
+  },
+  {
+    title: "Write for the magazine",
+    text: "Send articles on environment, pollution, law, policy, climate, and local ecological concerns for Paryavaran Mitra magazine.",
+    Icon: PenLine,
+  },
+];
+
+const gcImages = ["/greencatalyst1.png", "/greencatalyst2.png", "/greencatalyst3.png"];
+
 const Contribute = () => {
-  const navigate = useNavigate();
-
   const [isJoinMenuOpen, setIsJoinMenuOpen] = useState(false);
-  const [activeTab, setActiveTab] = useState("intern");
-  const [currentIdx, setCurrentIdx] = useState(0);
   const [currentSlide, setCurrentSlide] = useState(0);
-
-  const gcImages = ["/greencatalyst1.png", "/greencatalyst2.png", "/greencatalyst3.png"];
-
-  const supportWays = [
-    {
-      title: "Volunteer with Paryavaran Mitra",
-      text: "Work with the team on environmental education, public programmes, documentation, and community outreach.",
-      Icon: Handshake,
-    },
-    {
-      title: "Share your skill or research",
-      text: "Contribute legal, technical, communication, teaching, documentation, or research expertise to strengthen environmental advocacy.",
-      Icon: Users,
-    },
-    {
-      title: "Be a communicator",
-      text: "Help friends, family, institutions, and local groups understand environmental issues and participate in public-interest action.",
-      Icon: Share2,
-    },
-    {
-      title: "Write for the magazine",
-      text: "Send articles on environment, pollution, law, policy, climate, and local ecological concerns for Paryavaran Mitra magazine.",
-      Icon: PenLine,
-    },
-  ];
-
-  const staffData = {
-    intern: [
-      {
-        id: "akshay-menon",
-        name: "Akshay Menon",
-        tag: "Student Intern",
-        quote: "A truly noble cause.",
-        shortExp:
-          "Field visits, community drives, and Green Catalyst strategy work showed how grassroots environmental action is built...",
-        image:
-          "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/01.jpg",
-      },
-      {
-        id: "sarbajeet-jena",
-        name: "Sarbajeet Jena",
-        tag: "Student Intern",
-        quote: "Learning through research and mentorship.",
-        shortExp:
-          "His internship focused on EIA reports, Environmental Public Hearing records, and ongoing research work in Gujarat...",
-        image:
-          "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/04-610x380-1.jpg",
-      },
-    ],
-  };
-
-  const currentList = staffData[activeTab];
-
-  useEffect(() => {
-    setCurrentIdx(0);
-  }, [activeTab]);
+  const { openings, loading } = useAllOpenings();
 
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % gcImages.length);
     }, 5000);
     return () => clearInterval(timer);
-  }, [gcImages.length]);
+  }, []);
 
-  const handleNext = () =>
-    setCurrentIdx((prev) => (prev + 1) % currentList.length);
-  const handlePrev = () =>
-    setCurrentIdx(
-      (prev) => (prev - 1 + currentList.length) % currentList.length,
-    );
-  const nextSlide = () =>
-    setCurrentSlide((prev) => (prev + 1) % gcImages.length);
-  const prevSlide = () =>
-    setCurrentSlide((prev) => (prev - 1 + gcImages.length) % gcImages.length);
+  const nextSlide = () => setCurrentSlide((prev) => (prev + 1) % gcImages.length);
+  const prevSlide = () => setCurrentSlide((prev) => (prev - 1 + gcImages.length) % gcImages.length);
+
+  const grouped = openings.reduce((acc, o) => {
+    if (!acc[o.type]) acc[o.type] = [];
+    acc[o.type].push(o);
+    return acc;
+  }, {});
 
   return (
     <div className="contribute-page">
@@ -113,59 +100,73 @@ const Contribute = () => {
         </button>
       </PageHero>
 
-      {/* JOIN MODAL */}
+      {/* OPEN ROLES MODAL */}
       {isJoinMenuOpen && (
-          <div className="modal-overlay">
-            <div className="modal-container">
-              <button
-                onClick={() => setIsJoinMenuOpen(false)}
-                className="modal-close"
-              >
-                <X size={24} />
-              </button>
-              <div className="modal-tabs">
-                <button
-                  onClick={() => setActiveTab("intern")}
-                  className={activeTab === "intern" ? "active" : ""}
-                >
-                  <GraduationCap size={18} /> Intern
-                </button>
-              </div>
-              <div className="modal-content">
-                <div className="modal-text">
-                  <span className="modal-tag">
-                    {currentList[currentIdx].tag}
-                  </span>
-                  <h2>{currentList[currentIdx].name}</h2>
-                  <div className="modal-quote">
-                    <Quote size={20} />
-                    <p>{currentList[currentIdx].quote}</p>
-                  </div>
-                  <p className="modal-desc">
-                    {currentList[currentIdx].shortExp}
-                  </p>
-                </div>
-                <div className="modal-visual">
-                  <div className="modal-card">
-                    <img
-                      src={currentList[currentIdx].image}
-                      alt={currentList[currentIdx].name}
-                    />
-                  </div>
-                  <div className="modal-nav">
-                    <button onClick={handlePrev}>
-                      <ChevronLeft size={24} />
-                    </button>
-                    <button onClick={handleNext}>
-                      <ChevronRight size={24} />
-                    </button>
-                  </div>
-                </div>
-              </div>
+        <div className="modal-overlay" onClick={() => setIsJoinMenuOpen(false)}>
+          <div className="modal-container modal-container--roles" onClick={(e) => e.stopPropagation()}>
+            <button onClick={() => setIsJoinMenuOpen(false)} className="modal-close">
+              <X size={24} />
+            </button>
+
+            <div className="modal-roles-header">
+              <h2>Open Roles</h2>
+              <p>Positions currently accepting applications at Paryavaran Mitra</p>
             </div>
+
+            {loading ? (
+              <p className="modal-roles-empty">Loading...</p>
+            ) : openings.length === 0 ? (
+              <div className="modal-roles-empty-state">
+                <p className="modal-roles-empty">No roles are currently open.</p>
+                <p className="modal-roles-empty-sub">
+                  Check back soon, or reach out at{" "}
+                  <a href="mailto:paryavaranmitra@yahoo.com">paryavaranmitra@yahoo.com</a>
+                </p>
+              </div>
+            ) : (
+              <div className="modal-roles-sections">
+                {Object.entries(grouped).map(([type, roles]) => {
+                  const cfg = typeConfig[type] || { label: type, icon: Briefcase, path: "/contribute" };
+                  const Icon = cfg.icon;
+                  return (
+                    <div className="modal-roles-section" key={type}>
+                      <div className="modal-roles-section-header">
+                        <Icon size={18} />
+                        <span>{cfg.label}</span>
+                      </div>
+                      <div className="modal-roles-list">
+                        {roles.map((role) => (
+                          <Link
+                            key={role.id}
+                            to={cfg.path}
+                            className="modal-role-card"
+                            onClick={() => setIsJoinMenuOpen(false)}
+                          >
+                            <div className="modal-role-card__title">{role.title}</div>
+                            {role.department && (
+                              <div className="modal-role-card__dept">{role.department}</div>
+                            )}
+                            {role.deadline && (
+                              <div className="modal-role-card__deadline">
+                                Deadline: {new Date(role.deadline).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })}
+                              </div>
+                            )}
+                          </Link>
+                        ))}
+                      </div>
+                      <Link to={cfg.path} className="modal-roles-link" onClick={() => setIsJoinMenuOpen(false)}>
+                        View {cfg.label} page <ArrowRight size={14} />
+                      </Link>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
           </div>
+        </div>
       )}
 
+      {/* HOW YOU CAN SUPPORT */}
       <section className="contribute-support">
         <div className="contribute-support__inner">
           <div className="contribute-support__header">
@@ -191,13 +192,11 @@ const Contribute = () => {
         </div>
       </section>
 
-      {/* SECTION 2: SINGLE DONATE BLOCK */}
+      {/* DONATE BLOCK */}
       <section className="contribute-donate">
         <div className="contribute-donate__inner">
           <div className="contribute-donate__content">
-            <h2 className="contribute-donate__title">
-              Why Your Support Matters
-            </h2>
+            <h2 className="contribute-donate__title">Why Your Support Matters</h2>
             <p className="contribute-donate__desc">
               Donations help fund environmental hearings, community awareness
               programs, legal support initiatives, and youth environmental
@@ -210,7 +209,7 @@ const Contribute = () => {
         </div>
       </section>
 
-      {/* SECTION 3: GREEN CATALYST */}
+      {/* GREEN CATALYST */}
       <section className="contribute-gc">
         <div className="contribute-gc__inner">
           <div className="contribute-gc__text">
@@ -249,12 +248,8 @@ const Contribute = () => {
                 </div>
               ))}
               <div className="gc-nav">
-                <button onClick={prevSlide}>
-                  <ChevronLeft size={24} />
-                </button>
-                <button onClick={nextSlide}>
-                  <ChevronRight size={24} />
-                </button>
+                <button onClick={prevSlide}><ChevronLeft size={24} /></button>
+                <button onClick={nextSlide}><ChevronRight size={24} /></button>
               </div>
             </div>
           </div>

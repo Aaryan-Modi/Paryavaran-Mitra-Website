@@ -74,10 +74,10 @@ src/
       ThrustAreas.jsx   — Detailed thrust areas report with restructured EPH, CCLS, training, SDG, CDM archives, and sticky navigation
       Team.jsx          — Full team page
       VisionValues.jsx  — Vision, mission, values
-    Contribute.jsx      — Contribute overview with open roles modal (uses PageHero)
-    FullTime.jsx        — Full-time careers (uses PageHero)
-    PartTime.jsx        — Part-time careers (uses PageHero)
-    Internship.jsx      — Internship program (uses PageHero)
+    Contribute.jsx      — Contribute overview; "Explore Open Roles" modal fetches live openings from DB via useAllOpenings(); shows "No roles currently open" when DB is empty; when roles exist shows them grouped by type with links to career sub-pages (uses PageHero)
+    FullTime.jsx        — Full-time careers; shows open roles section only when DB has active full-time openings; includes optional resume upload (uses PageHero)
+    PartTime.jsx        — Part-time careers; same conditional structure + optional resume upload (uses PageHero)
+    Internship.jsx      — Internship program; "Student Stories" testimonial section is only rendered when active internship openings exist in DB; intern images go in /public/interns/ (5 interns: akshay-menon.jpg, ankit-yadav.jpg, mitchelle-simon.jpg, sarbajeet-jena.jpg, eesha-mishra.jpg); includes optional resume/permission-letter upload (uses PageHero)
     Donate.jsx          — Donation page with impact tiers (uses PageHero)
     Publications.jsx    — Magazine archive + books (uses PageHero)
   admin/
@@ -120,14 +120,33 @@ import { supabase } from '../lib/supabase'
 if (supabase) { /* safe to query */ }
 ```
 
+### useOpenings / useAllOpenings (src/lib/useOpenings.js)
+- `useOpenings(type)` — fetches active openings filtered by type (`"full-time"` | `"part-time"` | `"internship"`)
+- `useAllOpenings()` — fetches ALL active openings across types (used by Contribute page modal)
+- `submitApplication(formElement, type)` — handles form submission; if a `name="resume"` file input is present, uploads to Supabase Storage `resumes` bucket and saves the public URL to `applications.resume_url`
+
+### Career Pages — Open Roles Pattern
+Each career page (FullTime, PartTime, Internship) shows the "Open Roles" section **only** when the DB has active openings for that type. When the DB is empty (default), only the form is shown. The Contribute page modal dynamically reflects this — shows "No roles currently open" when DB has no active openings.
+
+### Internship Testimonials — updated 2026-05-20
+Visible **only** when there is at least one active internship opening in `job_openings`. Intern photos must be placed at `/public/interns/` with these exact filenames:
+- `akshay-menon.jpg`
+- `ankit-yadav.jpg`
+- `mitchelle-simon.jpg`
+- `sarbajeet-jena.jpg`
+- `eesha-mishra.jpg`
+
+### AdminApplications — Inquiry vs Application — updated 2026-05-20
+The panel tags every row as **"Inquiry"** (no `opening_id`) or **"Application"** (linked to a specific opening). A summary bar shows counts for each. The filter bar has a "Type" dropdown. The detail popup shows: contact info section, applied role section (if applicable), all parsed form fields, resume PDF button, and inline status-change buttons.
+
 ### Admin Area
 - All `/admin/*` routes are wrapped by `<AdminGuard>` which checks Supabase session
 - `AdminLayout` uses React Router `<Outlet>` — admin sub-pages are nested `<Route>` children in `App.jsx`
 - Shared admin CSS classes (table, buttons, badges, inputs) are in `src/admin/AdminLayout.css`
 - When adding a new Codex admin page: create the file, then add `<Route path="slug" element={<AdminPage />} />` inside the `/admin` route in `App.jsx`
 
-### Newsletter OTP Flow
-Footer → `send-otp` edge function (email) → user enters code → `verify-otp` edge function → `newsletter_subscribers.verified = true`
+### Newsletter Flow — updated 2026-05-20
+Footer calls `supabase.rpc("newsletter_subscribe", { p_email })` — a `SECURITY DEFINER` PostgreSQL function defined in `supabase/migrations/002_newsletter_subscribe_fn.sql`. **This migration must be run in the Supabase SQL Editor** (Dashboard → SQL Editor → paste and run the file). The function runs as the table owner (postgres role), bypassing the anon role's missing `INSERT` privilege on `newsletter_subscribers` — the root cause of "Could not save your email" errors. The function does `INSERT ... ON CONFLICT (email) DO NOTHING`, so re-subscribing is silent. Email is saved with `verified: false` and appears in AdminSubscribers immediately. Edge functions (`send-otp`, `verify-otp`) and Resend are no longer used but files are preserved.
 
 ### Routing
 Defined in `src/App.jsx`:

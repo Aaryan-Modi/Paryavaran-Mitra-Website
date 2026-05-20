@@ -124,6 +124,10 @@ export default function FullTime() {
               <label>What is your long-term vision for this role?</label>
               <textarea name="vision" rows="4" placeholder="Tell us how you see your work here contributing to lasting change..."></textarea>
             </div>
+            <div className="form-field">
+              <label>Resume / CV <span className="form-field__optional">(optional — PDF or Word, max 5 MB)</span></label>
+              <input name="resume" type="file" accept=".pdf,.doc,.docx" className="form-input-file" />
+            </div>
             <button type="submit" className="submit-btn ft-btn">
               Submit Application <Send size={16} />
             </button>

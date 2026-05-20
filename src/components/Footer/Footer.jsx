@@ -1,51 +1,35 @@
 import { useState } from "react"
+import { supabase } from "../../lib/supabase"
 import "./Footer.css"
 
-const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL
-
-async function callEdgeFunction(fnName, body) {
-  const res = await fetch(`${SUPABASE_URL}/functions/v1/${fnName}`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
-  })
-  return res.json()
-}
-
 export default function Footer() {
-  const [nlStep, setNlStep] = useState("email")
   const [nlEmail, setNlEmail] = useState("")
-  const [nlCode, setNlCode] = useState("")
   const [nlError, setNlError] = useState("")
+  const [nlDone, setNlDone] = useState(false)
   const [nlLoading, setNlLoading] = useState(false)
 
   async function handleSubscribe(e) {
     e.preventDefault()
-    if (!SUPABASE_URL) {
+    if (!supabase) {
       setNlError("Newsletter not configured yet.")
       return
     }
     setNlError("")
     setNlLoading(true)
-    const data = await callEdgeFunction("send-otp", { email: nlEmail })
-    setNlLoading(false)
-    if (data.error) {
-      setNlError(data.error)
-    } else {
-      setNlStep("otp")
-    }
-  }
 
-  async function handleVerify(e) {
-    e.preventDefault()
-    setNlError("")
-    setNlLoading(true)
-    const data = await callEdgeFunction("verify-otp", { email: nlEmail, code: nlCode })
+    const trimmedEmail = nlEmail.trim().toLowerCase()
+
+    const { data, error } = await supabase.rpc("newsletter_subscribe", {
+      p_email: trimmedEmail,
+    })
+
     setNlLoading(false)
-    if (data.error) {
-      setNlError(data.error)
+
+    if (error || data?.error) {
+      console.error("Newsletter subscribe error:", error || data?.error)
+      setNlError("Could not save your email. Please try again.")
     } else {
-      setNlStep("done")
+      setNlDone(true)
     }
   }
 
@@ -136,7 +120,11 @@ export default function Footer() {
           <div className="footer__col footer__col--newsletter">
             <h4 className="footer__col-label">Newsletter</h4>
 
-            {nlStep === "email" && (
+            {nlDone ? (
+              <p className="footer__nl-success">
+                You're subscribed. Thank you for joining the movement.
+              </p>
+            ) : (
               <>
                 <p>Subscribe to get updates on our environmental initiatives.</p>
                 <form className="footer__newsletter-form" onSubmit={handleSubscribe}>
@@ -153,42 +141,6 @@ export default function Footer() {
                 </form>
                 {nlError && <p className="footer__nl-error">{nlError}</p>}
               </>
-            )}
-
-            {nlStep === "otp" && (
-              <>
-                <p className="footer__nl-hint">
-                  A 6-digit code was sent to <strong>{nlEmail}</strong>. Enter it below.
-                </p>
-                <form className="footer__newsletter-form" onSubmit={handleVerify}>
-                  <input
-                    type="text"
-                    placeholder="6-digit code"
-                    value={nlCode}
-                    onChange={(e) => setNlCode(e.target.value)}
-                    maxLength={6}
-                    required
-                    inputMode="numeric"
-                    pattern="\d{6}"
-                  />
-                  <button type="submit" disabled={nlLoading}>
-                    {nlLoading ? "..." : "Verify"}
-                  </button>
-                </form>
-                {nlError && <p className="footer__nl-error">{nlError}</p>}
-                <button
-                  className="footer__nl-back"
-                  onClick={() => { setNlStep("email"); setNlError("") }}
-                >
-                  Change email
-                </button>
-              </>
-            )}
-
-            {nlStep === "done" && (
-              <p className="footer__nl-success">
-                You're subscribed. Thank you for joining the movement.
-              </p>
             )}
           </div>
         </div>

@@ -7,58 +7,72 @@ import './CareerPages.css';
 
 const internExperiences = [
   {
-    img: "https://paryavaranmitra.org.in/wp-content/uploads/2025/03/OjasX-150x150-1.jpg",
+    img: "/interns/akshay-menon.jpg",
     name: "Akshay Menon",
     role: "S.P. Jain Institute of Management and Research, Mumbai",
+    duration: "1 month — 7 March to 6 April 2018",
+    programme: "Post Graduate Diploma in Management",
     text: "Field visits and community drives made the organisation's grassroots environmental work visible in a way classroom learning could not.",
     detail: [
       "Akshay Menon interned with Paryavaran Mitra from 7 March to 6 April 2018 as part of the Post Graduate Diploma in Management programme at S.P. Jain Institute of Management and Research, Mumbai.",
-      "His original internship note highlights field visits, community drives and the everyday stories of the Paryavaran Mitra team as the most eye-opening parts of the experience.",
-      "He worked on strategizing and strengthening the Green Catalyst programme, which nurtures youth for environment protection. He described NGO management as different from business management, with each challenge becoming a learning opportunity."
+      "His internship note highlights field visits, community drives and the everyday stories of the Paryavaran Mitra team as the most eye-opening parts of the experience.",
+      "He worked on strategizing and strengthening the Green Catalyst programme, which nurtures youth for environment protection. He described NGO management as different from business management, with each challenge becoming a learning opportunity.",
+      "\"What I take away from my internship is the satisfaction that I derived from working for a truly noble cause. I sincerely hope Paryavaran Mitra continues its environmental activism and influences more and more people to live life in a way that causes minimal damage to the environment.\""
     ]
   },
   {
-    img: "https://paryavaranmitra.org.in/wp-content/uploads/2025/03/ankit_yadav_pp-150x150-1.jpg",
+    img: "/interns/ankit-yadav.jpg",
     name: "Ankit Yadav",
     role: "S.P. Jain Institute of Management and Research, Mumbai",
+    duration: "1 month — 7 March to 6 April 2018",
+    programme: "Post Graduate Diploma in Management",
     text: "The internship offered freedom to choose how to tackle real environmental and organizational problems.",
     detail: [
-      "Ankit Yadav interned with Paryavaran Mitra for one month from March 2018 to April 2018 as part of his college social project.",
-      "His testimonial describes the internship model as a two-way road where both the organization and student interns gain. He worked on a wide variety of tasks that complemented and expanded his knowledge and skills.",
-      "He especially valued the work culture: interns were given freedom to innovate, think creatively and choose practical ways to approach assigned problems, with mentors available for guidance."
+      "Ankit Yadav interned with Paryavaran Mitra for one month from March to April 2018 as part of his college social project.",
+      "His testimonial describes the internship model as a two-way road where both the organization and student interns stand to gain. He worked on a wide variety of tasks that complemented and enhanced his knowledge scope and skills.",
+      "He especially valued the work culture: interns were given freedom to innovate, think creatively and choose practical ways to approach assigned problems, with mentors always on hand to guide them.",
+      "\"I would be more than willing to help the NGO in any capacity possible in the future, such has been their impact on me.\""
     ]
   },
   {
-    img: "https://paryavaranmitra.org.in/wp-content/uploads/2025/03/Sarbajeet.jpg",
+    img: "/interns/mitchelle-simon.jpg",
     name: "Mitchelle Simon",
     role: "Christ University, Bangalore",
+    duration: "1 month — 10 April to 10 May 2017",
+    programme: "1st Year, M.A. in Media and Communication Studies",
     text: "Reporting, documentation and creative communication work were matched to her media and communication background.",
     detail: [
       "Mitchelle Simon joined from Christ University, Bangalore, as a first-year M.A. Media and Communication Studies student for a one-month internship from 10 April to 10 May 2017.",
-      "Her original note says the organization used interns' skills and talents according to their study background and majors.",
-      "As a media and communication student, she contributed through reporting, documentation and creative ideas, while learning from team members and being treated as an equal in the organization."
+      "Her note says the organization used interns' skills and talents based on their study background and majors. As a media and communication student, her trait was reporting and documentation, along with a few creative ideas wherever needed.",
+      "\"I was welcomed as an equal, made beautiful relations with the members and each taught me so much about their work in hand.\""
     ]
   },
   {
-    img: "https://paryavaranmitra.org.in/wp-content/uploads/2025/03/esha.jpg",
+    img: "/interns/sarbajeet-jena.jpg",
     name: "Sarbajeet Jena",
     role: "Indian Institute of Foreign Trade, Kolkata",
+    duration: "10 December 2020 to 20 January 2021",
+    programme: "MBA (International Business) — B.Tech–M.Tech Dual degree, NIT Rourkela",
     text: "The internship included EIA report reading, environmental public hearing records, research work, and direct mentoring from the team.",
     detail: [
-      "Sarbajeet Jena, an MBA International Business student at the Indian Institute of Foreign Trade, Kolkata, interned from 10 December 2020 to 20 January 2021.",
-      "He worked on understanding EIA reports and identifying relevant portions for the objective of participation in Environmental Public Hearings held in Gujarat during 2019.",
-      "His original experience note credits his mentor and Paryavaran Mitra Director Mahesh Pandya for guidance, freedom to explore ideas and support through ongoing research work. He wrote that the internship helped him gain a wider perspective on social initiatives and exhibit managerial skills toward social goals."
+      "Sarbajeet Jena interned from 10 December 2020 to 20 January 2021 at the Indian Institute of Foreign Trade, Kolkata.",
+      "He worked on understanding EIA reports and identifying relevant portions for the objective of participation in Environmental Public Hearings held in Gujarat during 2019, learning crucial socio-economic impacts of the EPH process.",
+      "He credits his mentor and Paryavaran Mitra Director Mahesh Pandya for guidance and freedom to explore new ideas. During the internship he gained a greater perspective towards social causes and was able to exhibit managerial skill towards the attainment of social goals.",
+      "\"I would definitely recommend the organization to other students in future — it will provide great learning experience especially if you are from an MBA background.\""
     ]
   },
   {
-    img: "",
+    img: "/interns/eesha-mishra.jpg",
     name: "Eesha Mishra",
-    role: "B.Sc. Medical, Chandigarh",
+    role: "B.Sc. (Medical), Chandigarh",
+    duration: "2 months — February 2021 to April 2021",
+    programme: "B.Sc. Medical",
     text: "She worked with mentors, attended webinars and learned how youth can participate in environmental action.",
     detail: [
-      "Eesha Mishra interned with Paryavaran Mitra for two months from February 2021 to April 2021.",
-      "Her original note says the experience was full of learning: she was involved in her assignment, learned about the organization and attended webinars on important topics.",
-      "She valued mentor guidance and participation in different activities, especially the organization's work of involving youth in environment-related activities and encouraging them to contribute to environmental protection."
+      "Eesha Mishra interned with Paryavaran Mitra for two months from February to April 2021.",
+      "Her experience was full of learning: she was not just involved in her assigned work but also learned about the organization and attended webinars on various important topics.",
+      "She had an amazing mentor who guided her on every step and involved her in various activities. She especially appreciated the organization's work involving youth in environment-related activities.",
+      "\"They are doing wonderful work by involving youth in environment related activities and encouraging them to do their bit for the environment.\""
     ]
   }
 ];
@@ -115,7 +129,8 @@ export default function Internship() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [selectedExperience, setSelectedExperience] = useState(null);
   const [formStatus, setFormStatus] = useState("");
-  const { openings } = useOpenings("internship");
+  const { openings, loading: openingsLoading } = useOpenings("internship");
+  const hasOpenRoles = openings.length > 0;
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -144,48 +159,59 @@ export default function Internship() {
         </div>
       </PageHero>
 
-      <section className="career-experience">
-        <div className="exp-inner">
-          <div className="exp-text-side">
-            <h2>Student Stories</h2>
-            <p>
-              Paryavaran Mitra has hosted interns for more than 15 years,
-              including around 143 students in the last 10 years from 23
-              universities and over 5 countries.
-            </p>
-          </div>
-          <div className="editorial-stack">
-            {internExperiences.map((exp, idx) => (
-              <div
-                key={idx}
-                className={`exp-card ${idx === currentSlide ? "active" : "hidden"}`}
-                onClick={() => setSelectedExperience(exp)}
-                onKeyDown={(event) => {
-                  if (event.key === "Enter" || event.key === " ") setSelectedExperience(exp);
-                }}
-                role="button"
-                tabIndex={idx === currentSlide ? 0 : -1}
-                aria-label={`Read ${exp.name}'s internship story`}
-              >
-                {exp.img ? (
-                  <img src={exp.img} alt={exp.name} />
-                ) : (
-                  <div className="exp-card__image-note">
-                    <span>From the Intern's Desk</span>
+      {hasOpenRoles && (
+        <section className="career-experience">
+          <div className="exp-inner">
+            <div className="exp-text-side">
+              <h2>From the Intern's Desk</h2>
+              <p>
+                Paryavaran Mitra has hosted interns for more than 15 years,
+                including around 143 students in the last 10 years from 23
+                universities and over 5 countries.
+              </p>
+              <p style={{ marginTop: "0.75rem", fontSize: "0.9rem", color: "var(--text-mid)" }}>
+                Students from environmental science, engineering, law,
+                journalism, social work, management and allied fields have
+                interned with us.
+              </p>
+            </div>
+            <div className="editorial-stack">
+              {internExperiences.map((exp, idx) => (
+                <div
+                  key={idx}
+                  className={`exp-card ${idx === currentSlide ? "active" : "hidden"}`}
+                  onClick={() => setSelectedExperience(exp)}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter" || event.key === " ") setSelectedExperience(exp);
+                  }}
+                  role="button"
+                  tabIndex={idx === currentSlide ? 0 : -1}
+                  aria-label={`Read ${exp.name}'s internship story`}
+                >
+                  {exp.img ? (
+                    <img src={exp.img} alt={exp.name} />
+                  ) : (
+                    <div className="exp-card__image-note">
+                      <span>From the Intern's Desk</span>
+                    </div>
+                  )}
+                  <div className="exp-quote">
+                    <p>"{exp.text}"</p>
+                    <h4>— {exp.name}</h4>
+                    <span className="exp-card__meta">{exp.programme} · {exp.duration}</span>
                   </div>
-                )}
-                <div className="exp-quote">
-                  <p>"{exp.text}"</p>
-                  <h4>- {exp.name}, {exp.role}</h4>
                 </div>
-              </div>
-            ))}
-            <button className="stack-next in-btn" onClick={() => setCurrentSlide((currentSlide + 1) % internExperiences.length)}>
-              Next Story
-            </button>
+              ))}
+              <button
+                className="stack-next in-btn"
+                onClick={() => setCurrentSlide((currentSlide + 1) % internExperiences.length)}
+              >
+                Next Story
+              </button>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       <section className="career-openings">
         <div className="career-openings__inner">
@@ -353,6 +379,10 @@ export default function Internship() {
               <label>What specific environmental issue are you most passionate about and why?</label>
               <textarea name="environmental_issue" rows="4" placeholder="Be honest and specific. We are interested in your thinking and commitment."></textarea>
             </div>
+            <div className="form-field">
+              <label>Resume / CV or College Permission Letter <span className="form-field__optional">(optional — PDF or Word, max 5 MB)</span></label>
+              <input name="resume" type="file" accept=".pdf,.doc,.docx" className="form-input-file" />
+            </div>
             <button type="submit" className="submit-btn in-btn">
               Apply for Internship <Send size={16} />
             </button>
@@ -366,7 +396,7 @@ export default function Internship() {
         onClose={() => setSelectedExperience(null)}
         person={selectedExperience ? {
           name: selectedExperience.name,
-          role: selectedExperience.role,
+          role: `${selectedExperience.role} — ${selectedExperience.duration}`,
           photoUrl: selectedExperience.img,
           bio: selectedExperience.detail,
         } : null}

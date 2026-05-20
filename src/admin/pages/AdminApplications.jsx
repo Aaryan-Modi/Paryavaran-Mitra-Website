@@ -7,6 +7,7 @@ const initialFilters = {
   openingId: "all",
   jobType: "all",
   status: "all",
+  kind: "all",
 }
 
 function formatDate(value) {
@@ -41,6 +42,19 @@ function getStatusBadge(status) {
   if (status === "shortlisted") return "admin-badge--green"
   if (status === "rejected") return "admin-badge--red"
   return "admin-badge--amber"
+}
+
+function isGeneralInquiry(application) {
+  return !application.opening_id
+}
+
+function parseCoverLetter(text) {
+  if (!text) return []
+  return text.split("\n").map((line) => {
+    const colon = line.indexOf(": ")
+    if (colon === -1) return { key: null, value: line }
+    return { key: line.slice(0, colon), value: line.slice(colon + 2) }
+  }).filter((item) => item.value.trim())
 }
 
 export default function AdminApplications() {
@@ -95,14 +109,10 @@ export default function AdminApplications() {
 
   useEffect(() => {
     let isCurrent = true
-
     Promise.resolve().then(() => {
       if (isCurrent) fetchApplications()
     })
-
-    return () => {
-      isCurrent = false
-    }
+    return () => { isCurrent = false }
   }, [])
 
   const openingOptions = useMemo(() => {
@@ -129,7 +139,11 @@ export default function AdminApplications() {
       const matchesOpening = filters.openingId === "all" || application.opening_id === filters.openingId
       const matchesType = filters.jobType === "all" || opening?.type === filters.jobType
       const matchesStatus = filters.status === "all" || application.status === filters.status
-      return matchesOpening && matchesType && matchesStatus
+      const matchesKind =
+        filters.kind === "all" ||
+        (filters.kind === "inquiry" && isGeneralInquiry(application)) ||
+        (filters.kind === "application" && !isGeneralInquiry(application))
+      return matchesOpening && matchesType && matchesStatus && matchesKind
     })
   }, [applications, filters])
 
@@ -165,16 +179,39 @@ export default function AdminApplications() {
     setUpdatingId(null)
   }
 
+  const generalCount = applications.filter(isGeneralInquiry).length
+  const applicationCount = applications.filter((a) => !isGeneralInquiry(a)).length
+
   return (
     <div className="admin-page">
       <h1 className="admin-page-title">Applications</h1>
-      <p className="admin-page-sub">Review incoming applications and update their status.</p>
+      <p className="admin-page-sub">Review incoming applications and general inquiries. Click any row for full details.</p>
 
       {error && <div className="admin-alert admin-alert--error">{error}</div>}
       {success && <div className="admin-alert admin-alert--success">{success}</div>}
 
       <section className="admin-panel">
+        <div className="admin-app-summary">
+          <div className="admin-app-summary__item">
+            <span className="admin-badge admin-badge--amber">General Inquiries</span>
+            <strong>{generalCount}</strong>
+          </div>
+          <div className="admin-app-summary__item">
+            <span className="admin-badge admin-badge--green">Role Applications</span>
+            <strong>{applicationCount}</strong>
+          </div>
+        </div>
+
         <div className="admin-filter-grid">
+          <label className="admin-form-field">
+            <span>Type</span>
+            <select className="admin-input" name="kind" value={filters.kind} onChange={handleFilterChange}>
+              <option value="all">All entries</option>
+              <option value="inquiry">General inquiries only</option>
+              <option value="application">Role applications only</option>
+            </select>
+          </label>
+
           <label className="admin-form-field">
             <span>Opening</span>
             <select className="admin-input" name="openingId" value={filters.openingId} onChange={handleFilterChange}>
@@ -211,11 +248,13 @@ export default function AdminApplications() {
         <table className="admin-table">
           <thead>
             <tr>
+              <th>Kind</th>
               <th>Applicant Name</th>
               <th>Email</th>
               <th>Phone</th>
               <th>Opening</th>
               <th>Status</th>
+              <th>Resume</th>
               <th>Date</th>
               <th>Actions</th>
             </tr>
@@ -223,22 +262,28 @@ export default function AdminApplications() {
           <tbody>
             {loading ? (
               <tr>
-                <td colSpan="7" className="admin-empty">Loading applications...</td>
+                <td colSpan="9" className="admin-empty">Loading applications...</td>
               </tr>
             ) : filteredApplications.length === 0 ? (
               <tr>
-                <td colSpan="7" className="admin-empty">No applications found.</td>
+                <td colSpan="9" className="admin-empty">No applications found.</td>
               </tr>
             ) : (
               filteredApplications.map((application) => {
                 const opening = getOpening(application)
+                const inquiry = isGeneralInquiry(application)
 
                 return (
                   <tr key={application.id}>
+                    <td>
+                      <span className={`admin-badge ${inquiry ? "admin-badge--amber" : "admin-badge--green"}`}>
+                        {inquiry ? "Inquiry" : "Application"}
+                      </span>
+                    </td>
                     <td>{application.name}</td>
                     <td>{application.email}</td>
                     <td>{application.phone || "-"}</td>
-                    <td>{opening?.title || "Unassigned"}</td>
+                    <td>{opening?.title || <span style={{ color: "var(--text-mid)", fontStyle: "italic" }}>General</span>}</td>
                     <td>
                       <select
                         className="admin-input admin-status-select"
@@ -250,6 +295,13 @@ export default function AdminApplications() {
                           <option key={status} value={status}>{formatLabel(status)}</option>
                         ))}
                       </select>
+                    </td>
+                    <td>
+                      {application.resume_url ? (
+                        <a className="admin-link" href={application.resume_url} target="_blank" rel="noreferrer">View PDF</a>
+                      ) : (
+                        <span style={{ color: "var(--text-mid)" }}>—</span>
+                      )}
                     </td>
                     <td>{formatDate(application.created_at)}</td>
                     <td>
@@ -271,10 +323,15 @@ export default function AdminApplications() {
 
       {selectedApplication && (
         <div className="admin-modal-backdrop" role="presentation" onClick={() => setSelectedApplication(null)}>
-          <div className="admin-modal" role="dialog" aria-modal="true" onClick={(event) => event.stopPropagation()}>
+          <div className="admin-modal admin-modal--large" role="dialog" aria-modal="true" onClick={(event) => event.stopPropagation()}>
             <div className="admin-modal-header">
-              <div>
-                <h2 className="admin-section-title">Application Details</h2>
+              <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", flexWrap: "wrap" }}>
+                <h2 className="admin-section-title">
+                  {isGeneralInquiry(selectedApplication) ? "General Inquiry" : "Role Application"}
+                </h2>
+                <span className={`admin-badge ${isGeneralInquiry(selectedApplication) ? "admin-badge--amber" : "admin-badge--green"}`}>
+                  {isGeneralInquiry(selectedApplication) ? "No specific role" : getOpening(selectedApplication)?.type ? formatLabel(getOpening(selectedApplication).type) : "Role"}
+                </span>
                 <span className={`admin-badge ${getStatusBadge(selectedApplication.status)}`}>
                   {formatLabel(selectedApplication.status)}
                 </span>
@@ -284,6 +341,7 @@ export default function AdminApplications() {
               </button>
             </div>
 
+            <div className="admin-modal-section-label">Contact Information</div>
             <div className="admin-detail-grid">
               <div className="admin-detail-item">
                 <span>Applicant</span>
@@ -295,15 +353,7 @@ export default function AdminApplications() {
               </div>
               <div className="admin-detail-item">
                 <span>Phone</span>
-                <strong>{selectedApplication.phone || "-"}</strong>
-              </div>
-              <div className="admin-detail-item">
-                <span>Applied role</span>
-                <strong>{getOpening(selectedApplication)?.title || "Unassigned"}</strong>
-              </div>
-              <div className="admin-detail-item">
-                <span>Job type</span>
-                <strong>{formatLabel(getOpening(selectedApplication)?.type)}</strong>
+                <strong>{selectedApplication.phone || "—"}</strong>
               </div>
               <div className="admin-detail-item">
                 <span>Submission date</span>
@@ -311,20 +361,72 @@ export default function AdminApplications() {
               </div>
             </div>
 
-            <div className="admin-detail-block">
-              <span>Cover letter</span>
-              <p>{selectedApplication.cover_letter || "No cover letter provided."}</p>
-            </div>
+            {!isGeneralInquiry(selectedApplication) && (
+              <>
+                <div className="admin-modal-section-label">Applied Role</div>
+                <div className="admin-detail-grid">
+                  <div className="admin-detail-item">
+                    <span>Role title</span>
+                    <strong>{getOpening(selectedApplication)?.title || "Unassigned"}</strong>
+                  </div>
+                  <div className="admin-detail-item">
+                    <span>Role type</span>
+                    <strong>{formatLabel(getOpening(selectedApplication)?.type)}</strong>
+                  </div>
+                </div>
+              </>
+            )}
 
-            <div className="admin-detail-block">
-              <span>Resume</span>
-              {selectedApplication.resume_url ? (
-                <a className="admin-link" href={selectedApplication.resume_url} target="_blank" rel="noreferrer">
-                  Open resume
+            <div className="admin-modal-section-label">Form Responses</div>
+            {selectedApplication.cover_letter ? (
+              <div className="admin-cover-fields">
+                {parseCoverLetter(selectedApplication.cover_letter).map((item, i) => (
+                  <div className="admin-detail-item" key={i}>
+                    {item.key ? (
+                      <>
+                        <span>{item.key.replace(/_/g, " ")}</span>
+                        <strong>{item.value}</strong>
+                      </>
+                    ) : (
+                      <strong style={{ gridColumn: "1/-1" }}>{item.value}</strong>
+                    )}
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p style={{ color: "var(--text-mid)", fontSize: "0.875rem", padding: "0.5rem 0" }}>No additional form responses.</p>
+            )}
+
+            <div className="admin-modal-section-label">Resume / CV</div>
+            {selectedApplication.resume_url ? (
+              <div className="admin-detail-block">
+                <a
+                  className="admin-btn admin-btn--primary"
+                  href={selectedApplication.resume_url}
+                  target="_blank"
+                  rel="noreferrer"
+                  style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", textDecoration: "none" }}
+                >
+                  Open Resume PDF
                 </a>
-              ) : (
-                <p>No resume link provided.</p>
-              )}
+              </div>
+            ) : (
+              <p style={{ color: "var(--text-mid)", fontSize: "0.875rem", padding: "0.5rem 0" }}>No resume attached.</p>
+            )}
+
+            <div className="admin-modal-section-label">Update Status</div>
+            <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
+              {STATUSES.map((status) => (
+                <button
+                  key={status}
+                  className={`admin-btn ${selectedApplication.status === status ? "admin-btn--primary" : "admin-btn--ghost"}`}
+                  type="button"
+                  onClick={() => handleStatusChange(selectedApplication, status)}
+                  disabled={updatingId === selectedApplication.id}
+                >
+                  {formatLabel(status)}
+                </button>
+              ))}
             </div>
           </div>
         </div>

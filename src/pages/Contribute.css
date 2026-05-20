@@ -263,6 +263,119 @@
   color: var(--accent-terracotta);
 }
 
+/* MODAL — Open Roles */
+.modal-container--roles {
+  max-width: 640px;
+  padding: 2.5rem;
+}
+
+.modal-roles-header {
+  margin-bottom: 2rem;
+  padding-right: 2rem;
+}
+
+.modal-roles-header h2 {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  color: var(--green-deep);
+  margin-bottom: 0.3rem;
+}
+
+.modal-roles-header p {
+  color: var(--text-mid);
+  font-size: 0.95rem;
+}
+
+.modal-roles-empty-state {
+  text-align: center;
+  padding: 2rem 0;
+}
+
+.modal-roles-empty {
+  color: var(--text-mid);
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.modal-roles-empty-sub {
+  color: var(--text-mid);
+  font-size: 0.875rem;
+}
+
+.modal-roles-empty-sub a {
+  color: var(--green-mid);
+  text-decoration: underline;
+}
+
+.modal-roles-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.modal-roles-section-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--green-mid);
+  margin-bottom: 0.75rem;
+}
+
+.modal-roles-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.modal-role-card {
+  display: block;
+  border: 1px solid var(--green-soft);
+  border-radius: 6px;
+  padding: 0.85rem 1rem;
+  text-decoration: none;
+  background: var(--green-pale);
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.modal-role-card:hover {
+  background: #dde5c2;
+  border-color: var(--green-mid);
+}
+
+.modal-role-card__title {
+  font-weight: 600;
+  color: var(--green-deep);
+  font-size: 0.95rem;
+}
+
+.modal-role-card__dept {
+  font-size: 0.82rem;
+  color: var(--text-mid);
+  margin-top: 0.2rem;
+}
+
+.modal-role-card__deadline {
+  font-size: 0.78rem;
+  color: var(--accent-terracotta);
+  margin-top: 0.3rem;
+  font-weight: 500;
+}
+
+.modal-roles-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.85rem;
+  color: var(--green-mid);
+  text-decoration: underline;
+  font-weight: 500;
+}
+
 /* MODAL Override styles */
 .modal-overlay {
   position: fixed;

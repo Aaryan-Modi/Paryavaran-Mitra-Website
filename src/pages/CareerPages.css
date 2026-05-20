@@ -136,6 +136,14 @@
   color: var(--green-deep);
 }
 
+.exp-card__meta {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-mid);
+  margin-top: 0.25rem;
+  line-height: 1.4;
+}
+
 .stack-next {
   position: absolute;
   bottom: -30px;
@@ -273,6 +281,20 @@
   font-weight: 600;
   color: var(--text-dark);
   letter-spacing: 0.01em;
+}
+
+.form-field__optional {
+  font-weight: 400;
+  color: var(--text-mid);
+  font-size: 0.75rem;
+}
+
+.form-input-file {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--text-dark);
+  padding: 0.4rem 0;
+  cursor: pointer;
 }
 
 .recruitment-form input,
