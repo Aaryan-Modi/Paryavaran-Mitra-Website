@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { Leaf, BookOpen, Droplets, ShieldCheck, X } from "lucide-react";
 import PageHero from "../components/PageHero/PageHero";
-import { supabase } from "../lib/supabase";
 import "./Donate.css";
 
 const impactTiers = [
@@ -28,6 +27,7 @@ const impactTiers = [
 
 export default function Donate() {
   const location = useLocation();
+
   const [selectedAmount, setSelectedAmount] = useState(null);
   const [customAmount, setCustomAmount] = useState("");
   const [showQR, setShowQR] = useState(false);
@@ -35,6 +35,7 @@ export default function Donate() {
 
   useEffect(() => {
     const incomingAmount = location.state?.selectedAmount;
+
     if (incomingAmount) {
       if (impactTiers.some((t) => t.amount === incomingAmount)) {
         setSelectedAmount(incomingAmount);
@@ -42,10 +43,14 @@ export default function Donate() {
         setCustomAmount(incomingAmount.toString());
         setSelectedAmount("custom");
       }
+
       setTimeout(() => {
         document
           .getElementById("donate-form")
-          ?.scrollIntoView({ behavior: "smooth", block: "center" });
+          ?.scrollIntoView({
+            behavior: "smooth",
+            block: "center",
+          });
       }, 300);
     }
   }, [location.state]);
@@ -53,40 +58,54 @@ export default function Donate() {
   const handleImpactClick = (amount) => {
     setSelectedAmount(amount);
     setCustomAmount("");
+
     document
       .getElementById("donate-form")
-      ?.scrollIntoView({ behavior: "smooth", block: "center" });
+      ?.scrollIntoView({
+        behavior: "smooth",
+        block: "center",
+      });
   };
 
   const currentDonationVal =
-    selectedAmount === "custom" ? customAmount : selectedAmount;
+    selectedAmount === "custom"
+      ? customAmount
+      : selectedAmount;
 
   const handleDonate = async (e) => {
     e.preventDefault();
 
     try {
+      setFormMessage("");
+
       const formData = new FormData(e.currentTarget);
 
       const amount = Number(currentDonationVal);
 
       if (!amount || amount < 100) {
-        setFormMessage("Please enter valid donation amount");
+        setFormMessage(
+          "Please enter valid donation amount"
+        );
         return;
       }
 
       if (!window.Razorpay) {
-        setFormMessage("Payment system is still loading. Please refresh the page and try again.");
+        setFormMessage(
+          "Payment system is loading. Please refresh and try again."
+        );
         return;
       }
 
-      // Get Supabase URL from environment
-      const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+      const supabaseUrl =
+        import.meta.env.VITE_SUPABASE_URL;
+
       if (!supabaseUrl) {
-        setFormMessage("Payment system configuration error. Please try again later.");
+        setFormMessage(
+          "Payment configuration error."
+        );
         return;
       }
 
-      // Create Razorpay Order via Edge Function
       const orderResponse = await fetch(
         `${supabaseUrl}/functions/v1/create-razorpay-order`,
         {
@@ -99,64 +118,87 @@ export default function Donate() {
             donor_name: formData.get("donor_name"),
             donor_email: formData.get("donor_email"),
             donor_phone: formData.get("phone"),
-            tier: selectedAmount === "custom" ? "custom" : String(selectedAmount || ""),
+            tier:
+              selectedAmount === "custom"
+                ? "custom"
+                : String(selectedAmount || ""),
             message: formData.get("address"),
           }),
         }
       );
 
-      if (!orderResponse.ok) {
-        const errData = await orderResponse.json().catch(() => ({ error: "Unknown error" }));
-        setFormMessage(errData.error || errData.message || "Failed to create order. Please try again.");
-        return;
-      }
+      const orderData = await orderResponse.json();
 
-      const order = await orderResponse.json();
-
-      if (!order.id) {
-        setFormMessage("Invalid order response. Please try again.");
+      if (!orderResponse.ok || !orderData.id) {
+        setFormMessage(
+          orderData?.message ||
+            "Failed to create order"
+        );
         return;
       }
 
       const options = {
         key: import.meta.env.VITE_RAZORPAY_KEY_ID,
-        amount: order.amount,
-        currency: order.currency,
+
+        amount: orderData.amount,
+
+        currency: orderData.currency,
+
         name: "Paryavaran Mitra",
+
         description: "Donation",
-        order_id: order.id,
+
+        order_id: orderData.id,
 
         handler: async function (response) {
-          console.log("Razorpay response:", response);
 
-          try {
-            const verifyResponse = await fetch(
-              `${supabaseUrl}/functions/v1/verify-razorpay-payment`,
-              {
-                method: "POST",
-                headers: {
-                  "Content-Type": "application/json",
-                },
-                body: JSON.stringify(response),
-              }
-            );
+  try {
 
-            const verifyData = await verifyResponse.json();
+    setFormMessage("Verifying payment...");
 
-            if (verifyData.success) {
-              setFormMessage(
-                "Payment Successful! Thank you for your donation. A receipt has been sent to your email."
-              );
-            } else {
-              setFormMessage(
-                verifyData.error || "Payment verification failed. Please contact support."
-              );
-            }
-          } catch (error) {
-            console.error("Payment verification error:", error);
-            setFormMessage("Payment verification error. Please contact support.");
-          }
+    const verifyResponse = await fetch(
+      `${supabaseUrl}/functions/v1/verify-razorpay-payment`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
         },
+        body: JSON.stringify(response),
+      }
+    );
+
+    const verifyData =
+      await verifyResponse.json();
+
+    if (verifyData?.success) {
+
+      setFormMessage(
+        "✅ Payment successful! Thank you for supporting Paryavaran Mitra."
+      );
+
+      e.target.reset();
+
+      setSelectedAmount(null);
+
+      setCustomAmount("");
+
+    } else {
+
+      setFormMessage(
+        verifyData?.message ||
+        "❌ Payment verification failed."
+      );
+
+    }
+
+  } catch (error) {
+
+    setFormMessage(
+      "❌ Payment verification failed. Please try again."
+    );
+
+  }
+},
 
         prefill: {
           name: formData.get("donor_name"),
@@ -170,17 +212,20 @@ export default function Donate() {
 
         modal: {
           ondismiss: function () {
-            setFormMessage("Payment cancelled.");
+            setFormMessage(
+              "Payment cancelled."
+            );
           },
         },
       };
 
       const razor = new window.Razorpay(options);
+
       razor.open();
+
     } catch (error) {
-      console.error("Payment error:", error);
       setFormMessage(
-        "Something went wrong while processing payment. Please try again."
+        "Something went wrong while processing payment."
       );
     }
   };
@@ -197,84 +242,89 @@ export default function Donate() {
       <section className="donate-impact-section">
         <div className="donate-container">
           <div className="donate-impact-header">
-            <span className="donate-eyebrow">Your Contribution</span>
+            <span className="donate-eyebrow">
+              Your Contribution
+            </span>
+
             <h2>Select Your Impact</h2>
-            <p>Choose how your contribution will fuel grassroots environmental change.</p>
+
+            <p>
+              Choose how your contribution
+              will fuel grassroots environmental
+              change.
+            </p>
           </div>
+
           <div className="impact-cards-grid">
             {impactTiers.map((tier) => (
               <button
                 key={tier.amount}
-                className={`impact-donate-card ${selectedAmount === tier.amount ? "active" : ""}`}
-                onClick={() => handleImpactClick(tier.amount)}
+                className={`impact-donate-card ${
+                  selectedAmount === tier.amount
+                    ? "active"
+                    : ""
+                }`}
+                onClick={() =>
+                  handleImpactClick(tier.amount)
+                }
               >
                 <div className="impact-icon-wrap">
-                  <tier.Icon size={24} strokeWidth={1.5} />
+                  <tier.Icon
+                    size={24}
+                    strokeWidth={1.5}
+                  />
                 </div>
-                <h3 className="impact-price">Rs. {tier.amount.toLocaleString()}</h3>
-                <h4 className="impact-title">{tier.title}</h4>
-                <p className="impact-desc">{tier.desc}</p>
+
+                <h3 className="impact-price">
+                  Rs. {tier.amount.toLocaleString()}
+                </h3>
+
+                <h4 className="impact-title">
+                  {tier.title}
+                </h4>
+
+                <p className="impact-desc">
+                  {tier.desc}
+                </p>
               </button>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="donate-bank-section">
-        <div className="donate-container">
-          <div className="donate-bank-card">
-            <div>
-              <span className="donate-eyebrow">Direct donation</span>
-              <h2>Bank Transfer Details</h2>
-              <p>
-                Donations can be made by cheque, DD, money order, or direct
-                transfer to the Paryavaran Mitra account.
-              </p>
-            </div>
-            <dl className="donate-bank-list">
-              <div>
-                <dt>Account Name</dt>
-                <dd>Paryavaran Mitra</dd>
-              </div>
-              <div>
-                <dt>Account No.</dt>
-                <dd>919010029077212</dd>
-              </div>
-              <div>
-                <dt>IFSC</dt>
-                <dd>UTIB0002998</dd>
-              </div>
-              <div>
-                <dt>Bank</dt>
-                <dd>Axis Bank, Thaltej Branch</dd>
-              </div>
-            </dl>
-            <p className="donate-bank-note">
-              For donation queries and 80G receipt support: 97148 39280 /
-              94271 73787, paryavaranmitra@yahoo.com
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="donate-custom-section" id="donate-form">
+      <section
+        className="donate-custom-section"
+        id="donate-form"
+      >
         <div className="donate-container max-w-narrow">
           <div className="custom-donate-block">
             <h2>Complete Your Donation</h2>
+
             <p className="custom-donate-text">
-              Every contribution strengthens community voices, environmental
-              education, legal awareness, and public participation across
-              Gujarat.
+              Every contribution strengthens
+              community voices, environmental
+              education, legal awareness, and
+              public participation across Gujarat.
             </p>
 
-            <form className="donate-form" onSubmit={handleDonate}>
+            <form
+              className="donate-form"
+              onSubmit={handleDonate}
+            >
               <div className="form-group amount-group">
-                <label>Donation Amount (Rs.)</label>
+                <label>
+                  Donation Amount (Rs.)
+                </label>
+
                 <input
                   type="number"
                   min="100"
                   placeholder="Enter amount"
-                  value={selectedAmount === "custom" ? customAmount : selectedAmount || ""}
+                  value={
+                    selectedAmount === "custom"
+                      ? customAmount
+                      : selectedAmount || ""
+                  }
                   onChange={(e) => {
                     setSelectedAmount("custom");
                     setCustomAmount(e.target.value);
@@ -286,58 +336,132 @@ export default function Donate() {
               <div className="form-row">
                 <div className="form-group">
                   <label>Full Name</label>
-                  <input name="donor_name" type="text" placeholder="Your Name" required />
+
+                  <input
+                    name="donor_name"
+                    type="text"
+                    placeholder="Your Name"
+                    required
+                  />
                 </div>
+
                 <div className="form-group">
                   <label>Phone Number</label>
-                  <input name="phone" type="tel" placeholder="Your Phone" required />
+
+                  <input
+                    name="phone"
+                    type="tel"
+                    placeholder="Your Phone"
+                    required
+                  />
                 </div>
               </div>
 
               <div className="form-row">
                 <div className="form-group">
-                  <label>Email Address <span className="form-optional">(optional)</span></label>
-                  <input name="donor_email" type="email" placeholder="Your Email" />
+                  <label>
+                    Email Address
+                    <span className="form-optional">
+                      (optional)
+                    </span>
+                  </label>
+
+                  <input
+                    name="donor_email"
+                    type="email"
+                    placeholder="Your Email"
+                  />
                 </div>
               </div>
 
               <div className="form-group">
-                <label>Postal Address <span className="form-optional">(optional, for 80G receipt)</span></label>
-                <textarea name="address" placeholder="Enter full address" rows={3}></textarea>
+                <label>
+                  Postal Address
+                  <span className="form-optional">
+                    (optional, for 80G receipt)
+                  </span>
+                </label>
+
+                <textarea
+                  name="address"
+                  placeholder="Enter full address"
+                  rows={3}
+                ></textarea>
               </div>
 
-              <button type="submit" className="donate-submit-btn">
-                Donate{currentDonationVal ? ` Rs. ${currentDonationVal}` : ""} Securely
+              <button
+                type="submit"
+                className="donate-submit-btn"
+              >
+                Donate
+                {currentDonationVal
+                  ? ` Rs. ${currentDonationVal}`
+                  : ""}
+                {" "}Securely
               </button>
 
               <p className="donate-security-text">
-                <ShieldCheck size={14} strokeWidth={2} />
-                80G tax exemption available. Please share payment details for receipt processing.
+                <ShieldCheck
+                  size={14}
+                  strokeWidth={2}
+                />
+
+                80G tax exemption available.
+                Please share payment details for
+                receipt processing.
               </p>
-              {formMessage ? <p className="donate-form-message">{formMessage}</p> : null}
+
+              {formMessage ? (
+                <p className="donate-form-message">
+                  {formMessage}
+                </p>
+              ) : null}
             </form>
           </div>
         </div>
       </section>
 
       {showQR && (
-        <div className="qr-overlay" onClick={() => setShowQR(false)}>
-          <div className="qr-modal" onClick={(e) => e.stopPropagation()}>
-            <button className="qr-close" onClick={() => setShowQR(false)} aria-label="Close">
+        <div
+          className="qr-overlay"
+          onClick={() => setShowQR(false)}
+        >
+          <div
+            className="qr-modal"
+            onClick={(e) =>
+              e.stopPropagation()
+            }
+          >
+            <button
+              className="qr-close"
+              onClick={() => setShowQR(false)}
+              aria-label="Close"
+            >
               <X size={20} />
             </button>
-            <span className="qr-eyebrow">Scan to Pay</span>
+
+            <span className="qr-eyebrow">
+              Scan to Pay
+            </span>
+
             <h3 className="qr-title">
-              {currentDonationVal ? `Rs. ${currentDonationVal}` : "Any Amount"}
+              {currentDonationVal
+                ? `Rs. ${currentDonationVal}`
+                : "Any Amount"}
             </h3>
+
             <div className="qr-img-wrap">
-              <img src="/donate-qr.png" alt="Payment QR Code" className="qr-img" />
+              <img
+                src="/donate-qr.png"
+                alt="Payment QR Code"
+                className="qr-img"
+              />
             </div>
+
             <p className="qr-note">
-              Scan with any UPI app: GPay, PhonePe, Paytm, or your bank app.
-            </p>
-            <p className="qr-note qr-note--small">
-              After payment, please send your transaction ID to <strong>paryavaranmitra@yahoo.com</strong> for your 80G receipt.
+              Scan with any UPI app:
+              GPay, PhonePe, Paytm,
+              or your bank app.
             </p>
           </div>
         </div>
