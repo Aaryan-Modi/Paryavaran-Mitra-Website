@@ -62,135 +62,128 @@ export default function Donate() {
     selectedAmount === "custom" ? customAmount : selectedAmount;
 
   const handleDonate = async (e) => {
-  e.preventDefault();
+    e.preventDefault();
 
-  try {
-    const formData = new FormData(e.currentTarget);
+    try {
+      const formData = new FormData(e.currentTarget);
 
-    const amount = Number(currentDonationVal);
+      const amount = Number(currentDonationVal);
 
-    if (!amount || amount < 100) {
-      setFormMessage("Please enter valid donation amount");
-      return;
-    }
-
-    if (!window.Razorpay) {
-      setFormMessage("Payment system is still loading. Please refresh the page and try again.");
-      return;
-    }
-
-    // Create Razorpay Order
-    const orderResponse = await fetch(
-      "http://localhost:5000/create-order",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          amount,
-          donor_name: formData.get("donor_name"),
-          donor_email: formData.get("donor_email"),
-          donor_phone: formData.get("phone"),
-          tier: selectedAmount === "custom" ? "custom" : String(selectedAmount || ""),
-          message: formData.get("address"),
-        }),
+      if (!amount || amount < 100) {
+        setFormMessage("Please enter valid donation amount");
+        return;
       }
-    );
 
-    if (!orderResponse.ok) {
-      const errData = await orderResponse.json().catch(() => ({}));
-      setFormMessage(errData.message || "Failed to create order. Please ensure the payment server is running.");
-      return;
-    }
-
-    const order = await orderResponse.json();
-
-    if (!order.id) {
-      setFormMessage("Invalid order response from server. Please try again.");
-      return;
-    }
-
-    const options = {
-      key: import.meta.env.VITE_RAZORPAY_KEY_ID,
-      amount: order.amount,
-      currency: order.currency,
-      name: "Paryavaran Mitra",
-      description: "Donation",
-      order_id: order.id,
-
-      handler: async function (response) {
-
-  console.log("RAZORPAY RESPONSE:", response);
-
-  try {
-
-    const verifyResponse = await fetch(
-      "http://localhost:5000/verify-payment",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(response),
+      if (!window.Razorpay) {
+        setFormMessage("Payment system is still loading. Please refresh the page and try again.");
+        return;
       }
-    );
 
-    console.log("VERIFY RESPONSE:", verifyResponse);
+      // Get Supabase URL from environment
+      const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+      if (!supabaseUrl) {
+        setFormMessage("Payment system configuration error. Please try again later.");
+        return;
+      }
 
-    const verifyData = await verifyResponse.json();
-
-    console.log("VERIFY DATA:", verifyData);
-
-    if (verifyData.success) {
-
-      setFormMessage(
-        "Payment Successful! Thank you for your donation."
+      // Create Razorpay Order via Edge Function
+      const orderResponse = await fetch(
+        `${supabaseUrl}/functions/v1/create-razorpay-order`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            amount,
+            donor_name: formData.get("donor_name"),
+            donor_email: formData.get("donor_email"),
+            donor_phone: formData.get("phone"),
+            tier: selectedAmount === "custom" ? "custom" : String(selectedAmount || ""),
+            message: formData.get("address"),
+          }),
+        }
       );
 
-    } else {
+      if (!orderResponse.ok) {
+        const errData = await orderResponse.json().catch(() => ({ error: "Unknown error" }));
+        setFormMessage(errData.error || errData.message || "Failed to create order. Please try again.");
+        return;
+      }
 
-      setFormMessage(
-        "Payment verification failed."
-      );
+      const order = await orderResponse.json();
 
-    }
+      if (!order.id) {
+        setFormMessage("Invalid order response. Please try again.");
+        return;
+      }
 
-  } catch (error) {
+      const options = {
+        key: import.meta.env.VITE_RAZORPAY_KEY_ID,
+        amount: order.amount,
+        currency: order.currency,
+        name: "Paryavaran Mitra",
+        description: "Donation",
+        order_id: order.id,
 
-    console.error("VERIFY ERROR:", error);
+        handler: async function (response) {
+          console.log("Razorpay response:", response);
 
-  }
-},
+          try {
+            const verifyResponse = await fetch(
+              `${supabaseUrl}/functions/v1/verify-razorpay-payment`,
+              {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                },
+                body: JSON.stringify(response),
+              }
+            );
 
-      prefill: {
-        name: formData.get("donor_name"),
-        email: formData.get("donor_email"),
-        contact: formData.get("phone"),
-      },
+            const verifyData = await verifyResponse.json();
 
-      theme: {
-        color: "#2E7D32",
-      },
-
-      modal: {
-        ondismiss: function () {
-          setFormMessage("Payment cancelled.");
+            if (verifyData.success) {
+              setFormMessage(
+                "Payment Successful! Thank you for your donation. A receipt has been sent to your email."
+              );
+            } else {
+              setFormMessage(
+                verifyData.error || "Payment verification failed. Please contact support."
+              );
+            }
+          } catch (error) {
+            console.error("Payment verification error:", error);
+            setFormMessage("Payment verification error. Please contact support.");
+          }
         },
-      },
-    };
 
-    const razor = new window.Razorpay(options);
+        prefill: {
+          name: formData.get("donor_name"),
+          email: formData.get("donor_email"),
+          contact: formData.get("phone"),
+        },
 
-    razor.open();
-  } catch (error) {
-    console.log(error);
+        theme: {
+          color: "#3a5a40",
+        },
 
-    setFormMessage(
-      "Something went wrong while processing payment."
-    );
-  }
-};
+        modal: {
+          ondismiss: function () {
+            setFormMessage("Payment cancelled.");
+          },
+        },
+      };
+
+      const razor = new window.Razorpay(options);
+      razor.open();
+    } catch (error) {
+      console.error("Payment error:", error);
+      setFormMessage(
+        "Something went wrong while processing payment. Please try again."
+      );
+    }
+  };
 
   return (
     <main className="donate-page">

@@ -99,6 +99,8 @@ supabase/
   functions/
     send-otp/index.ts       — Generates + emails 6-digit OTP via Resend
     verify-otp/index.ts     — Verifies OTP, marks subscriber as verified
+    create-razorpay-order/index.ts — Creates Razorpay order + saves pending payment to DB
+    verify-razorpay-payment/index.ts — Verifies HMAC + updates payment status + sends receipt email
 .env.local.example          — Template for VITE_SUPABASE_URL + VITE_SUPABASE_ANON_KEY
 ```
 
@@ -183,11 +185,52 @@ Admin pages bypass PublicLayout entirely — they have their own sidebar.
 - **Media page**: Gallery items open a custom card-stack image viewer instead of a new tab. The viewer shows cards in a 3-D stack; pressing Next slides the top card down (revealing the one below); pressing Previous brings the last card back to the top. Keyboard arrows + Escape are supported. Desktop and mobile both use this viewer.
 - All page grids collapse gracefully: 3-column → 2-column → 1-column at 900px / 768px / 420px thresholds. Do not add fixed column counts without responsive overrides.
 
-### Donate / Razorpay Flow — updated 2026-05-19
-- Donate page submits to `http://localhost:5000/create-order` (Express server in `server/server.js`, port 5000). Server must be running for payments to work.
-- Frontend guards: checks `window.Razorpay` exists, checks `orderResponse.ok`, checks `order.id` before calling `razor.open()`.
-- After payment, frontend calls `http://localhost:5000/verify-payment` which updates `payment_status` to "success" in Supabase and sends receipt email.
-- Razorpay test key: set `VITE_RAZORPAY_KEY_ID` in `.env.local` (must start with `rzp_test_` for test mode).
+### Donate / Razorpay Flow — updated 2026-05-22
+**Architecture:** Supabase Edge Functions (serverless, no local server required)
+
+**Frontend Flow:**
+1. `src/pages/Donate.jsx` collects donor info + amount
+2. Calls Edge Function: `${VITE_SUPABASE_URL}/functions/v1/create-razorpay-order`
+3. Edge Function creates Razorpay order + saves pending payment to DB
+4. Frontend opens Razorpay checkout modal
+5. After payment, callback calls: `${VITE_SUPABASE_URL}/functions/v1/verify-razorpay-payment`
+6. Edge Function verifies signature + updates `payment_status` to "success" + sends receipt email via Resend
+
+**Edge Functions:**
+- `supabase/functions/create-razorpay-order/index.ts` — Create order via Razorpay API, save to DB
+- `supabase/functions/verify-razorpay-payment/index.ts` — Verify HMAC signature, update payment, send email
+
+**Environment Setup:**
+1. Set in Supabase dashboard → Settings → Edge Functions (environment variables):
+   - `RAZORPAY_KEY_ID` (from Razorpay dashboard, format: `rzp_test_...`)
+   - `RAZORPAY_KEY_SECRET` (from Razorpay dashboard)
+   - `RESEND_API_KEY` (already set for newsletter)
+
+2. Deploy Edge Functions:
+   ```bash
+   supabase functions deploy create-razorpay-order
+   supabase functions deploy verify-razorpay-payment
+   ```
+
+3. Set in `.env.local`:
+   - `VITE_RAZORPAY_KEY_ID` (public key, shown in Razorpay modal)
+   - `VITE_SUPABASE_URL` (already set)
+
+**Frontend Guards:**
+- Checks `window.Razorpay` exists before opening modal
+- Checks `orderResponse.ok` before proceeding
+- Checks `order.id` before calling `razor.open()`
+- Error handling: displays specific error messages from Edge Functions
+
+**Why Edge Functions?**
+- No server deployment needed (works on Vercel production)
+- Integrates with Supabase (one less service to manage)
+- Cold-start friendly for occasional payment requests
+- Secure: Razorpay secret never exposed to frontend
+
+**Local Development:**
+- Edge Functions can be tested locally with `supabase functions serve` (if using CLI)
+- Or develop against deployed Edge Functions (recommended)
 
 ### Donate QR Flow
 Donate page submit shows a QR code modal. QR image must be placed at `/public/donate-qr.png`. The modal includes UPI instructions and 80G receipt guidance.
@@ -235,7 +278,13 @@ supabase/migrations/001_initial_schema.sql
 # 4. Deploy edge functions
 supabase functions deploy send-otp
 supabase functions deploy verify-otp
-supabase secrets set RESEND_API_KEY=re_xxxx
+supabase functions deploy create-razorpay-order
+supabase functions deploy verify-razorpay-payment
 
-# 5. Create admin user in Supabase → Auth → Users
+# 5. Set environment secrets for Edge Functions (Supabase dashboard → Settings → Edge Functions)
+supabase secrets set RESEND_API_KEY=re_xxxx
+supabase secrets set RAZORPAY_KEY_ID=rzp_test_xxxx
+supabase secrets set RAZORPAY_KEY_SECRET=xxxxx
+
+# 6. Create admin user in Supabase → Auth → Users
 ```
