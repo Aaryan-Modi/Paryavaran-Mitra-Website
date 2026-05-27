@@ -292,6 +292,52 @@ export default function Donate() {
         </div>
       </section>
 
+      <section className="donate-bank-section">
+        <div className="donate-container">
+          <div className="donate-bank-card">
+            <div>
+              <span className="donate-eyebrow">
+                Bank Transfer
+              </span>
+
+              <h2>Direct Bank Transfer Details</h2>
+
+              <p>
+                You can also support Paryavaran Mitra
+                directly through bank transfer.
+              </p>
+            </div>
+
+            <dl className="donate-bank-list">
+              <div>
+                <dt>Account Name</dt>
+                <dd>Paryavaran Mitra</dd>
+              </div>
+
+              <div>
+                <dt>Account Number</dt>
+                <dd>919010029077212</dd>
+              </div>
+
+              <div>
+                <dt>IFSC Code</dt>
+                <dd>UTIB0002998</dd>
+              </div>
+
+              <div>
+                <dt>Bank Name</dt>
+                <dd>Axis Bank</dd>
+              </div>
+
+              <div>
+                <dt>Branch</dt>
+                <dd>Thaltej Branch</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
       <section
         className="donate-custom-section"
         id="donate-form"
