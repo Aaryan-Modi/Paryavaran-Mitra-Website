@@ -32,7 +32,7 @@ export default function Hero() {
           <span className="hero__eyebrow">Since 1997 · Gujarat</span>
           <h1 className="hero__title">
             Change grows where<br />
-            understanding takes root.
+            <span className="hero__title-accent">understanding</span> takes root.
           </h1>
           <p className="hero__tagline">
             Paryavaran Mitra is an environmental education organisation working
@@ -49,6 +49,9 @@ export default function Hero() {
           </div>
         </div>
 
+        <div className="hero__logo-float" aria-hidden="true">
+          <img src="/logo.png" alt="" className="hero__float-img" />
+        </div>
       </div>
     </section>
   );

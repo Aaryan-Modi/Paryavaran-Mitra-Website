@@ -28,53 +28,70 @@
   letter-spacing: -0.01em;
 }
 
-.thrust-preview__grid {
+.thrust-preview__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid var(--green-soft);
+}
+
+.thrust-preview__item {
+  border-bottom: 1px solid rgba(163, 177, 138, 0.35);
+  transition: background 0.2s ease;
+}
+
+.thrust-preview__item:nth-child(odd) {
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.thrust-preview__link {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 1.5rem;
-}
-
-.thrust-preview__card {
-  padding: 2rem;
-  background: #ffffff;
-  border: 1px solid rgba(0, 0, 0, 0.05); /* very subtle card */
-  border-radius: 4px; /* subtle rounding */
-  text-decoration: none;
-  display: flex;
-  justify-content: space-between;
+  grid-template-columns: 3.5rem 1fr auto;
   align-items: center;
-  transition: all 0.3s ease;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02); /* very soft */
+  gap: 1.5rem;
+  padding: 1.4rem 1rem;
+  text-decoration: none;
+  color: inherit;
+  transition: padding-left 0.25s var(--ease-gentle);
 }
 
-.thrust-preview__card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-  border-color: rgba(0, 0, 0, 0.1);
+.thrust-preview__link:hover {
+  padding-left: 1.75rem;
+  background: rgba(58, 90, 64, 0.04);
 }
 
-.thrust-preview__card-title {
+.thrust-preview__item-num {
+  font-family: var(--font-serif);
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--green-soft);
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+}
+
+.thrust-preview__item-title {
   font-family: var(--font-sans);
-  font-size: 1.1rem;
+  font-size: clamp(1rem, 2vw, 1.2rem);
   font-weight: 500;
   color: var(--text-dark);
-  padding-right: 1rem;
+  line-height: 1.35;
 }
 
-.thrust-preview__card-arrow {
+.thrust-preview__item-arrow {
+  font-size: 1.1rem;
   color: var(--green-soft);
-  transition:
-    transform 0.3s ease,
-    color 0.3s ease;
+  transition: transform 0.2s ease, color 0.2s ease;
+  flex-shrink: 0;
 }
 
-.thrust-preview__card:hover .thrust-preview__card-arrow {
-  transform: translateX(4px);
+.thrust-preview__link:hover .thrust-preview__item-arrow {
+  transform: translateX(5px);
   color: var(--green-deep);
 }
 
-@media (max-width: 768px) {
-  .thrust-preview__grid {
-    grid-template-columns: 1fr;
+@media (max-width: 600px) {
+  .thrust-preview__link {
+    grid-template-columns: 2.5rem 1fr auto;
+    gap: 1rem;
   }
 }

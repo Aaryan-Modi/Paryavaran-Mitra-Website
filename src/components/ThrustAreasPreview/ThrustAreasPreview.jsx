@@ -34,29 +34,17 @@ export default function ThrustAreasPreview() {
       <div className="thrust-preview__inner">
         <span className="thrust-preview__eyebrow">What we do</span>
         <h2 className="thrust-preview__title">Our Thrust Areas</h2>
-        <div className="thrust-preview__grid">
+        <ol className="thrust-preview__list">
           {thrustAreas.map((area, i) => (
-            <Link to={area.href} key={i} className="thrust-preview__card">
-              <h3 className="thrust-preview__card-title">{area.title}</h3>
-              <div className="thrust-preview__card-arrow">
-                <svg
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                >
-                  <path
-                    d="M5 12h14M12 5l7 7-7 7"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </div>
-            </Link>
+            <li key={i} className="thrust-preview__item">
+              <Link to={area.href} className="thrust-preview__link">
+                <span className="thrust-preview__item-num">{String(i + 1).padStart(2, '0')}</span>
+                <h3 className="thrust-preview__item-title">{area.title}</h3>
+                <span className="thrust-preview__item-arrow" aria-hidden="true">→</span>
+              </Link>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );

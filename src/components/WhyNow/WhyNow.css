@@ -42,13 +42,27 @@
 
 .whynow__quote {
   font-family: var(--font-serif);
-  font-size: 1.35rem;
+  font-size: clamp(1.2rem, 2.2vw, 1.6rem);
   color: var(--green-deep);
   font-style: italic;
-  border-left: 3px solid var(--accent-terracotta);
-  padding-left: 1.5rem;
+  border-left: none;
+  padding: 1.75rem 2rem;
+  background: var(--green-pale);
   margin-bottom: 2.5rem;
-  line-height: 1.5;
+  line-height: 1.55;
+  position: relative;
+}
+.whynow__quote::before {
+  content: "\201C";
+  font-family: var(--font-serif);
+  font-size: 5rem;
+  line-height: 1;
+  color: var(--green-soft);
+  position: absolute;
+  top: -0.5rem;
+  left: 1rem;
+  pointer-events: none;
+  opacity: 0.4;
 }
 
 .whynow__pillars {
@@ -61,7 +75,13 @@
   display: flex;
   gap: 1.25rem;
   align-items: flex-start;
+  border-left: 2px solid transparent;
+  padding-left: 1rem;
+  margin-left: -1rem;
+  transition: border-color 0.2s ease;
 }
+
+.whynow__pillar:hover { border-color: var(--accent-terracotta); }
 
 .whynow__pillar-num {
   font-family: var(--font-serif);

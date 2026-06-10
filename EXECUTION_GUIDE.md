@@ -600,7 +600,7 @@ In `src/index.css`, update `.grain-texture::after` — change the SVG opacity fr
 - The hero film strip, Navbar, Footer, admin pages — do NOT touch
 - After all changes, run: npm run build — confirm zero errors
 ```
-
+```
 ---
 
 **Manual checks after Prompt 2:**

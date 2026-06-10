@@ -54,7 +54,7 @@ src/
     Navbar/             — Sticky top nav
     Footer/             — Site footer (includes OTP newsletter flow + Staff Login link)
     WhyNow/             — "Why Now" section (home)
-    ThrustAreasPreview/ — Work areas grid (home)
+    ThrustAreasPreview/ — Work areas editorial list (home) — numbered <ol> rows replacing card grid; updated 2026-06-10
     ImpactNumbers/      — Impact stat counters (home)
     AboutPreview/       — About snippet (home)
     TeamCarousel/       — Leadership team carousel
@@ -190,6 +190,19 @@ Admin pages bypass PublicLayout entirely — they have their own sidebar.
 - No `--accent-orange` — use `--accent-terracotta` or `--accent-olive`
 - Section padding must use `var(--spacing-section)` (44px) or `var(--spacing-block)` (36px)
 - Alternate section backgrounds for visual rhythm: `--off-white` → `--green-pale` → `--green-numbers` etc.
+
+### Eyebrow Helper Classes — added 2026-06-10
+Two utility classes in `src/index.css` for differentiated eyebrow treatments:
+- `.eyebrow-serif` — Lora italic, 0.9rem, `--text-mid`, no caps/tracking (used on StoryTeaser in Home.jsx)
+- `.eyebrow-ruled::after` — appends a 2rem horizontal rule after the label text (used on WhyNow in WhyNow.jsx)
+Compose with the component's own eyebrow class: e.g. `className="whynow__eyebrow eyebrow-ruled"`. Do NOT apply to Hero or ImpactNumbers eyebrows.
+
+### Editorial polish — updated 2026-06-10
+- **ImpactNumbers:** "Since 1997" absolute watermark (top-right, `--green-mid`, 55% opacity). Eyebrow has a 3px `--accent-terracotta` left border. Grid is `1.4fr 1fr 1fr` (asymmetric). First stat (`939+`) renders at `clamp(3.5rem, 7vw, 5.5rem)` with bolder label.
+- **WhyNow blockquote:** Large `"` quote character (Lora, 5rem, `--green-soft`, 40% opacity) as `::before`. Background is `--green-pale` with generous padding; no left border. Pillars have a transparent left border that turns `--accent-terracotta` on hover.
+- **StoryTeaser chapters:** Chapter numbers enlarged to `clamp(2rem, 4vw, 3rem)`, weight 400, `opacity: 0.5`. Chapters 2–4 have staggered `margin-left` (1.5rem / 3rem / 1.5rem) that resets to 0 on mobile.
+- **Hero:** "understanding" is wrapped in `.hero__title-accent` — a `::after` pseudo-element draws a wavy terracotta (`#c87965`) SVG underline via `background: url(...)` repeat-x.
+- **Grain texture:** SVG noise opacity raised from `0.04 → 0.065`, outer opacity from `0.5 → 0.65`.
 
 ### Mobile (≤ 900px / ≤ 768px) — implemented 2026-05-18
 - **Navbar**: Hamburger button at top-left replaces the link row on mobile (≤ 900px). Slide-in drawer from the left with full nav links and accordion for Contribute sub-links. Web view unchanged.

@@ -5,7 +5,7 @@ export default function WhyNow() {
     <section className="whynow" id="why-now">
       <div className="whynow__inner">
         <div className="whynow__left">
-          <span className="whynow__eyebrow">The Case for Now</span>
+          <span className="whynow__eyebrow eyebrow-ruled">The Case for Now</span>
           <h2 className="whynow__title">Why This Work<br />Matters Now</h2>
           <p className="whynow__line">
             Environmental challenges today require citizens, teachers, and

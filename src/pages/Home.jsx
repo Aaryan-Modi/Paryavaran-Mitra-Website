@@ -30,7 +30,7 @@ export default function Home() {
       <section className="story-teaser" id="our-story">
         <div className="story-teaser__inner">
           <div className="story-teaser__left">
-            <span className="story-teaser__eyebrow">Our Story</span>
+            <span className="story-teaser__eyebrow eyebrow-serif">Our Story</span>
             <h2 className="story-teaser__heading">How we came to be</h2>
             <p className="story-teaser__body">
               Born from a real environmental emergency in the river valleys of
