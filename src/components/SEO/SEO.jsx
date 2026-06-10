@@ -4,7 +4,7 @@ const BASE_URL = "https://paryavaranmitra.org.in";
 const DEFAULT_OG_IMAGE = "/og-default.jpg";
 const DEFAULT_TITLE = "Paryavaran Mitra – Environmental NGO, Ahmedabad";
 
-export default function SEO({ title, description, ogImage = DEFAULT_OG_IMAGE, path, breadcrumbs }) {
+export default function SEO({ title, description, ogImage = DEFAULT_OG_IMAGE, path, breadcrumbs, faqItems }) {
   const pageTitle = title ? `${title} – Paryavaran Mitra` : DEFAULT_TITLE;
   const canonicalUrl = `${BASE_URL}${path}`;
   const ogImageUrl = ogImage.startsWith("http") ? ogImage : `${BASE_URL}${ogImage}`;
@@ -42,6 +42,20 @@ export default function SEO({ title, description, ogImage = DEFAULT_OG_IMAGE, pa
       {breadcrumbSchema && (
         <script type="application/ld+json">
           {JSON.stringify(breadcrumbSchema)}
+        </script>
+      )}
+
+      {faqItems && faqItems.length > 0 && (
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": faqItems.map(({ q, a }) => ({
+              "@type": "Question",
+              "name": q,
+              "acceptedAnswer": { "@type": "Answer", "text": a },
+            })),
+          })}
         </script>
       )}
     </Helmet>

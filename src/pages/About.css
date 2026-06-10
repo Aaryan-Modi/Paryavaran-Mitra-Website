@@ -367,6 +367,17 @@
   }
 }
 
+.about-faq { padding: var(--spacing-section) var(--container-padding); background: var(--sand); }
+.about-faq__inner { max-width: 800px; margin: 0 auto; }
+.about-faq__heading {
+  font-family: var(--font-serif); font-size: 1.4rem; font-weight: 500;
+  color: var(--green-deep); margin-bottom: 2rem;
+  padding-bottom: 0.75rem; border-bottom: 1px solid var(--green-soft);
+}
+.about-faq__list { display: flex; flex-direction: column; gap: 1.75rem; }
+.about-faq__q { font-family: var(--font-sans); font-size: 1rem; font-weight: 600; color: var(--green-deep); margin-bottom: 0.5rem; }
+.about-faq__a { font-family: var(--font-sans); font-size: 0.95rem; line-height: 1.75; color: var(--text-mid); margin: 0; }
+
 @media (max-width: 420px) {
   .about-objectives__list li {
     grid-template-columns: 2rem 1fr;

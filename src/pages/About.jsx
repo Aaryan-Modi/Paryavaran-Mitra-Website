@@ -65,6 +65,24 @@ export default function About() {
         description="Learn about Paryavaran Mitra's 27 years of environmental work in Gujarat — our mission, history, and the communities we serve."
         path="/about"
         breadcrumbs={[{ name: "Home", url: "/" }, { name: "About", url: "/about" }]}
+        faqItems={[
+          {
+            q: "What does Paryavaran Mitra do?",
+            a: "Paryavaran Mitra is an Ahmedabad-based environmental NGO that monitors environmental public hearings, conducts ecological education programmes for schools and communities, provides legal advocacy for pollution-affected communities, and participates in international climate policy forums. Founded in 1997."
+          },
+          {
+            q: "Where is Paryavaran Mitra located?",
+            a: "Paryavaran Mitra is headquartered in Thaltej, Ahmedabad, Gujarat, India, and works primarily across Gujarat with field presence in Panchmahal, Valsad, Surat, and Ahmedabad districts."
+          },
+          {
+            q: "Is Paryavaran Mitra a registered NGO?",
+            a: "Yes. Paryavaran Mitra has Special Consultative Status with the United Nations Economic and Social Council (ECOSOC) since 2018, and is an observer organisation to the UNFCCC (United Nations Framework Convention on Climate Change)."
+          },
+          {
+            q: "How many environmental public hearings has Paryavaran Mitra monitored?",
+            a: "Paryavaran Mitra has monitored over 939 environmental public hearings (EIA hearings) across Gujarat, ensuring community voices are documented and legally considered in industrial project approvals."
+          }
+        ]}
       />
       <PageHero
         eyebrow="Since 1997"
@@ -334,6 +352,37 @@ export default function About() {
         onClose={() => setSelectedPerson(null)}
         person={selectedPerson}
       />
+
+      <section className="about-faq" aria-label="Frequently asked questions">
+        <div className="about-faq__inner">
+          <h2 className="about-faq__heading">Common Questions</h2>
+          <dl className="about-faq__list">
+            {[
+              {
+                q: "What does Paryavaran Mitra do?",
+                a: "Paryavaran Mitra is an Ahmedabad-based environmental NGO that monitors environmental public hearings, conducts ecological education programmes for schools and communities, provides legal advocacy for pollution-affected communities, and participates in international climate policy forums. Founded in 1997."
+              },
+              {
+                q: "Where is Paryavaran Mitra located?",
+                a: "Paryavaran Mitra is headquartered in Thaltej, Ahmedabad, Gujarat, India, and works primarily across Gujarat with field presence in Panchmahal, Valsad, Surat, and Ahmedabad districts."
+              },
+              {
+                q: "Is Paryavaran Mitra a registered NGO?",
+                a: "Yes. Paryavaran Mitra has Special Consultative Status with the United Nations Economic and Social Council (ECOSOC) since 2018, and is an observer organisation to the UNFCCC (United Nations Framework Convention on Climate Change)."
+              },
+              {
+                q: "How many environmental public hearings has Paryavaran Mitra monitored?",
+                a: "Paryavaran Mitra has monitored over 939 environmental public hearings (EIA hearings) across Gujarat, ensuring community voices are documented and legally considered in industrial project approvals."
+              }
+            ].map(({q, a}, i) => (
+              <div className="about-faq__item" key={i}>
+                <dt className="about-faq__q">{q}</dt>
+                <dd className="about-faq__a">{a}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
     </main>
   );
 }

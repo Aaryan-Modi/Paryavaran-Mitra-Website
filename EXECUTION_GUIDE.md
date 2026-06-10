@@ -692,7 +692,7 @@ FAQs:
 
 Add matching CSS in `src/pages/Donate.css`. Pass faqItems to the <SEO /> component on Donate.jsx.
 ```
-
+```
 ---
 
 **Manual checks after Prompt 3:**
@@ -1214,7 +1214,7 @@ Use existing admin-table, admin-btn, admin-badge, admin-panel, admin-alert CSS c
 - [ ] Admin → Unsubscribed tab → row appears with reason
 - [ ] Newsletter Composer: fill subject + body → Send → "Sent to X" result appears
 - [ ] Run `npm run build` — no errors
-
+```
 ---
 
 ## Part 4 — Post-Deployment Checklist

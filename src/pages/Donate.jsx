@@ -238,6 +238,20 @@ export default function Donate() {
         description="Support Paryavaran Mitra's environmental work in Gujarat. Your donation funds public hearings, education programmes, and legal advocacy."
         path="/donate"
         breadcrumbs={[{ name: "Home", url: "/" }, { name: "Donate", url: "/donate" }]}
+        faqItems={[
+          {
+            q: "Is my donation to Paryavaran Mitra tax-deductible?",
+            a: "Yes. Donations to Paryavaran Mitra are eligible for tax deduction under Section 80G of the Income Tax Act, India. A receipt will be emailed to you after your contribution is confirmed."
+          },
+          {
+            q: "What does my donation fund?",
+            a: "Donations fund environmental public hearing documentation, school education programmes, legal aid for pollution-affected communities, and policy research and advocacy at national and international forums."
+          },
+          {
+            q: "How can I donate to Paryavaran Mitra?",
+            a: "You can donate online via UPI QR code or card payment through our secure donation page. All amounts are accepted — even small contributions sustain our field work."
+          }
+        ]}
       />
       <PageHero
         eyebrow="Make a Difference"
@@ -471,6 +485,33 @@ export default function Donate() {
               ) : null}
             </form>
           </div>
+        </div>
+      </section>
+
+      <section className="donate-faq" aria-label="Frequently asked questions">
+        <div className="donate-faq__inner">
+          <h2 className="donate-faq__heading">Common Questions</h2>
+          <dl className="donate-faq__list">
+            {[
+              {
+                q: "Is my donation to Paryavaran Mitra tax-deductible?",
+                a: "Yes. Donations to Paryavaran Mitra are eligible for tax deduction under Section 80G of the Income Tax Act, India. A receipt will be emailed to you after your contribution is confirmed."
+              },
+              {
+                q: "What does my donation fund?",
+                a: "Donations fund environmental public hearing documentation, school education programmes, legal aid for pollution-affected communities, and policy research and advocacy at national and international forums."
+              },
+              {
+                q: "How can I donate to Paryavaran Mitra?",
+                a: "You can donate online via UPI QR code or card payment through our secure donation page. All amounts are accepted — even small contributions sustain our field work."
+              }
+            ].map(({q, a}, i) => (
+              <div className="donate-faq__item" key={i}>
+                <dt className="donate-faq__q">{q}</dt>
+                <dd className="donate-faq__a">{a}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 

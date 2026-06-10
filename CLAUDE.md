@@ -111,9 +111,10 @@ supabase/
 ### SEO / GEO — implemented 2026-06-10
 All public pages use `react-helmet-async` for metadata:
 - `HelmetProvider` wraps `<App />` in `src/main.jsx`
-- `src/components/SEO/SEO.jsx` — reusable component; props: `title`, `description`, `ogImage` (default `/og-default.jpg`), `path`, `breadcrumbs` (optional `{name,url}[]`). Sets `<title>`, meta description, OG tags, Twitter card, canonical link, and optional BreadcrumbList JSON-LD.
+- `src/components/SEO/SEO.jsx` — reusable component; props: `title`, `description`, `ogImage` (default `/og-default.jpg`), `path`, `breadcrumbs` (optional `{name,url}[]`), `faqItems` (optional `{q,a}[]`). Sets `<title>`, meta description, OG tags, Twitter card, canonical link, optional BreadcrumbList JSON-LD, and optional FAQPage JSON-LD.
   - Title format: `"{title} – Paryavaran Mitra"` or default home title when no title prop given.
   - Canonical base: `https://paryavaranmitra.org.in`
+  - FAQPage JSON-LD: pass `faqItems={[{q, a}, ...]}` to emit a `FAQPage` schema block — highest-leverage GEO signal for AI search engines (ChatGPT, Perplexity, Google AI Overviews). Currently active on About (4 Q&As) and Donate (3 Q&As).
 - `src/components/SEO/OrgSchema.jsx` — global Organization + WebSite JSON-LD `@graph`; rendered once at top of `App.jsx` inside Router, outside Routes.
 - `public/robots.txt` — blocks `/admin/`, references sitemap.
 - `public/sitemap.xml` — 12 public URLs, lastmod 2026-06-01, monthly changefreq.

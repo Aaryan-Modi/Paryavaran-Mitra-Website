@@ -429,3 +429,14 @@
     font-size: 1.6rem;
   }
 }
+
+.donate-faq { padding: var(--spacing-section) var(--container-padding); background: var(--green-pale); }
+.donate-faq__inner { max-width: 800px; margin: 0 auto; }
+.donate-faq__heading {
+  font-family: var(--font-serif); font-size: 1.4rem; font-weight: 500;
+  color: var(--green-deep); margin-bottom: 2rem;
+  padding-bottom: 0.75rem; border-bottom: 1px solid var(--green-soft);
+}
+.donate-faq__list { display: flex; flex-direction: column; gap: 1.75rem; }
+.donate-faq__q { font-family: var(--font-sans); font-size: 1rem; font-weight: 600; color: var(--green-deep); margin-bottom: 0.5rem; }
+.donate-faq__a { font-family: var(--font-sans); font-size: 0.95rem; line-height: 1.75; color: var(--text-mid); margin: 0; }
