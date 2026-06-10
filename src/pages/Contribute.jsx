@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import PageHero from "../components/PageHero/PageHero";
 import { useAllOpenings } from "../lib/useOpenings";
+import SEO from "../components/SEO/SEO";
 import "./Contribute.css";
 
 const typeConfig = {
@@ -86,6 +87,12 @@ const Contribute = () => {
 
   return (
     <div className="contribute-page">
+      <SEO
+        title="Contribute"
+        description="Volunteer, intern, or partner with Paryavaran Mitra. Explore open roles and ways to support environmental work in Gujarat."
+        path="/contribute"
+        breadcrumbs={[{ name: "Home", url: "/" }, { name: "Contribute", url: "/contribute" }]}
+      />
       <PageHero
         eyebrow="Get Involved"
         title="Contribute to Environmental Change"

@@ -1,4 +1,5 @@
 import { Routes, Route } from "react-router-dom";
+import OrgSchema from "./components/SEO/OrgSchema";
 import Navbar from "./components/Navbar/Navbar";
 import FullTime from './pages/FullTime';
 import PartTime from './pages/PartTime';
@@ -44,6 +45,7 @@ function PublicLayout({ children }) {
 export default function App() {
   return (
     <>
+      <OrgSchema />
       <ScrollToTop />
       <Routes>
         {/* Public site */}

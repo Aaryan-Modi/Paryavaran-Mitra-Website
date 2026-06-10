@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import SEO from "../../components/SEO/SEO";
 import "./VisionValues.css";
 
 export default function VisionValues() {
@@ -20,6 +21,12 @@ export default function VisionValues() {
 
   return (
     <main className="vision-page">
+      <SEO
+        title="Vision & Values"
+        description="Paryavaran Mitra's vision: an ecologically just Gujarat. Our values — equity, education, community, and accountability."
+        path="/about/vision"
+        breadcrumbs={[{ name: "Home", url: "/" }, { name: "About", url: "/about" }, { name: "Vision & Values", url: "/about/vision" }]}
+      />
       <div className="vision-page__print-header">
         <h1>Paryavaran Mitra</h1>
         <p>Vision, Mission & Objectives</p>

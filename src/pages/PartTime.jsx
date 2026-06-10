@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Send, Clock, Laptop, CheckCircle } from 'lucide-react';
 import PageHero from '../components/PageHero/PageHero';
 import { submitApplication, useOpenings } from '../lib/useOpenings';
+import SEO from '../components/SEO/SEO';
 import './CareerPages.css';
 
 export default function PartTime() {
@@ -22,6 +23,12 @@ export default function PartTime() {
 
   return (
     <div className="career-subpage pt-theme">
+      <SEO
+        title="Part-Time Opportunities"
+        description="Part-time positions at Paryavaran Mitra for environmental advocates, educators, and communicators."
+        path="/contribute/part-time"
+        breadcrumbs={[{ name: "Home", url: "/" }, { name: "Contribute", url: "/contribute" }, { name: "Part-Time", url: "/contribute/part-time" }]}
+      />
       <PageHero
         eyebrow="Expertise-Led"
         title="Flexible Contribution"

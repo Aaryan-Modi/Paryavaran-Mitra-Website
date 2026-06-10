@@ -4,6 +4,7 @@ import { Leaf, BookOpen, Scale, Users, Network, Globe } from "lucide-react";
 import PageHero from "../components/PageHero/PageHero";
 import TeamCarousel from "../components/TeamCarousel/TeamCarousel";
 import PersonModal from "../components/PersonModal/PersonModal";
+import SEO from "../components/SEO/SEO";
 import "./About.css";
 
 const teamData = [
@@ -59,6 +60,12 @@ export default function About() {
 
   return (
     <main className="about-page">
+      <SEO
+        title="About Us"
+        description="Learn about Paryavaran Mitra's 27 years of environmental work in Gujarat — our mission, history, and the communities we serve."
+        path="/about"
+        breadcrumbs={[{ name: "Home", url: "/" }, { name: "About", url: "/about" }]}
+      />
       <PageHero
         eyebrow="Since 1997"
         title="About Paryavaran Mitra"

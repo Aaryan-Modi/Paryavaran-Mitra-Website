@@ -4,6 +4,7 @@ import Hero from "../components/Hero/Hero";
 import WhyNow from "../components/WhyNow/WhyNow";
 import ThrustAreasPreview from "../components/ThrustAreasPreview/ThrustAreasPreview";
 import ImpactNumbers from "../components/ImpactNumbers/ImpactNumbers";
+import SEO from "../components/SEO/SEO";
 import "./Home.css";
 
 const storyChapters = [
@@ -17,6 +18,10 @@ const storyChapters = [
 export default function Home() {
   return (
     <main>
+      <SEO
+        description="Paryavaran Mitra is a Gujarat-based environmental NGO working on ecological justice, environmental education, and policy advocacy since 1997. Observer to UNFCCC. ECOSOC Consultative Status."
+        path="/"
+      />
       <Hero />
       <ImpactNumbers />
       <WhyNow />

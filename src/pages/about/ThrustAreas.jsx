@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import PageHero from "../../components/PageHero/PageHero";
+import SEO from "../../components/SEO/SEO";
 import ThrustTOC from "../../components/ThrustTOC/ThrustTOC";
 import {
   BookOpen,
@@ -848,6 +849,12 @@ export default function ThrustAreas() {
 
   return (
     <main className="thrust-page">
+      <SEO
+        title="Thrust Areas"
+        description="Our six thrust areas: environmental public hearings, awareness and education, advocacy, training, networking, and international participation."
+        path="/about/thrust-areas"
+        breadcrumbs={[{ name: "Home", url: "/" }, { name: "About", url: "/about" }, { name: "Thrust Areas", url: "/about/thrust-areas" }]}
+      />
       <PageHero
         eyebrow="About / Thrust Areas"
         title="Thrust Areas"

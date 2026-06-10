@@ -2,6 +2,7 @@ import { useEffect, useState } from "react"
 import PageHero from "../components/PageHero/PageHero"
 import { projectsData } from "../data/projects"
 import { supabase } from "../lib/supabase"
+import SEO from "../components/SEO/SEO"
 import "./Projects.css"
 
 const STATUS_LABELS = {
@@ -82,6 +83,12 @@ export default function Projects() {
 
   return (
     <main className="projects-page">
+      <SEO
+        title="Projects"
+        description="Field projects by Paryavaran Mitra on water, forests, industrial pollution, and community rights in Gujarat."
+        path="/projects"
+        breadcrumbs={[{ name: "Home", url: "/" }, { name: "Projects", url: "/projects" }]}
+      />
       <PageHero
         eyebrow="Our Work"
         title="Projects & Initiatives"

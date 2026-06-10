@@ -3,6 +3,7 @@ import { Send, Zap, GraduationCap, Award } from 'lucide-react';
 import PageHero from '../components/PageHero/PageHero';
 import PersonModal from '../components/PersonModal/PersonModal';
 import { submitApplication, useOpenings } from '../lib/useOpenings';
+import SEO from '../components/SEO/SEO';
 import './CareerPages.css';
 
 const internExperiences = [
@@ -146,6 +147,12 @@ export default function Internship() {
 
   return (
     <div className="career-subpage in-theme">
+      <SEO
+        title="Internships"
+        description="Internship programmes at Paryavaran Mitra. Work on real environmental issues alongside experienced practitioners in Ahmedabad."
+        path="/contribute/internships"
+        breadcrumbs={[{ name: "Home", url: "/" }, { name: "Contribute", url: "/contribute" }, { name: "Internships", url: "/contribute/internships" }]}
+      />
       <PageHero
         eyebrow="Internship Program"
         title="Nurturing Future Leaders"

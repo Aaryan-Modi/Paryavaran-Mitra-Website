@@ -1,6 +1,7 @@
 import { useEffect, useState, useMemo } from "react";
 import PageHero from "../components/PageHero/PageHero";
 import { supabase } from "../lib/supabase";
+import SEO from "../components/SEO/SEO";
 import "./Publications.css";
 
 const publicationCovers = {
@@ -257,6 +258,12 @@ export default function Publications() {
 
   return (
     <main className="pub-page">
+      <SEO
+        title="Publications"
+        description="Environmental research, policy briefs, and awareness materials published by Paryavaran Mitra since 1997."
+        path="/publications"
+        breadcrumbs={[{ name: "Home", url: "/" }, { name: "Publications", url: "/publications" }]}
+      />
       <PageHero
         eyebrow="Knowledge & Advocacy"
         title="Our Publications"

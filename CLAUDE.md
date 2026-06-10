@@ -12,6 +12,7 @@ A modern React + Vite redevelopment of [paryavaranmitra.org.in](https://paryavar
 - **Tailwind CSS v4** (imported via `@import "tailwindcss"` in index.css, utility-first as fallback)
 - **Lucide React** for icons
 - **Google Fonts**: `Lora` (serif) + `DM Sans` (sans-serif)
+- **react-helmet-async** — per-page `<title>`, meta tags, Open Graph, canonical URLs, JSON-LD structured data
 
 ## Design System
 
@@ -65,6 +66,7 @@ src/
     ThrustTOC/          — Nested thrust areas table of contents with scrollspy/mobile index for restructured archival thrust content
     ContextBox/         — Contextual info box
     InfoButton/         — Floating info/help button
+    SEO/                — SEO.jsx (per-page Helmet tags + BreadcrumbList JSON-LD) + OrgSchema.jsx (global Organization/WebSite @graph)
     donate/             — Donation card, form, event donation sub-components
   pages/
     Home.jsx            — Hero → ImpactNumbers → WhyNow → StoryTeaser → ThrustAreasPreview (StoryTeaser links to /about#journey; ImpactNumbers moved up from bottom)
@@ -105,6 +107,17 @@ supabase/
 ```
 
 ## Key Patterns
+
+### SEO / GEO — implemented 2026-06-10
+All public pages use `react-helmet-async` for metadata:
+- `HelmetProvider` wraps `<App />` in `src/main.jsx`
+- `src/components/SEO/SEO.jsx` — reusable component; props: `title`, `description`, `ogImage` (default `/og-default.jpg`), `path`, `breadcrumbs` (optional `{name,url}[]`). Sets `<title>`, meta description, OG tags, Twitter card, canonical link, and optional BreadcrumbList JSON-LD.
+  - Title format: `"{title} – Paryavaran Mitra"` or default home title when no title prop given.
+  - Canonical base: `https://paryavaranmitra.org.in`
+- `src/components/SEO/OrgSchema.jsx` — global Organization + WebSite JSON-LD `@graph`; rendered once at top of `App.jsx` inside Router, outside Routes.
+- `public/robots.txt` — blocks `/admin/`, references sitemap.
+- `public/sitemap.xml` — 12 public URLs, lastmod 2026-06-01, monthly changefreq.
+- Default OG image must be placed at `/public/og-default.jpg` for social shares to work.
 
 ### PageHero
 All non-home pages use `<PageHero>` for their header area. Props:

@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import TeamCarousel from "../../components/TeamCarousel/TeamCarousel";
 import PersonModal from "../../components/PersonModal/PersonModal";
 import { supabase } from "../../lib/supabase";
+import SEO from "../../components/SEO/SEO";
 import "./Team.css";
 
 const directorData = [
@@ -225,6 +226,12 @@ export default function Team() {
 
   return (
     <main className="team-page">
+      <SEO
+        title="Our Team"
+        description="Meet the team behind Paryavaran Mitra — our leadership, coordinators, and long-standing field staff."
+        path="/about/team"
+        breadcrumbs={[{ name: "Home", url: "/" }, { name: "About", url: "/about" }, { name: "Our Team", url: "/about/team" }]}
+      />
       <div className="team-page__print-area">
         <h1>Paryavaran Mitra - Governance, Advisors & Team</h1>
       </div>

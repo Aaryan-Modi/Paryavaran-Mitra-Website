@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Send, CheckCircle } from 'lucide-react';
 import PageHero from '../components/PageHero/PageHero';
 import { submitApplication, useOpenings } from '../lib/useOpenings';
+import SEO from '../components/SEO/SEO';
 import './CareerPages.css';
 
 export default function FullTime() {
@@ -22,6 +23,12 @@ export default function FullTime() {
 
   return (
     <div className="career-subpage ft-theme">
+      <SEO
+        title="Full-Time Opportunities"
+        description="Full-time roles at Paryavaran Mitra — environmental researchers, programme officers, and field coordinators."
+        path="/contribute/full-time"
+        breadcrumbs={[{ name: "Home", url: "/" }, { name: "Contribute", url: "/contribute" }, { name: "Full-Time", url: "/contribute/full-time" }]}
+      />
       <PageHero
         eyebrow="Career Path"
         title="Full-Time Impact"

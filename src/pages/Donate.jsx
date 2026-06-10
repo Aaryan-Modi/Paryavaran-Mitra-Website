@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { Leaf, BookOpen, Droplets, ShieldCheck, X } from "lucide-react";
 import PageHero from "../components/PageHero/PageHero";
+import SEO from "../components/SEO/SEO";
 import "./Donate.css";
 
 const impactTiers = [
@@ -232,6 +233,12 @@ export default function Donate() {
 
   return (
     <main className="donate-page">
+      <SEO
+        title="Donate"
+        description="Support Paryavaran Mitra's environmental work in Gujarat. Your donation funds public hearings, education programmes, and legal advocacy."
+        path="/donate"
+        breadcrumbs={[{ name: "Home", url: "/" }, { name: "Donate", url: "/donate" }]}
+      />
       <PageHero
         eyebrow="Make a Difference"
         title="Support Environmental Justice"
