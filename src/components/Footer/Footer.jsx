@@ -1,12 +1,53 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { supabase } from "../../lib/supabase"
 import "./Footer.css"
+
+const DEFAULT_FOOTER = {
+  address:         "502, Raj Avenue, Bhaikakanagar, Thaltej, Ahmedabad - 380059, Gujarat, India",
+  email_primary:   "paryavaranmitra@yahoo.com",
+  email_secondary: "",
+  phone_primary:   "+91 97148 39280",
+  phone_secondary: "+91 94271 73787",
+  facebook_url:    "https://www.facebook.com/janvikas.paryavaranmitra",
+  instagram_url:   "https://www.instagram.com/paryavaran__mitra/",
+  youtube_url:     "https://www.youtube.com/channel/UCnioEwcmpxMU7DeywronzNA",
+  linkedin_url:    "https://www.linkedin.com/company/paryavaran-mitra/?viewAsMember=true",
+  human_quote:     "We're always open to classrooms, collaborations, and conversations.",
+  gujarati_quote:  "વણ જોઈતું ન સંગ્રહીએ",
+  gujarati_attr:   "— Mahatma Gandhi",
+  reg_number:      "E/20934/Ahmedabad",
+  pan:             "AACTP8594L",
+  g80_cert:        "80G(5)389/PM/2016-17/587",
+  cert_12aa:       "AACTP8594L/713/15-16/T-917/12AA",
+  guidestar_id:    "690",
+  copyright_year:  "2025",
+  brand_tagline:   "Gujarat-based environmental NGO working since 1997",
+}
 
 export default function Footer() {
   const [nlEmail, setNlEmail] = useState("")
   const [nlError, setNlError] = useState("")
   const [nlDone, setNlDone] = useState(false)
   const [nlLoading, setNlLoading] = useState(false)
+  const [content, setContent] = useState({})
+
+  useEffect(() => {
+    if (!supabase) return
+    supabase
+      .from("site_content")
+      .select("key,value")
+      .eq("section", "footer")
+      .then(({ data }) => {
+        if (!data) return
+        const map = {}
+        data.forEach((row) => { map[row.key] = row.value })
+        setContent(map)
+      })
+  }, [])
+
+  function fc(key) {
+    return content[key] || DEFAULT_FOOTER[key] || ""
+  }
 
   async function handleSubscribe(e) {
     e.preventDefault()
@@ -39,9 +80,7 @@ export default function Footer() {
         <div className="footer__top">
           <div className="footer__brand">
             <span className="footer__brand-name">Paryavaran Mitra</span>
-            <span className="footer__brand-tagline">
-              Gujarat-based environmental NGO working since 1997
-            </span>
+            <span className="footer__brand-tagline">{fc("brand_tagline")}</span>
             <div className="footer__credentials">
               <p>Founded 1997</p>
               <p>Observer organization to UNFCCC</p>
@@ -50,11 +89,11 @@ export default function Footer() {
           </div>
           <div className="footer__human-block">
             <p className="footer__human-line">
-              "We're always open to classrooms, collaborations, and conversations."
+              "{fc("human_quote")}"
             </p>
             <p className="footer__gujarati-quote">
-              વણ જોઈતું ન સંગ્રહીએ
-              <span className="footer__gujarati-attr">— Mahatma Gandhi</span>
+              {fc("gujarati_quote")}
+              <span className="footer__gujarati-attr">{fc("gujarati_attr")}</span>
             </p>
           </div>
         </div>
@@ -77,44 +116,61 @@ export default function Footer() {
 
           <div className="footer__col">
             <h4 className="footer__col-label">Contact Us</h4>
-            <address className="footer__address">
-              502, Raj Avenue, Bhaikakanagar,<br />
-              Thaltej, Ahmedabad - 380059<br />
-              Gujarat, India
-            </address>
+            <address className="footer__address">{fc("address")}</address>
             <div style={{ marginTop: "1rem" }}>
-              <p>
-                <a href="mailto:paryavaranmitra@yahoo.com" className="footer__link">
-                  paryavaranmitra@yahoo.com
-                </a>
-              </p>
-              <p>
-                <a href="tel:+919714839280" className="footer__link">
-                  +91 97148 39280
-                </a>
-              </p>
-              <p>
-                <a href="tel:+919427173787" className="footer__link">
-                  +91 94271 73787
-                </a>
-              </p>
+              {fc("email_primary") && (
+                <p>
+                  <a href={`mailto:${fc("email_primary")}`} className="footer__link">
+                    {fc("email_primary")}
+                  </a>
+                </p>
+              )}
+              {fc("email_secondary") && (
+                <p>
+                  <a href={`mailto:${fc("email_secondary")}`} className="footer__link">
+                    {fc("email_secondary")}
+                  </a>
+                </p>
+              )}
+              {fc("phone_primary") && (
+                <p>
+                  <a href={`tel:${fc("phone_primary").replace(/\s/g, "")}`} className="footer__link">
+                    {fc("phone_primary")}
+                  </a>
+                </p>
+              )}
+              {fc("phone_secondary") && (
+                <p>
+                  <a href={`tel:${fc("phone_secondary").replace(/\s/g, "")}`} className="footer__link">
+                    {fc("phone_secondary")}
+                  </a>
+                </p>
+              )}
             </div>
             <div className="footer__social-links" aria-label="Social links">
-              <a href="https://www.facebook.com/janvikas.paryavaranmitra" className="footer__link" target="_blank" rel="noreferrer">Facebook</a>
-              <a href="https://www.instagram.com/paryavaran__mitra/" className="footer__link" target="_blank" rel="noreferrer">Instagram</a>
-              <a href="https://www.youtube.com/channel/UCnioEwcmpxMU7DeywronzNA" className="footer__link" target="_blank" rel="noreferrer">YouTube</a>
-              <a href="https://www.linkedin.com/company/paryavaran-mitra/?viewAsMember=true" className="footer__link" target="_blank" rel="noreferrer">LinkedIn</a>
+              {fc("facebook_url") && (
+                <a href={fc("facebook_url")} className="footer__link" target="_blank" rel="noreferrer">Facebook</a>
+              )}
+              {fc("instagram_url") && (
+                <a href={fc("instagram_url")} className="footer__link" target="_blank" rel="noreferrer">Instagram</a>
+              )}
+              {fc("youtube_url") && (
+                <a href={fc("youtube_url")} className="footer__link" target="_blank" rel="noreferrer">YouTube</a>
+              )}
+              {fc("linkedin_url") && (
+                <a href={fc("linkedin_url")} className="footer__link" target="_blank" rel="noreferrer">LinkedIn</a>
+              )}
             </div>
           </div>
 
           <div className="footer__col">
             <h4 className="footer__col-label">Registration</h4>
             <p>Registered under the Societies Registration Act, 1860</p>
-            <p>Registration No.: E/20934/Ahmedabad</p>
-            <p>IT PAN: AACTP8594L</p>
-            <p>80G Certificate: 80G(5)389/PM/2016-17/587</p>
-            <p>12AA: AACTP8594L/713/15-16/T-917/12AA</p>
-            <p>GuideStar ID: 690</p>
+            {fc("reg_number") && <p>Registration No.: {fc("reg_number")}</p>}
+            {fc("pan") && <p>IT PAN: {fc("pan")}</p>}
+            {fc("g80_cert") && <p>80G Certificate: {fc("g80_cert")}</p>}
+            {fc("cert_12aa") && <p>12AA: {fc("cert_12aa")}</p>}
+            {fc("guidestar_id") && <p>GuideStar ID: {fc("guidestar_id")}</p>}
           </div>
 
           <div className="footer__col footer__col--newsletter">
@@ -149,7 +205,7 @@ export default function Footer() {
 
         <div className="footer__bottom">
           <p className="footer__copy">
-            Copyright 1997-2025 Paryavaran Mitra. All rights reserved.
+            Copyright 1997-{fc("copyright_year")} Paryavaran Mitra. All rights reserved.
           </p>
           <p className="footer__legal">
             Not-for-profit | Registered in India | 80G tax exemption available

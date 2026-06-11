@@ -98,6 +98,8 @@ src/
 supabase/
   migrations/
     001_initial_schema.sql  — All tables, RLS policies, seed data
+    002_newsletter_subscribe_fn.sql  — newsletter_subscribe() SECURITY DEFINER RPC
+    003_seed_footer_content.sql      — Seeds all 19 footer fields into site_content (MANUAL: run in SQL Editor)
   functions/
     send-otp/index.ts       — Generates + emails 6-digit OTP via Resend
     verify-otp/index.ts     — Verifies OTP, marks subscriber as verified
@@ -160,6 +162,12 @@ The panel tags every row as **"Inquiry"** (no `opening_id`) or **"Application"**
 - `AdminLayout` uses React Router `<Outlet>` — admin sub-pages are nested `<Route>` children in `App.jsx`
 - Shared admin CSS classes (table, buttons, badges, inputs) are in `src/admin/AdminLayout.css`
 - When adding a new Codex admin page: create the file, then add `<Route path="slug" element={<AdminPage />} />` inside the `/admin` route in `App.jsx`
+
+### Footer Dynamic Content — updated 2026-06-11
+`Footer.jsx` reads all contact/social/registration fields from Supabase `site_content` (section `"footer"`) on mount. A `DEFAULT_FOOTER` constant at the top of the file holds the live hardcoded values as fallback so the footer always renders. A helper `fc(key)` returns `content[key] || DEFAULT_FOOTER[key] || ""`. Social links and optional contact fields are only rendered when non-empty (`{fc("facebook_url") && <a ...>}`). Seed the 19 fields by running `supabase/migrations/003_seed_footer_content.sql` in the Supabase SQL Editor. Admin edits via `AdminContent.jsx` (Footer Information section) are reflected on next page load.
+
+**FOOTER_FIELDS keys** (AdminContent.jsx ↔ Footer.jsx contract):
+`address`, `email_primary`, `email_secondary`, `phone_primary`, `phone_secondary`, `facebook_url`, `instagram_url`, `youtube_url`, `linkedin_url`, `human_quote`, `gujarati_quote`, `gujarati_attr`, `reg_number`, `pan`, `g80_cert`, `cert_12aa`, `guidestar_id`, `copyright_year`, `brand_tagline`
 
 ### Newsletter Flow — updated 2026-05-20
 Footer calls `supabase.rpc("newsletter_subscribe", { p_email })` — a `SECURITY DEFINER` PostgreSQL function defined in `supabase/migrations/002_newsletter_subscribe_fn.sql`. **This migration must be run in the Supabase SQL Editor** (Dashboard → SQL Editor → paste and run the file). The function runs as the table owner (postgres role), bypassing the anon role's missing `INSERT` privilege on `newsletter_subscribers` — the root cause of "Could not save your email" errors. The function does `INSERT ... ON CONFLICT (email) DO NOTHING`, so re-subscribing is silent. Email is saved with `verified: false` and appears in AdminSubscribers immediately. Edge functions (`send-otp`, `verify-otp`) and Resend are no longer used but files are preserved.
