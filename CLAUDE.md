@@ -45,9 +45,11 @@ All design tokens live in `src/index.css` as CSS custom properties:
 src/
   lib/
     supabase.js         — Supabase client (gracefully no-ops if env not set)
+    useReveal.js        — Global GSAP ScrollTrigger reveal hook (mounted once in PublicLayout)
   data/
     projects.js         — Static seed data for 6 projects (swap to DB query when admin is connected)
   components/
+    Loader/             — Site entry loader: GSAP brand-reveal (Lora wordmark letter rise + rule draw + curtain lift); plays once per hard load via module flag; skipped under prefers-reduced-motion
     Hero/               — Home hero: horizontal marquee filmstrip + editorial text (stat cards removed 2026-05-19)
     PageHero/           — Shared page header for all non-home pages
     Timeline/           — GSAP horizontal story scroll — dark green bg, 460px cards, stagger animation (NOT used on home page; replaced by StoryTeaser in Home.jsx)
@@ -119,7 +121,8 @@ All public pages use `react-helmet-async` for metadata:
   - FAQPage JSON-LD: pass `faqItems={[{q, a}, ...]}` to emit a `FAQPage` schema block — highest-leverage GEO signal for AI search engines (ChatGPT, Perplexity, Google AI Overviews). Currently active on About (4 Q&As) and Donate (3 Q&As).
 - `src/components/SEO/OrgSchema.jsx` — global Organization + WebSite JSON-LD `@graph`; rendered once at top of `App.jsx` inside Router, outside Routes.
 - `public/robots.txt` — blocks `/admin/`, references sitemap.
-- `public/sitemap.xml` — 12 public URLs, lastmod 2026-06-01, monthly changefreq.
+- `public/sitemap.xml` — 13 public URLs (incl. /media added 2026-06-11), monthly changefreq.
+- Media.jsx received its missing `<SEO>` tag on 2026-06-11 (title "Media & Gallery", path `/media`, breadcrumbs).
 - Default OG image must be placed at `/public/og-default.jpg` for social shares to work.
 
 ### PageHero
@@ -162,6 +165,18 @@ The panel tags every row as **"Inquiry"** (no `opening_id`) or **"Application"**
 - `AdminLayout` uses React Router `<Outlet>` — admin sub-pages are nested `<Route>` children in `App.jsx`
 - Shared admin CSS classes (table, buttons, badges, inputs) are in `src/admin/AdminLayout.css`
 - When adding a new Codex admin page: create the file, then add `<Route path="slug" element={<AdminPage />} />` inside the `/admin` route in `App.jsx`
+
+### Motion System — added 2026-06-11
+Site-wide animation layer; all additive, no structural/data changes:
+- **Loader** (`src/components/Loader/`) — full-screen `--green-deep` brand reveal on hard page load only (module-level `hasPlayed` flag, not sessionStorage). Rendered inside `PublicLayout`; admin never sees it.
+- **useReveal** (`src/lib/useReveal.js`) — mounted once in `PublicLayout`. On every route change it: (1) fades up every `section` except `.hero`, `.page-hero`, and `[data-no-reveal]`; (2) stagger-reveals children of any `[data-reveal-children]` container. Uses `once: true` triggers, `gsap.context` revert on route change, and **`clearProps: "transform,opacity"`** — required because a lingering inline transform on a section creates a containing block that breaks `position: fixed` modals (Donate QR, Contribute roles, PDF viewer).
+- **`data-reveal-children`** currently on: story-teaser chapters (Home), WhyNow pillars, ThrustAreasPreview list, Projects grid, Donate impact tiers. DB-loaded grids that mount after fetch simply appear without stagger — acceptable, never hidden.
+- **Page transitions** — `.page-transition` wrapper div in `PublicLayout` (CSS `pageEnter` keyframe; replays naturally since PublicLayout remounts per route). No exit animations.
+- **PageHero entrance** — CSS-only staggered rise (eyebrow → title → subtitle → body) in `PageHero.css`.
+- **Hero (home) entrance** — `.hero__content > *` staggered `rise` keyframes in `index.css`.
+- **Micro-interactions** in `index.css`: brand `::selection`, slim green scrollbar, `:focus-visible` ring, button press scale scoped to `main`.
+- **Reduced motion**: global `@media (prefers-reduced-motion: reduce)` kill switch in `index.css`; Loader and useReveal also check it in JS.
+- **three.js intentionally NOT added** — bundle is already 821KB; three.js would add ~600KB and hurt LCP/SEO. GSAP covers all motion needs.
 
 ### Footer Dynamic Content — updated 2026-06-11
 `Footer.jsx` reads all contact/social/registration fields from Supabase `site_content` (section `"footer"`) on mount. A `DEFAULT_FOOTER` constant at the top of the file holds the live hardcoded values as fallback so the footer always renders. A helper `fc(key)` returns `content[key] || DEFAULT_FOOTER[key] || ""`. Social links and optional contact fields are only rendered when non-empty (`{fc("facebook_url") && <a ...>}`). Seed the 19 fields by running `supabase/migrations/003_seed_footer_content.sql` in the Supabase SQL Editor. Admin edits via `AdminContent.jsx` (Footer Information section) are reflected on next page load.

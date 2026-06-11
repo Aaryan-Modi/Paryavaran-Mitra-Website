@@ -1,0 +1,65 @@
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--green-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* fade in → hold → slide up — total matches the 2 000 ms setTimeout */
+  animation:
+    loader-in  0.55s ease               forwards,
+    loader-out 0.55s cubic-bezier(0.76, 0, 0.24, 1) 1.45s forwards;
+}
+
+@keyframes loader-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes loader-out {
+  from { opacity: 1; transform: none; }
+  to   { opacity: 0; transform: translateY(-105%); }
+}
+
+/* Content block: slight rise-in after 0.2 s */
+.loader__inner {
+  text-align: center;
+  padding: 0 var(--container-padding);
+  /* backwards: only invisible during the delay, visible once animation starts */
+  animation: loader-content-in 0.65s ease 0.2s backwards;
+}
+
+@keyframes loader-content-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.loader__eyebrow {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--green-soft);
+  margin-bottom: 1rem;
+}
+
+.loader__word {
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 5vw, 3.2rem);
+  font-weight: 600;
+  color: var(--off-white);
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.loader__rule {
+  width: min(260px, 50vw);
+  height: 1px;
+  background: var(--green-soft);
+  opacity: 0.45;
+  margin: 1.2rem auto 0;
+}

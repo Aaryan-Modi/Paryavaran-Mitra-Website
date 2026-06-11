@@ -78,6 +78,33 @@
   margin-top: 2rem;
 }
 
+/* Staggered entrance choreography */
+/* Staggered entrance — uses animation-fill-mode: backwards so elements are
+   invisible only during their individual delay, not before the parent mounts */
+@keyframes pageHeroRise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.page-hero__eyebrow {
+  animation: pageHeroRise 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.page-hero__title {
+  animation: pageHeroRise 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.1s backwards;
+}
+.page-hero__subtitle {
+  animation: pageHeroRise 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.22s backwards;
+}
+.page-hero__body {
+  animation: pageHeroRise 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.34s backwards;
+}
+
 @media (max-width: 768px) {
   .page-hero {
     min-height: 280px;

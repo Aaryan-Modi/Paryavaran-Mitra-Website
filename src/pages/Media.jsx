@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import PageHero from "../components/PageHero/PageHero";
+import SEO from "../components/SEO/SEO";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import "./Media.css";
 
@@ -140,6 +141,12 @@ export default function Media() {
 
   return (
     <main className="media-page">
+      <SEO
+        title="Media & Gallery"
+        description="Photographs and media from Paryavaran Mitra's field archive — public hearings, education programmes, and community events across Gujarat since 1997."
+        path="/media"
+        breadcrumbs={[{ name: "Home", url: "/" }, { name: "Media", url: "/media" }]}
+      />
       <PageHero
         eyebrow="Archive"
         title="Media & Gallery"

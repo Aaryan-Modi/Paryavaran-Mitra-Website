@@ -276,7 +276,7 @@ export default function Donate() {
             </p>
           </div>
 
-          <div className="impact-cards-grid">
+          <div className="impact-cards-grid" data-reveal-children>
             {impactTiers.map((tier) => (
               <button
                 key={tier.amount}

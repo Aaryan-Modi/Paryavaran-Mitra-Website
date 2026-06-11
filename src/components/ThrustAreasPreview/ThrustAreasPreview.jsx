@@ -34,7 +34,7 @@ export default function ThrustAreasPreview() {
       <div className="thrust-preview__inner">
         <span className="thrust-preview__eyebrow">What we do</span>
         <h2 className="thrust-preview__title">Our Thrust Areas</h2>
-        <ol className="thrust-preview__list">
+        <ol className="thrust-preview__list" data-reveal-children>
           {thrustAreas.map((area, i) => (
             <li key={i} className="thrust-preview__item">
               <Link to={area.href} className="thrust-preview__link">

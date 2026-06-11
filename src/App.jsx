@@ -1,5 +1,7 @@
 import { Routes, Route } from "react-router-dom";
 import OrgSchema from "./components/SEO/OrgSchema";
+import Loader from "./components/Loader/Loader";
+import useReveal from "./lib/useReveal";
 import Navbar from "./components/Navbar/Navbar";
 import FullTime from './pages/FullTime';
 import PartTime from './pages/PartTime';
@@ -32,10 +34,12 @@ import AdminContent from "./admin/pages/AdminContent";
 import AdminProjects from "./admin/pages/AdminProjects";
 
 function PublicLayout({ children }) {
+  useReveal();
   return (
     <>
+      <Loader />
       <Navbar />
-      {children}
+      <div className="page-transition">{children}</div>
       <Footer />
       <InfoButton />
     </>
