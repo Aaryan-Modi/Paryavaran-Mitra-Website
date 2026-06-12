@@ -15,7 +15,6 @@ const NAV = [
   { to: "/admin/applications", label: "Applications", Icon: ClipboardList },
   { to: "/admin/payments", label: "Donations", Icon: HandCoins },
   { to: "/admin/content", label: "Site Content", Icon: PenLine },
-  { to: "/admin/subscribers", label: "Subscribers", Icon: Users },
 ]
 
 export default function AdminLayout() {

@@ -27,7 +27,7 @@ const DEFAULT_FOOTER = {
 export default function Footer() {
   const [nlEmail, setNlEmail] = useState("")
   const [nlError, setNlError] = useState("")
-  const [nlDone, setNlDone] = useState(false)
+  const [nlStep, setNlStep] = useState("email") // "email" | "pending"
   const [nlLoading, setNlLoading] = useState(false)
   const [content, setContent] = useState({})
 
@@ -60,17 +60,29 @@ export default function Footer() {
 
     const trimmedEmail = nlEmail.trim().toLowerCase()
 
-    const { data, error } = await supabase.rpc("newsletter_subscribe", {
-      p_email: trimmedEmail,
-    })
+    try {
+      const res = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/subscribe-newsletter`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": import.meta.env.VITE_SUPABASE_ANON_KEY,
+          "Authorization": `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`
+        },
+        body: JSON.stringify({ email: trimmedEmail })
+      })
 
-    setNlLoading(false)
+      const result = await res.json()
+      setNlLoading(false)
 
-    if (error || data?.error) {
-      console.error("Newsletter subscribe error:", error || data?.error)
-      setNlError("Could not save your email. Please try again.")
-    } else {
-      setNlDone(true)
+      if (!res.ok || result.error) {
+        console.error("Newsletter subscribe error:", result.error)
+        setNlError(result.error || "Could not subscribe email. Please try again.")
+      } else {
+        setNlStep("pending")
+      }
+    } catch (err) {
+      setNlLoading(false)
+      setNlError("Network error. Please try again.")
     }
   }
 
@@ -176,9 +188,9 @@ export default function Footer() {
           <div className="footer__col footer__col--newsletter">
             <h4 className="footer__col-label">Newsletter</h4>
 
-            {nlDone ? (
+            {nlStep === "pending" ? (
               <p className="footer__nl-success">
-                You're subscribed. Thank you for joining the movement.
+                Please check your inbox to confirm your subscription!
               </p>
             ) : (
               <>

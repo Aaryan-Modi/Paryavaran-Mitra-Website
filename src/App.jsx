@@ -19,6 +19,7 @@ import Publications from "./pages/Publications";
 import Donate from "./pages/Donate";
 import Projects from "./pages/Projects";
 import Media from "./pages/Media";
+import NewsletterConfirmed from "./pages/NewsletterConfirmed";
 
 import AdminLogin from "./admin/AdminLogin";
 import AdminUpdatePassword from "./admin/AdminUpdatePassword";
@@ -29,7 +30,7 @@ import AdminPublications from "./admin/pages/AdminPublications";
 import AdminOpenings from "./admin/pages/AdminOpenings";
 import AdminApplications from "./admin/pages/AdminApplications";
 import AdminPayments from "./admin/pages/AdminPayments";
-import AdminSubscribers from "./admin/pages/AdminSubscribers";
+
 import AdminContent from "./admin/pages/AdminContent";
 import AdminProjects from "./admin/pages/AdminProjects";
 
@@ -64,6 +65,7 @@ export default function App() {
         <Route path="/contribute/internships" element={<PublicLayout><Internship /></PublicLayout>} />
         <Route path="/publications" element={<PublicLayout><Publications /></PublicLayout>} />
         <Route path="/media" element={<PublicLayout><Media /></PublicLayout>} />
+        <Route path="/newsletter-confirmed" element={<PublicLayout><NewsletterConfirmed /></PublicLayout>} />
         <Route path="/donate" element={<PublicLayout><Donate /></PublicLayout>} />
         <Route path="/projects" element={<PublicLayout><Projects /></PublicLayout>} />
 
@@ -83,7 +85,7 @@ export default function App() {
           <Route path="openings" element={<AdminOpenings />} />
           <Route path="applications" element={<AdminApplications />} />
           <Route path="payments" element={<AdminPayments />} />
-          <Route path="subscribers" element={<AdminSubscribers />} />
+
           <Route path="content" element={<AdminContent />} />
           <Route path="projects" element={<AdminProjects />} />
         </Route>
