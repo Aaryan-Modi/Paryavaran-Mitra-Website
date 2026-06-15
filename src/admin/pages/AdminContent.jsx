@@ -2,11 +2,25 @@ import { useEffect, useState } from "react"
 import { supabase } from "../../lib/supabase"
 
 const FOOTER_FIELDS = [
-  { key: "address", label: "Address", type: "textarea" },
-  { key: "email", label: "Email" },
-  { key: "phone", label: "Phone" },
-  { key: "registration_number", label: "Registration Number" },
-  { key: "ngo_quote", label: "NGO Quote", type: "textarea" },
+  { key: "address",         label: "Office Address",             type: "textarea" },
+  { key: "email_primary",   label: "Primary Email" },
+  { key: "email_secondary", label: "Secondary Email" },
+  { key: "phone_primary",   label: "Primary Phone" },
+  { key: "phone_secondary", label: "Secondary Phone" },
+  { key: "facebook_url",    label: "Facebook URL" },
+  { key: "instagram_url",   label: "Instagram URL" },
+  { key: "youtube_url",     label: "YouTube URL" },
+  { key: "linkedin_url",    label: "LinkedIn URL" },
+  { key: "human_quote",     label: "Footer Quote (English)",     type: "textarea" },
+  { key: "gujarati_quote",  label: "Footer Quote (Gujarati)",    type: "textarea" },
+  { key: "gujarati_attr",   label: "Gujarati Quote Attribution" },
+  { key: "reg_number",      label: "Registration No." },
+  { key: "pan",             label: "IT PAN" },
+  { key: "g80_cert",        label: "80G Certificate No." },
+  { key: "cert_12aa",       label: "12AA Certificate No." },
+  { key: "guidestar_id",    label: "GuideStar ID" },
+  { key: "copyright_year",  label: "Copyright Year (e.g. 2025)" },
+  { key: "brand_tagline",   label: "Footer Brand Tagline" },
 ]
 
 const ABOUT_FIELDS = [

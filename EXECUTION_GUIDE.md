@@ -797,7 +797,7 @@ Same pattern for instagram, youtube, linkedin.
 
 Do NOT change: the newsletter subscription form logic, the Staff Login link, any CSS classes.
 ```
-
+```
 ---
 
 **Manual checks after Prompt 4:**
@@ -885,7 +885,7 @@ Add to Footer.css:
 ```
 
 ---
-
+```
 **Manual checks after Prompt 5:**
 - [ ] Enter email in footer → Subscribe → inbox receives OTP email
 - [ ] Enter correct 6-digit code → success message appears

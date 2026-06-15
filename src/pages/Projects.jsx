@@ -161,7 +161,7 @@ export default function Projects() {
 
           {/* Grid */}
           {visible.length > 0 && (
-            <div className="proj-grid">
+            <div className="proj-grid" data-reveal-children>
               {visible.map((project) => (
                 <button
                   key={project.id}

@@ -27,7 +27,7 @@ export default function WhyNow() {
             "Education is not merely a response to environmental crisis.
             It is the foundation that prevents it."
           </blockquote>
-          <div className="whynow__pillars">
+          <div className="whynow__pillars" data-reveal-children>
             <div className="whynow__pillar">
               <span className="whynow__pillar-num">01</span>
               <div>

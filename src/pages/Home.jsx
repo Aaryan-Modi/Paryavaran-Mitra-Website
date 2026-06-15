@@ -44,7 +44,7 @@ export default function Home() {
             </Link>
           </div>
 
-          <div className="story-teaser__chapters">
+          <div className="story-teaser__chapters" data-reveal-children>
             {storyChapters.map((ch) => (
               <div className="story-teaser__chapter" key={ch.num}>
                 <span className="story-teaser__chapter-num">{ch.num}</span>
