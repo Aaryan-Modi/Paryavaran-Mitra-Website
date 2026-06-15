@@ -108,7 +108,7 @@ export default function Donate() {
       }
 
       const orderResponse = await fetch(
-        `${supabaseUrl}/functions/v1/create-razorpay-order`,
+  "http://localhost:5000/create-order",
         {
           method: "POST",
           headers: {
@@ -158,7 +158,7 @@ export default function Donate() {
     setFormMessage("Verifying payment...");
 
     const verifyResponse = await fetch(
-      `${supabaseUrl}/functions/v1/verify-razorpay-payment`,
+      "http://localhost:5000/verify-payment",
       {
         method: "POST",
         headers: {
@@ -167,7 +167,7 @@ export default function Donate() {
         body: JSON.stringify(response),
       }
     );
-
+console.log(import.meta.env.VITE_RAZORPAY_KEY_ID);
     const verifyData =
       await verifyResponse.json();
 
@@ -219,7 +219,10 @@ export default function Donate() {
           },
         },
       };
-
+      console.log("KEY", options.key);
+      console.log("ORDER_ID", options.order_id);
+      console.log("AMOUNT", options.amount);
+      console.log("FULL OPTIONS", options);
       const razor = new window.Razorpay(options);
 
       razor.open();

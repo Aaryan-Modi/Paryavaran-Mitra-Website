@@ -15,6 +15,7 @@ const supabase = createClient(
   process.env.SUPABASE_SERVICE_ROLE_KEY
 );
 
+console.log("MY SERVER FILE IS LOADED");
 const app = express();
 
 app.use(cors());
@@ -24,12 +25,14 @@ const razorpay = new Razorpay({
   key_id: process.env.RAZORPAY_KEY_ID,
   key_secret: process.env.RAZORPAY_KEY_SECRET,
 });
-
+console.log(
+  "BACKEND KEY:",
+  process.env.RAZORPAY_KEY_ID
+);
 
 // =====================================
 // CREATE ORDER API
 // =====================================
-
 app.post("/create-order", async (req, res) => {
 
   console.log("CREATE ORDER API CALLED");
@@ -308,6 +311,10 @@ app.post("/verify-payment", async (req, res) => {
 // =====================================
 // START SERVER
 // =====================================
+
+app.get("/", (req, res) => {
+  res.send("Server Working");
+});
 
 app.listen(5000, () => {
 
