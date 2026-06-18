@@ -2,30 +2,31 @@ import { useState, useEffect, useCallback } from "react";
 import PageHero from "../components/PageHero/PageHero";
 import SEO from "../components/SEO/SEO";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { supabase } from "../lib/supabase";
 import "./Media.css";
 
-const galleryItems = [
-  { src: "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/01.jpg", label: "Field documentation" },
-  { src: "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/02.jpg", label: "Community engagement" },
-  { src: "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/03-610x380-1.jpg", label: "Programme archive" },
-  { src: "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/04-610x380-1.jpg", label: "Environmental awareness" },
-  { src: "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/05.jpg", label: "Public work" },
-  { src: "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/06.jpg", label: "Training and meetings" },
-  { src: "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/07-610x380-1.jpg", label: "Community programme" },
-  { src: "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/08-610x380-1.jpg", label: "Environmental event" },
-  { src: "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/09-610x380-1.jpg", label: "Campaign archive" },
-  { src: "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/10-610x380-1.jpg", label: "Field archive" },
-  { src: "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/11-610x380-1.jpg", label: "Awareness archive" },
-  { src: "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/12-610x380-1.jpg", label: "Meeting archive" },
+const fallbackGalleryItems = [
+  { src: "/gallery/01-gallery.jpg", label: "Field documentation" },
+  { src: "/gallery/02-gallery.jpg", label: "Community engagement" },
+  { src: "/gallery/03-gallery.jpg", label: "Programme archive" },
+  { src: "/gallery/04-gallery.jpg", label: "Environmental awareness" },
+  { src: "/gallery/05-gallery.jpg", label: "Public work" },
+  { src: "/gallery/06-gallery.jpg", label: "Training and meetings" },
+  { src: "/gallery/07-gallery.jpg", label: "Community programme" },
+  { src: "/gallery/08-gallery.jpg", label: "Environmental event" },
+  { src: "/gallery/09-gallery.jpg", label: "Campaign archive" },
+  { src: "/gallery/10-gallery.jpg", label: "Field archive" },
+  { src: "/gallery/11-gallery.jpg", label: "Awareness archive" },
+  { src: "/gallery/12-gallery.jpg", label: "Meeting archive" },
 ];
 
 /* ---- Card-stack viewer ---- */
-function ImageViewer({ startIndex, onClose }) {
-  // stackOrder[0] is the top-visible card index into galleryItems
+function ImageViewer({ items, startIndex, onClose }) {
+  // stackOrder[0] is the top-visible card index into items
   const [stackOrder, setStackOrder] = useState(() => {
     const order = [];
-    for (let i = 0; i < galleryItems.length; i++) {
-      order.push((startIndex + i) % galleryItems.length);
+    for (let i = 0; i < items.length; i++) {
+      order.push((startIndex + i) % items.length);
     }
     return order;
   });
@@ -76,7 +77,7 @@ function ImageViewer({ startIndex, onClose }) {
     return () => { document.body.style.overflow = ""; };
   }, []);
 
-  const visibleCount = Math.min(4, galleryItems.length);
+  const visibleCount = Math.min(4, items.length);
 
   return (
     <div className="img-viewer" role="dialog" aria-modal="true" aria-label="Image viewer">
@@ -91,7 +92,7 @@ function ImageViewer({ startIndex, onClose }) {
         {stackOrder.slice(0, visibleCount).reverse().map((itemIndex, displayPos) => {
           const isTop = displayPos === visibleCount - 1;
           const depth = visibleCount - 1 - displayPos; // 0 = top card
-          const item = galleryItems[itemIndex];
+          const item = items[itemIndex];
 
           return (
             <div
@@ -107,7 +108,7 @@ function ImageViewer({ startIndex, onClose }) {
                 <div className="img-viewer__card-label">
                   <span>{item.label}</span>
                   <span className="img-viewer__card-counter">
-                    {stackOrder.indexOf(itemIndex) + 1} / {galleryItems.length}
+                    {stackOrder.indexOf(itemIndex) + 1} / {items.length}
                   </span>
                 </div>
               )}
@@ -121,7 +122,7 @@ function ImageViewer({ startIndex, onClose }) {
           <ChevronLeft size={22} />
         </button>
         <div className="img-viewer__dots">
-          {galleryItems.map((_, i) => (
+          {items.map((_, i) => (
             <span
               key={i}
               className={`img-viewer__dot ${stackOrder[0] === i ? "img-viewer__dot--active" : ""}`}
@@ -138,6 +139,28 @@ function ImageViewer({ startIndex, onClose }) {
 
 export default function Media() {
   const [viewerIndex, setViewerIndex] = useState(null);
+  const [galleryItems, setGalleryItems] = useState([]);
+
+  useEffect(() => {
+    async function fetchGallery() {
+      if (!supabase) {
+        setGalleryItems(fallbackGalleryItems);
+        return;
+      }
+      const { data, error } = await supabase
+        .from("media_items")
+        .select("src, label")
+        .order("sort_order", { ascending: true })
+        .order("created_at", { ascending: false });
+
+      if (!error && data && data.length > 0) {
+        setGalleryItems(data);
+      } else {
+        setGalleryItems(fallbackGalleryItems);
+      }
+    }
+    fetchGallery();
+  }, []);
 
   return (
     <main className="media-page">
@@ -151,24 +174,28 @@ export default function Media() {
         eyebrow="Archive"
         title="Media & Gallery"
         subtitle="Photographs and media assets migrated from Paryavaran Mitra's original public archive."
-        bgImage="https://paryavaranmitra.org.in/wp-content/uploads/2024/07/01.jpg"
+        bgImage={galleryItems[0]?.src || "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/01.jpg"}
       />
 
       <section className="media-gallery-section">
         <div className="media-container">
-          <div className="media-gallery">
-            {galleryItems.map((item, index) => (
-              <button
-                key={item.src}
-                className="media-gallery__item"
-                onClick={() => setViewerIndex(index)}
-                aria-label={`View ${item.label}`}
-              >
-                <img src={item.src} alt={item.label} loading="lazy" />
-                <span>{item.label}</span>
-              </button>
-            ))}
-          </div>
+          {galleryItems.length > 0 ? (
+            <div className="media-gallery">
+              {galleryItems.map((item, index) => (
+                <button
+                  key={item.src + index}
+                  className="media-gallery__item"
+                  onClick={() => setViewerIndex(index)}
+                  aria-label={`View ${item.label}`}
+                >
+                  <img src={item.src} alt={item.label} loading="lazy" />
+                  <span>{item.label}</span>
+                </button>
+              ))}
+            </div>
+          ) : (
+            <p>Loading gallery...</p>
+          )}
 
           <div className="media-video-card">
             <div>
@@ -189,8 +216,9 @@ export default function Media() {
         </div>
       </section>
 
-      {viewerIndex !== null && (
+      {viewerIndex !== null && galleryItems.length > 0 && (
         <ImageViewer
+          items={galleryItems}
           startIndex={viewerIndex}
           onClose={() => setViewerIndex(null)}
         />

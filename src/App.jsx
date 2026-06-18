@@ -33,6 +33,7 @@ import AdminPayments from "./admin/pages/AdminPayments";
 
 import AdminContent from "./admin/pages/AdminContent";
 import AdminProjects from "./admin/pages/AdminProjects";
+import AdminMedia from "./admin/pages/AdminMedia";
 
 function PublicLayout({ children }) {
   useReveal();
@@ -88,6 +89,7 @@ export default function App() {
 
           <Route path="content" element={<AdminContent />} />
           <Route path="projects" element={<AdminProjects />} />
+          <Route path="media" element={<AdminMedia />} />
         </Route>
       </Routes>
     </>
