@@ -197,7 +197,7 @@ export default function Media() {
             <p>Loading gallery...</p>
           )}
 
-          <div className="media-video-card">
+          {/* <div className="media-video-card">
             <div>
               <span>Archived video</span>
               <h2>Media Video</h2>
@@ -212,7 +212,7 @@ export default function Media() {
             >
               Open video
             </a>
-          </div>
+          </div> */}
         </div>
       </section>
 
