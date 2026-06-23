@@ -20,7 +20,7 @@ import Donate from "./pages/Donate";
 import Projects from "./pages/Projects";
 import Media from "./pages/Media";
 import NewsletterConfirmed from "./pages/NewsletterConfirmed";
-
+import NotFound from "./pages/NotFound";
 import AdminLogin from "./admin/AdminLogin";
 import AdminUpdatePassword from "./admin/AdminUpdatePassword";
 import AdminGuard from "./admin/AdminGuard";
@@ -30,7 +30,9 @@ import AdminPublications from "./admin/pages/AdminPublications";
 import AdminOpenings from "./admin/pages/AdminOpenings";
 import AdminApplications from "./admin/pages/AdminApplications";
 import AdminPayments from "./admin/pages/AdminPayments";
-
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+import TermsAndConditions from "./pages/TermsAndConditions";
+import RefundPolicy from "./pages/RefundPolicy";
 import AdminContent from "./admin/pages/AdminContent";
 import AdminProjects from "./admin/pages/AdminProjects";
 
@@ -53,6 +55,9 @@ export default function App() {
       <OrgSchema />
       <ScrollToTop />
       <Routes>
+        <Route path="/privacy-policy" element={<PublicLayout><PrivacyPolicy /></PublicLayout>} />
+          <Route path="/terms-and-conditions" element={<PublicLayout><TermsAndConditions /></PublicLayout>} />
+          <Route path="/refund-policy" element={<PublicLayout><RefundPolicy /></PublicLayout>} />
         {/* Public site */}
         <Route path="/" element={<PublicLayout><Home /></PublicLayout>} />
         <Route path="/about" element={<PublicLayout><About /></PublicLayout>} />
@@ -85,9 +90,10 @@ export default function App() {
           <Route path="openings" element={<AdminOpenings />} />
           <Route path="applications" element={<AdminApplications />} />
           <Route path="payments" element={<AdminPayments />} />
-
+          
           <Route path="content" element={<AdminContent />} />
           <Route path="projects" element={<AdminProjects />} />
+          <Route path="*" element={<PublicLayout> <NotFound /> </PublicLayout>} />
         </Route>
       </Routes>
     </>

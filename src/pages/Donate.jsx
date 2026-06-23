@@ -27,6 +27,20 @@ const impactTiers = [
 ];
 
 export default function Donate() {
+  const loadRazorpay = () => {
+  return new Promise((resolve) => {
+    const script = document.createElement("script");
+
+    script.src =
+      "https://checkout.razorpay.com/v1/checkout.js";
+
+    script.onload = () => resolve(true);
+
+    script.onerror = () => resolve(false);
+
+    document.body.appendChild(script);
+  });
+};
   const location = useLocation();
 
   const [selectedAmount, setSelectedAmount] = useState(null);
@@ -223,6 +237,14 @@ console.log(import.meta.env.VITE_RAZORPAY_KEY_ID);
       console.log("ORDER_ID", options.order_id);
       console.log("AMOUNT", options.amount);
       console.log("FULL OPTIONS", options);
+      const loaded = await loadRazorpay();
+
+if (!loaded) {
+  setFormMessage(
+    "Failed to load payment gateway."
+  );
+  return;
+}
       const razor = new window.Razorpay(options);
 
       razor.open();

@@ -1,88 +1,98 @@
-import { useEffect, useState } from "react"
-import { supabase } from "../../lib/supabase"
-import "./Footer.css"
+import { useEffect, useState } from "react";
+import { supabase } from "../../lib/supabase";
+import "./Footer.css";
 
 const DEFAULT_FOOTER = {
-  address:         "502, Raj Avenue, Bhaikakanagar, Thaltej, Ahmedabad - 380059, Gujarat, India",
-  email_primary:   "paryavaranmitra@yahoo.com",
+  address:
+    "502, Raj Avenue, Bhaikakanagar, Thaltej, Ahmedabad - 380059, Gujarat, India",
+  email_primary: "paryavaranmitra@yahoo.com",
   email_secondary: "",
-  phone_primary:   "+91 97148 39280",
+  phone_primary: "+91 97148 39280",
   phone_secondary: "+91 94271 73787",
-  facebook_url:    "https://www.facebook.com/janvikas.paryavaranmitra",
-  instagram_url:   "https://www.instagram.com/paryavaran__mitra/",
-  youtube_url:     "https://www.youtube.com/channel/UCnioEwcmpxMU7DeywronzNA",
-  linkedin_url:    "https://www.linkedin.com/company/paryavaran-mitra/?viewAsMember=true",
-  human_quote:     "We're always open to classrooms, collaborations, and conversations.",
-  gujarati_quote:  "વણ જોઈતું ન સંગ્રહીએ",
-  gujarati_attr:   "— Mahatma Gandhi",
-  reg_number:      "E/20934/Ahmedabad",
-  pan:             "AACTP8594L",
-  g80_cert:        "80G(5)389/PM/2016-17/587",
-  cert_12aa:       "AACTP8594L/713/15-16/T-917/12AA",
-  guidestar_id:    "690",
-  copyright_year:  "2025",
-  brand_tagline:   "Gujarat-based environmental NGO working since 1997",
-}
+  facebook_url: "https://www.facebook.com/janvikas.paryavaranmitra",
+  instagram_url: "https://www.instagram.com/paryavaran__mitra/",
+  youtube_url: "https://www.youtube.com/channel/UCnioEwcmpxMU7DeywronzNA",
+  linkedin_url:
+    "https://www.linkedin.com/company/paryavaran-mitra/?viewAsMember=true",
+  human_quote:
+    "We're always open to classrooms, collaborations, and conversations.",
+  gujarati_quote: "વણ જોઈતું ન સંગ્રહીએ",
+  gujarati_attr: "— Mahatma Gandhi",
+  reg_number: "E/20934/Ahmedabad",
+  pan: "AACTP8594L",
+  g80_cert: "80G(5)389/PM/2016-17/587",
+  cert_12aa: "AACTP8594L/713/15-16/T-917/12AA",
+  guidestar_id: "690",
+  copyright_year: "2025",
+  brand_tagline: "Gujarat-based environmental NGO working since 1997",
+};
 
 export default function Footer() {
-  const [nlEmail, setNlEmail] = useState("")
-  const [nlError, setNlError] = useState("")
-  const [nlStep, setNlStep] = useState("email") // "email" | "pending"
-  const [nlLoading, setNlLoading] = useState(false)
-  const [content, setContent] = useState({})
+  const [nlEmail, setNlEmail] = useState("");
+  const [nlError, setNlError] = useState("");
+  const [nlStep, setNlStep] = useState("email"); // "email" | "pending"
+  const [nlLoading, setNlLoading] = useState(false);
+  const [content, setContent] = useState({});
 
   useEffect(() => {
-    if (!supabase) return
+    if (!supabase) return;
     supabase
       .from("site_content")
       .select("key,value")
       .eq("section", "footer")
       .then(({ data }) => {
-        if (!data) return
-        const map = {}
-        data.forEach((row) => { map[row.key] = row.value })
-        setContent(map)
-      })
-  }, [])
+        if (!data) return;
+        const map = {};
+        data.forEach((row) => {
+          map[row.key] = row.value;
+        });
+        setContent(map);
+      });
+  }, []);
 
   function fc(key) {
-    return content[key] || DEFAULT_FOOTER[key] || ""
+    return content[key] || DEFAULT_FOOTER[key] || "";
   }
 
   async function handleSubscribe(e) {
-    e.preventDefault()
+    e.preventDefault();
     if (!supabase) {
-      setNlError("Newsletter not configured yet.")
-      return
+      setNlError("Newsletter not configured yet.");
+      return;
     }
-    setNlError("")
-    setNlLoading(true)
+    setNlError("");
+    setNlLoading(true);
 
-    const trimmedEmail = nlEmail.trim().toLowerCase()
+    const trimmedEmail = nlEmail.trim().toLowerCase();
 
     try {
-      const res = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/subscribe-newsletter`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "apikey": import.meta.env.VITE_SUPABASE_ANON_KEY,
-          "Authorization": `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`
+      const res = await fetch(
+        `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/subscribe-newsletter`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            apikey: import.meta.env.VITE_SUPABASE_ANON_KEY,
+            Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`,
+          },
+          body: JSON.stringify({ email: trimmedEmail }),
         },
-        body: JSON.stringify({ email: trimmedEmail })
-      })
+      );
 
-      const result = await res.json()
-      setNlLoading(false)
+      const result = await res.json();
+      setNlLoading(false);
 
       if (!res.ok || result.error) {
-        console.error("Newsletter subscribe error:", result.error)
-        setNlError(result.error || "Could not subscribe email. Please try again.")
+        console.error("Newsletter subscribe error:", result.error);
+        setNlError(
+          result.error || "Could not subscribe email. Please try again.",
+        );
       } else {
-        setNlStep("pending")
+        setNlStep("pending");
       }
     } catch (err) {
-      setNlLoading(false)
-      setNlError("Network error. Please try again.")
+      setNlLoading(false);
+      setNlError("Network error. Please try again.");
     }
   }
 
@@ -100,12 +110,12 @@ export default function Footer() {
             </div>
           </div>
           <div className="footer__human-block">
-            <p className="footer__human-line">
-              "{fc("human_quote")}"
-            </p>
+            <p className="footer__human-line">"{fc("human_quote")}"</p>
             <p className="footer__gujarati-quote">
               {fc("gujarati_quote")}
-              <span className="footer__gujarati-attr">{fc("gujarati_attr")}</span>
+              <span className="footer__gujarati-attr">
+                {fc("gujarati_attr")}
+              </span>
             </p>
           </div>
         </div>
@@ -116,13 +126,41 @@ export default function Footer() {
           <div className="footer__col">
             <h4 className="footer__col-label">Quick Links</h4>
             <ul className="footer__links-list">
-              <li><a href="/about" className="footer__link">About</a></li>
-              <li><a href="/about/thrust-areas" className="footer__link">Thrust Areas</a></li>
-              <li><a href="/publications" className="footer__link">Publications</a></li>
-              <li><a href="/media" className="footer__link">Media</a></li>
-              <li><a href="/projects" className="footer__link">Projects</a></li>
-              <li><a href="/contribute" className="footer__link">Contribute</a></li>
-              <li><a href="/donate" className="footer__link">Donate</a></li>
+              <li>
+                <a href="/about" className="footer__link">
+                  About
+                </a>
+              </li>
+              <li>
+                <a href="/about/thrust-areas" className="footer__link">
+                  Thrust Areas
+                </a>
+              </li>
+              <li>
+                <a href="/publications" className="footer__link">
+                  Publications
+                </a>
+              </li>
+              <li>
+                <a href="/media" className="footer__link">
+                  Media
+                </a>
+              </li>
+              <li>
+                <a href="/projects" className="footer__link">
+                  Projects
+                </a>
+              </li>
+              <li>
+                <a href="/contribute" className="footer__link">
+                  Contribute
+                </a>
+              </li>
+              <li>
+                <a href="/donate" className="footer__link">
+                  Donate
+                </a>
+              </li>
             </ul>
           </div>
 
@@ -132,28 +170,40 @@ export default function Footer() {
             <div style={{ marginTop: "1rem" }}>
               {fc("email_primary") && (
                 <p>
-                  <a href={`mailto:${fc("email_primary")}`} className="footer__link">
+                  <a
+                    href={`mailto:${fc("email_primary")}`}
+                    className="footer__link"
+                  >
                     {fc("email_primary")}
                   </a>
                 </p>
               )}
               {fc("email_secondary") && (
                 <p>
-                  <a href={`mailto:${fc("email_secondary")}`} className="footer__link">
+                  <a
+                    href={`mailto:${fc("email_secondary")}`}
+                    className="footer__link"
+                  >
                     {fc("email_secondary")}
                   </a>
                 </p>
               )}
               {fc("phone_primary") && (
                 <p>
-                  <a href={`tel:${fc("phone_primary").replace(/\s/g, "")}`} className="footer__link">
+                  <a
+                    href={`tel:${fc("phone_primary").replace(/\s/g, "")}`}
+                    className="footer__link"
+                  >
                     {fc("phone_primary")}
                   </a>
                 </p>
               )}
               {fc("phone_secondary") && (
                 <p>
-                  <a href={`tel:${fc("phone_secondary").replace(/\s/g, "")}`} className="footer__link">
+                  <a
+                    href={`tel:${fc("phone_secondary").replace(/\s/g, "")}`}
+                    className="footer__link"
+                  >
                     {fc("phone_secondary")}
                   </a>
                 </p>
@@ -161,16 +211,44 @@ export default function Footer() {
             </div>
             <div className="footer__social-links" aria-label="Social links">
               {fc("facebook_url") && (
-                <a href={fc("facebook_url")} className="footer__link" target="_blank" rel="noreferrer">Facebook</a>
+                <a
+                  href={fc("facebook_url")}
+                  className="footer__link"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Facebook
+                </a>
               )}
               {fc("instagram_url") && (
-                <a href={fc("instagram_url")} className="footer__link" target="_blank" rel="noreferrer">Instagram</a>
+                <a
+                  href={fc("instagram_url")}
+                  className="footer__link"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Instagram
+                </a>
               )}
               {fc("youtube_url") && (
-                <a href={fc("youtube_url")} className="footer__link" target="_blank" rel="noreferrer">YouTube</a>
+                <a
+                  href={fc("youtube_url")}
+                  className="footer__link"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  YouTube
+                </a>
               )}
               {fc("linkedin_url") && (
-                <a href={fc("linkedin_url")} className="footer__link" target="_blank" rel="noreferrer">LinkedIn</a>
+                <a
+                  href={fc("linkedin_url")}
+                  className="footer__link"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  LinkedIn
+                </a>
               )}
             </div>
           </div>
@@ -194,8 +272,13 @@ export default function Footer() {
               </p>
             ) : (
               <>
-                <p>Subscribe to get updates on our environmental initiatives.</p>
-                <form className="footer__newsletter-form" onSubmit={handleSubscribe}>
+                <p>
+                  Subscribe to get updates on our environmental initiatives.
+                </p>
+                <form
+                  className="footer__newsletter-form"
+                  onSubmit={handleSubscribe}
+                >
                   <input
                     type="email"
                     placeholder="Email address"
@@ -217,14 +300,21 @@ export default function Footer() {
 
         <div className="footer__bottom">
           <p className="footer__copy">
-            Copyright 1997-{fc("copyright_year")} Paryavaran Mitra. All rights reserved.
+            Copyright 1997-{fc("copyright_year")} Paryavaran Mitra. All rights
+            reserved.
           </p>
-          <p className="footer__legal">
-            Not-for-profit | Registered in India | 80G tax exemption available
-          </p>
-          <a href="/admin/login" className="footer__staff-link">Staff Login</a>
+          <div className="footer__legal">
+            <a href="/privacy-policy">Privacy Policy</a>
+            {" | "}
+            <a href="/terms-and-conditions">Terms & Conditions</a>
+            {" | "}
+            <a href="/refund-policy">Refund Policy</a>
+          </div>
+          <a href="/admin/login" className="footer__staff-link">
+            Staff Login
+          </a>
         </div>
       </div>
     </footer>
-  )
+  );
 }
