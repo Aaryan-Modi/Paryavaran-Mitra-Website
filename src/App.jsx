@@ -95,8 +95,9 @@ export default function App() {
           <Route path="content" element={<AdminContent />} />
           <Route path="projects" element={<AdminProjects />} />
           <Route path="media" element={<AdminMedia />} />
-          <Route path="*" element={<PublicLayout> <NotFound /> </PublicLayout>} />
         </Route>
+        
+        <Route path="*" element={<PublicLayout> <NotFound /> </PublicLayout>} />
       </Routes>
     </>
   );
