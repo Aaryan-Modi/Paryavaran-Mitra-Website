@@ -56,11 +56,12 @@ export default function AdminDashboard() {
         <div className="admin-dash-info__card">
           <h3 className="admin-dash-info__title">What you can manage</h3>
           <ul className="admin-dash-info__list">
-            <li><strong>Projects</strong> — Add, edit or remove project cards shown at /projects</li>
+            <li><strong>Projects</strong> — Add, edit or remove project cards</li>
             <li><strong>Publications</strong> — Upload PDFs of newsletters, magazines and archive issues</li>
             <li><strong>Job Openings</strong> — Post new openings with full details; they appear live on the Contribute pages</li>
             <li><strong>Applications</strong> — Review and update status of every incoming application</li>
             <li><strong>Donations</strong> — View all donation submissions from the public site</li>
+            <li><strong>Media</strong> — Upload images and manage gallery</li>
             <li><strong>Site Content</strong> — Edit footer address, about text, team members — no developer needed</li>
             <li><strong>Subscribers</strong> — View and manage verified newsletter subscribers</li>
           </ul>
@@ -69,13 +70,16 @@ export default function AdminDashboard() {
         <div className="admin-dash-info__card">
           <h3 className="admin-dash-info__title">Developer-only areas</h3>
           <p className="admin-dash-info__note">
-            The following are intentionally <em>not</em> editable from this panel:
+            The following are intentionally <em>NOT</em> editable from this panel:
           </p>
           <ul className="admin-dash-info__list">
             <li>Home page layout and hero images</li>
             <li>Payment gateway configuration</li>
             <li>Navigation menu structure</li>
           </ul>
+          <p className="admin-dash-info__note">
+            ... and a few more sophisticated controls.
+          </p>
         </div>
       </div>
     </div>

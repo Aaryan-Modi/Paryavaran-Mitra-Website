@@ -1,18 +1,39 @@
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import { supabase } from "../../lib/supabase";
 import "./Hero.css";
 
-const images = [
-  { src: "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/01.jpg", alt: "Paryavaran Mitra media archive field documentation" },
-  { src: "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/02.jpg", alt: "Paryavaran Mitra community engagement" },
-  { src: "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/03-610x380-1.jpg", alt: "Paryavaran Mitra programme archive" },
-  { src: "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/04-610x380-1.jpg", alt: "Paryavaran Mitra environmental awareness activity" },
-  { src: "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/05.jpg", alt: "Paryavaran Mitra public programme" },
-  { src: "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/06.jpg", alt: "Paryavaran Mitra training and meeting" },
-  { src: "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/07-610x380-1.jpg", alt: "Paryavaran Mitra community programme" },
-  { src: "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/08-610x380-1.jpg", alt: "Paryavaran Mitra environmental event" },
+const fallbackImages = [
+  { src: "/gallery/01-gallery.jpg", alt: "Paryavaran Mitra media archive field documentation" },
+  { src: "/gallery/02-gallery.jpg", alt: "Paryavaran Mitra community engagement" },
+  { src: "/gallery/03-gallery.jpg", alt: "Paryavaran Mitra programme archive" },
+  { src: "/gallery/04-gallery.jpg", alt: "Paryavaran Mitra environmental awareness activity" },
 ];
 
 export default function Hero() {
+  const [images, setImages] = useState([]);
+
+  useEffect(() => {
+    async function fetchImages() {
+      if (!supabase) {
+        setImages(fallbackImages);
+        return;
+      }
+      const { data, error } = await supabase
+        .from("media_items")
+        .select("src, label")
+        .order("sort_order", { ascending: true })
+        .order("created_at", { ascending: false });
+
+      if (!error && data && data.length > 0) {
+        setImages(data.map(item => ({ src: item.src, alt: item.label })));
+      } else {
+        setImages(fallbackImages);
+      }
+    }
+    fetchImages();
+  }, []);
+
   return (
     <section className="hero" id="home">
       {/* Horizontal marquee filmstrip */}
