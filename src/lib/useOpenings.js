@@ -3,7 +3,7 @@ import { supabase } from "./supabase";
 
 export function useOpenings(type) {
   const [openings, setOpenings] = useState([]);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(Boolean(supabase));
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -12,7 +12,6 @@ export function useOpenings(type) {
     async function fetchOpenings() {
       if (!supabase) return;
 
-      setLoading(true);
       setError("");
 
       const { data, error: fetchError } = await supabase
@@ -46,13 +45,11 @@ export function useOpenings(type) {
 
 export function useAllOpenings() {
   const [openings, setOpenings] = useState([]);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(Boolean(supabase));
 
   useEffect(() => {
     let isCurrent = true;
     if (!supabase) return;
-
-    setLoading(true);
 
     supabase
       .from("job_openings")
@@ -89,7 +86,7 @@ async function uploadResume(file) {
   return data?.publicUrl || "";
 }
 
-export async function submitApplication(formElement, type) {
+export async function submitApplication(formElement) {
   if (!supabase) {
     return { error: { message: "Supabase is not configured." } };
   }

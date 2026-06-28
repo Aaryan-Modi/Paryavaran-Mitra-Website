@@ -1,4 +1,4 @@
-import { useRef, useState, useEffect, useCallback } from "react";
+import { useRef, useState, useEffect } from "react";
 import { useInView } from "react-intersection-observer";
 import "./ImpactNumbers.css";
 
@@ -65,11 +65,6 @@ function StatItem({ stat, shouldStart }) {
 
 export default function ImpactNumbers() {
   const { ref, inView } = useInView({ threshold: 0.6, triggerOnce: true });
-  const [started, setStarted] = useState(false);
-
-  useEffect(() => {
-    if (inView && !started) setStarted(true);
-  }, [inView, started]);
 
   return (
     <section className="impact grain-texture" ref={ref} id="impact">
@@ -77,7 +72,7 @@ export default function ImpactNumbers() {
         <p className="impact__eyebrow">Impact, measured over decades</p>
         <div className="impact__grid">
           {stats.map((stat, i) => (
-            <StatItem key={i} stat={stat} shouldStart={started} />
+            <StatItem key={i} stat={stat} shouldStart={inView} />
           ))}
         </div>
       </div>

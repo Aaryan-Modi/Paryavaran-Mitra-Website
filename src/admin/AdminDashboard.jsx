@@ -12,10 +12,10 @@ const STAT_DEFS = [
 
 export default function AdminDashboard() {
   const [stats, setStats] = useState({})
-  const [loading, setLoading] = useState(true)
+  const [loading, setLoading] = useState(Boolean(supabase))
 
   useEffect(() => {
-    if (!supabase) { setLoading(false); return }
+    if (!supabase) return
 
     async function fetchStats() {
       const results = await Promise.all(

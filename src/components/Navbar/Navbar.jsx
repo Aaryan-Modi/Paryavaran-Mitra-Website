@@ -59,16 +59,20 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
-    setMobileOpen(false);
-    setContributeOpen(false);
-
     // Clear browser-stuck :hover states after navigation
     const links = document.querySelectorAll(".navbar__link, .navbar__donate");
-    links.forEach((el) => { el.style.pointerEvents = "none"; });
     const raf = requestAnimationFrame(() => {
-      links.forEach((el) => { el.style.pointerEvents = ""; });
+      setMobileOpen(false);
+      setContributeOpen(false);
+      links.forEach((el) => { el.style.pointerEvents = "none"; });
+      requestAnimationFrame(() => {
+        links.forEach((el) => { el.style.pointerEvents = ""; });
+      });
     });
-    return () => cancelAnimationFrame(raf);
+    return () => {
+      cancelAnimationFrame(raf);
+      links.forEach((el) => { el.style.pointerEvents = ""; });
+    };
   }, [location.pathname]);
 
   useEffect(() => {

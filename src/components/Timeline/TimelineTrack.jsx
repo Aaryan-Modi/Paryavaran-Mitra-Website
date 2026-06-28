@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import TimelineCard from "./TimelineCard";
 import "./TimelineTrack.css";
 
@@ -101,8 +101,6 @@ export default function TimelineTrack() {
             {milestones.map((m, i) => (
               <TimelineCard
                 key={i}
-                index={i}
-                total={milestones.length}
                 year={m.year}
                 title={m.title}
                 description={m.description}

@@ -186,11 +186,8 @@ const Contribute = () => {
             </p>
           </div>
           <div className="contribute-support__grid">
-            {supportWays.map(({ title, text, Icon }) => (
+            {supportWays.map(({ title, text }) => (
               <article className="contribute-support__card" key={title}>
-                <span>
-                  <Icon size={20} strokeWidth={1.6} />
-                </span>
                 <h3>{title}</h3>
                 <p>{text}</p>
               </article>

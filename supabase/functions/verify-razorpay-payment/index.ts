@@ -7,6 +7,46 @@ const corsHeaders = {
     "authorization, x-client-info, apikey, content-type",
 };
 
+function toHex(buffer: ArrayBuffer) {
+  return [...new Uint8Array(buffer)]
+    .map((byte) => byte.toString(16).padStart(2, "0"))
+    .join("");
+}
+
+function constantTimeEqual(left: string, right: string) {
+  if (left.length !== right.length) return false;
+
+  let result = 0;
+  for (let index = 0; index < left.length; index += 1) {
+    result |= left.charCodeAt(index) ^ right.charCodeAt(index);
+  }
+
+  return result === 0;
+}
+
+async function createExpectedSignature(
+  orderId: string,
+  paymentId: string,
+  secret: string,
+) {
+  const encoder = new TextEncoder();
+  const key = await crypto.subtle.importKey(
+    "raw",
+    encoder.encode(secret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"],
+  );
+
+  const signature = await crypto.subtle.sign(
+    "HMAC",
+    key,
+    encoder.encode(`${orderId}|${paymentId}`),
+  );
+
+  return toHex(signature);
+}
+
 serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response("ok", {
@@ -18,16 +58,71 @@ serve(async (req) => {
     const {
       razorpay_order_id,
       razorpay_payment_id,
+      razorpay_signature,
     } = await req.json();
+
+    if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature) {
+      return new Response(
+        JSON.stringify({
+          success: false,
+          message: "Missing payment verification fields",
+        }),
+        {
+          headers: {
+            ...corsHeaders,
+            "Content-Type": "application/json",
+          },
+          status: 400,
+        },
+      );
+    }
+
+    const razorpaySecret = Deno.env.get("RAZORPAY_KEY_SECRET");
+
+    if (!razorpaySecret) {
+      return new Response(
+        JSON.stringify({
+          success: false,
+          message: "Payment verification is not configured",
+        }),
+        {
+          headers: {
+            ...corsHeaders,
+            "Content-Type": "application/json",
+          },
+          status: 500,
+        },
+      );
+    }
+
+    const expectedSignature = await createExpectedSignature(
+      razorpay_order_id,
+      razorpay_payment_id,
+      razorpaySecret,
+    );
+
+    if (!constantTimeEqual(expectedSignature, razorpay_signature)) {
+      return new Response(
+        JSON.stringify({
+          success: false,
+          message: "Invalid payment signature",
+        }),
+        {
+          headers: {
+            ...corsHeaders,
+            "Content-Type": "application/json",
+          },
+          status: 400,
+        },
+      );
+    }
 
     const supabase = createClient(
       Deno.env.get("SUPABASE_URL")!,
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!
     );
 
-    console.log("UPDATING PAYMENT");
-
-    const { data, error } = await supabase
+    const { error } = await supabase
       .from("payments")
       .update({
         payment_status: "paid",
@@ -35,9 +130,6 @@ serve(async (req) => {
       })
       .eq("razorpay_order_id", razorpay_order_id)
       .select();
-
-    console.log("UPDATE DATA:", data);
-    console.log("UPDATE ERROR:", error);
 
     if (error) {
       return new Response(

@@ -362,3 +362,4 @@ Implementation:
 1. Approve this plan
 2. Proceed with Razorpay fix (CRITICAL)
 3. Schedule newsletter + magazine features when infrastructure is stable
+> Status update 2026-06-28: this is a historical planning document. The Razorpay localhost migration has been completed with Supabase Edge Functions, lazy checkout loading, and HMAC payment verification. See `IMPLEMENTATION_NOTES.md`, `DEPLOYMENT.md`, and `CHANGELOG.md` for the current implementation.

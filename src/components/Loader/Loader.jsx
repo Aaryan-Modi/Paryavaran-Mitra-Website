@@ -18,7 +18,7 @@ export default function Loader() {
     // artificial double-invoke cycle and setVisible(false) never fires.
     // The timeout is intentionally fire-and-forget.
     setTimeout(() => setVisible(false), 2000);
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  }, []);
 
   if (!visible) return null;
 

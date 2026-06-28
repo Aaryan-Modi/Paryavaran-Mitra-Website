@@ -130,7 +130,7 @@ export default function Internship() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [selectedExperience, setSelectedExperience] = useState(null);
   const [formStatus, setFormStatus] = useState("");
-  const { openings, loading: openingsLoading } = useOpenings("internship");
+  const { openings } = useOpenings("internship");
   const hasOpenRoles = openings.length > 0;
 
   async function handleSubmit(event) {

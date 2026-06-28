@@ -6,12 +6,10 @@
  * 1. The Donate page loads without errors
  * 2. No localhost:5000 references exist
  * 3. Edge Function URLs are properly constructed
- * 4. Form validation works
+ * 4. Razorpay checkout is lazy-loaded instead of blocking every page
  */
 
 import http from 'http';
-import fs from 'fs';
-import path from 'path';
 
 const BASE_URL = 'http://localhost:5173';
 const DONATE_PAGE = '/donate';
@@ -64,14 +62,13 @@ async function runTests() {
       console.log(`   - ${verifyPaymentUrl}\n`);
     }
 
-    // Test 4: Check for Razorpay script
-    console.log('4️⃣  Checking for Razorpay script...');
+    // Test 4: Check Razorpay script is not blocking the initial HTML
+    console.log('4️⃣  Checking Razorpay lazy-loading...');
     if (response.data.includes('checkout.razorpay.com')) {
-      console.log('✅ Razorpay checkout script is loaded\n');
-    } else {
-      console.error('❌ Razorpay checkout script not found');
+      console.error('❌ Razorpay checkout script is loaded in initial HTML');
       return false;
     }
+    console.log('✅ Razorpay checkout script is lazy-loaded by Donate.jsx\n');
 
     // Test 5: Check for form elements
     console.log('5️⃣  Checking for form elements...');
@@ -134,7 +131,7 @@ async function runTests() {
     console.log('5. Open DevTools (F12) → Network tab');
     console.log(`6. Look for requests to: ${process.env.VITE_SUPABASE_URL}/functions/v1/create-razorpay-order`);
     console.log('7. NO requests should go to localhost:5000');
-    console.log('8. Razorpay modal should attempt to open\n');
+    console.log('8. Razorpay checkout script should load on submit and the modal should attempt to open\n');
 
     return true;
 

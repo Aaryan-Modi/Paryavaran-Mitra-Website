@@ -5,8 +5,6 @@ export default function TimelineCard({
   year,
   title,
   description,
-  index,
-  total,
 }) {
   const cardRef = useRef(null);
 

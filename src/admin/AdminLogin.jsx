@@ -88,7 +88,7 @@ export default function AdminLogin() {
         }
       } else if (otpStep === "verify") {
         setLoading(true)
-        const { data, error: verifyError } = await supabase.auth.verifyOtp({ email, token: otp, type: "email" })
+        const { error: verifyError } = await supabase.auth.verifyOtp({ email, token: otp, type: "email" })
         setLoading(false)
         if (verifyError) {
           setError(verifyError.message)

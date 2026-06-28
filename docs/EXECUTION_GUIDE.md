@@ -1260,3 +1260,4 @@ Use existing admin-table, admin-btn, admin-badge, admin-panel, admin-alert CSS c
 
 ### Core Web Vitals (future improvement, not in these prompts)
 The hero filmstrip loads images from `paryavaranmitra.org.in` (cross-origin), which can slow LCP. A future pass would copy those images to `/public/hero/` and serve them locally.
+> Status update 2026-06-28: parts of this guide are historical. Current production-readiness status, deployment steps, and Razorpay/Supabase notes are maintained in `PM_Audit.md`, `DEPLOYMENT.md`, `IMPLEMENTATION_NOTES.md`, and `CHANGELOG.md`.

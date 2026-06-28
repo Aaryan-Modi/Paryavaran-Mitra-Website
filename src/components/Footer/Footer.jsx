@@ -90,7 +90,7 @@ export default function Footer() {
       } else {
         setNlStep("pending");
       }
-    } catch (err) {
+    } catch {
       setNlLoading(false);
       setNlError("Network error. Please try again.");
     }

@@ -71,11 +71,6 @@ function PublicationCover({ candidates = [], alt, className, placeholderClassNam
   const [imageState, setImageState] = useState("loading"); // "loading" | "loaded" | "error"
   const candidate = candidates[activeIndex];
 
-  useEffect(() => {
-    setActiveIndex(0);
-    setImageState(candidates.length > 0 ? "loading" : "error");
-  }, [candidates]);
-
   if (!candidate?.url || imageState === "error") {
     return (
       <div className={`pub-cover-placeholder ${placeholderClassName} ${className}`}>
@@ -272,6 +267,7 @@ export default function Publications() {
             <div className="pub-mag-highlight">
               <div className="pub-mag-highlight__img-wrap">
                 <PublicationCover
+                  key={latestMagazine.id}
                   candidates={latestMagazine.coverCandidates}
                   alt={latestMagazine.title}
                   className="pub-mag-highlight__img"
@@ -353,6 +349,7 @@ export default function Publications() {
                     rel="noreferrer"
                   >
                     <PublicationCover
+                      key={mag.id}
                       candidates={mag.coverCandidates}
                       alt={mag.title}
                       className="pub-archive-item__img"
@@ -395,6 +392,7 @@ export default function Publications() {
                 publications.map((book) => (
                 <div key={book.id} className="pub-card">
                   <PublicationCover
+                    key={book.id}
                     candidates={book.coverCandidates}
                     alt={`Cover for ${book.title}`}
                     className="pub-card__img"

@@ -110,3 +110,4 @@ Admin can link PDFs without manual downloads. Support Google Drive + future Supa
 ---
 
 **Full detailed plan:** See `IMPLEMENTATION_PLAN.md`
+> Status update 2026-06-28: this is a historical planning summary. The Razorpay localhost migration has been completed with Supabase Edge Functions, lazy checkout loading, and HMAC payment verification. See `IMPLEMENTATION_NOTES.md`, `DEPLOYMENT.md`, and `CHANGELOG.md` for current production notes.

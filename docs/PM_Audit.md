@@ -530,3 +530,25 @@ No external account required for basic setup. Here are the two recommended optio
 5. Update Privacy Policy to mention Google Analytics and offer opt-out
 
 ---
+## Current Status Addendum — 2026-06-28 Final Code Pass
+
+| Area | Status | Notes |
+|---|---|---|
+| ESLint | Complete | `npm run lint` passes with zero errors. |
+| Build | Complete | `npm run build` passes successfully. |
+| Environment tracking | Complete in working tree | `.env` and `supabase/.temp/*` removed from Git tracking while local files remain untouched. History scrub remains manual. |
+| Razorpay | Complete in code | Donate page uses Supabase Edge Functions, lazy checkout loading, and HMAC verification before marking payments paid. |
+| Repository cleanup | Complete in working tree | Removed unused template assets and broken zero-byte favicon; icon now uses `/logo.png`. |
+| SEO metadata | Complete in code | `robots.txt` sitemap URL corrected to `https://paryavaranmitra.in/sitemap.xml`; existing OG/Twitter/canonical/JSON-LD retained. |
+| Documentation | Complete | README replaced; `CHANGELOG.md`, `DEPLOYMENT.md`, and `IMPLEMENTATION_NOTES.md` added; historical planning docs marked as superseded. |
+
+### Manual Tasks Still Pending
+
+- Rotate the leaked Supabase service-role key and Razorpay secret key.
+- Delete the deprecated Resend API key if it still exists.
+- Scrub Git history with `git filter-repo` or BFG after key rotation.
+- Apply and verify `supabase/migrations/007_admin_rls_hardening.sql` in Supabase.
+- Configure analytics/error monitoring.
+- Configure SPF/DKIM/DMARC.
+- Convert large raster images to WebP/AVIF and rerun Lighthouse.
+- Run end-to-end donation and application smoke tests against production configuration.

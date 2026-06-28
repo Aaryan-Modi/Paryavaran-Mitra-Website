@@ -4,14 +4,11 @@ import { supabase } from "../lib/supabase"
 
 export default function AdminGuard({ children }) {
 
-  const [checking, setChecking] = useState(true)
+  const [checking, setChecking] = useState(Boolean(supabase))
   const [authed, setAuthed] = useState(false)
 
   useEffect(() => {
-    if (!supabase) {
-      setChecking(false)
-      return
-    }
+    if (!supabase) return
 
     supabase.auth.getSession().then(({ data }) => {
       setAuthed(!!data.session)
