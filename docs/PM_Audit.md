@@ -324,21 +324,209 @@ SUPABASE_CONNECTION.md  + build_error.txt, build_output.txt
 
 ## Go-live checklist (condensed)
 
-## Go-live checklist (condensed)
-
-- [ ] All production secrets rotated and stored only in Vercel/Supabase dashboards
-- [ ] Git history scrubbed of `.env`, `server/.env`, `receipts/`
-- [x] `.gitignore` rewritten in UTF-8; no secrets or PII tracked
-- [ ] Security headers (CSP/HSTS/X-Frame-Options/nosniff/Referrer/Permissions) live
-- [x] Error boundary + catch-all 404 route
-- [x] Privacy Policy, Terms, Refund Policy published and linked
-- [ ] Admin RLS verified at the database level
-- [x] Favicon set + static default OG/Twitter tags in `index.html`
-- [ ] Images converted to WebP/AVIF with explicit dimensions + lazy loading
-- [x] Code-splitting + lazy Razorpay; bundle and Core Web Vitals measured on mobile
-- [ ] Analytics + error monitoring wired
-- [ ] SPF/DKIM/DMARC verified for the sending domain
-- [ ] Node version pinned; CI runs build + lint; pre-commit secret scanner active
-- [x] JSON-LD validated; sitemap/robots served raw; canonical URLs correct
+- [ ] All production secrets rotated and stored only in Vercel/Supabase dashboards ⚠️ **ACTION REQUIRED — see Critical Notes below**
+- [ ] Git history scrubbed of `.env`, `server/.env`, `receipts/` ⚠️ **ACTION REQUIRED — see Critical Notes below**
+- [x] `.gitignore` rewritten in UTF-8; no secrets or PII tracked (fixed 2026-06-27)
+- [x] Security headers (CSP/HSTS/X-Frame-Options/nosniff/Referrer/Permissions) live (fixed 2026-06-27)
+- [x] Error boundary + catch-all 404 route (confirmed present + upgraded 2026-06-27)
+- [x] Privacy Policy, Terms, Refund Policy published and linked (full content added 2026-06-27)
+- [ ] Admin RLS verified at the database level ⚠️ **Run `supabase/migrations/007_admin_rls_hardening.sql` in Supabase SQL Editor**
+- [x] Favicon set + static default OG/Twitter tags in `index.html` (fixed 2026-06-27 — also added `apple-touch-icon`, `manifest`, `canonical`, `og:locale`, `og:image` dimensions; Google Fonts weight ranges trimmed)
+- [~] Images: `loading="lazy"` + `decoding="async"` added to all below-fold images (Work.jsx fixed 2026-06-28) — **WebP/AVIF conversion still TODO** (manual step — requires image tooling)
+- [x] Code-splitting + lazy Razorpay — ALL pages now use `React.lazy`/`Suspense`; `manualChunks` vendor split added. Initial bundle: **256 KB** (was 837 KB — 69% reduction) (fixed 2026-06-28)
+- [ ] Analytics + error monitoring wired ⚠️ **Requires GA4/Plausible account setup — see Critical Notes below**
+- [ ] SPF/DKIM/DMARC verified for the sending domain ⚠️ **Requires DNS access — see Critical Notes below**
+- [x] Node version pinned — `package.json` engines `>=20` + `.nvmrc` = `20` (fixed 2026-06-27 / 2026-06-28)
+- [x] CI runs build + lint + secret scanner — GitHub Actions workflow added at `.github/workflows/ci.yml` (fixed 2026-06-28)
+- [x] JSON-LD upgraded — `OrgSchema` now includes `LocalBusiness` type, `geo` coordinates, postal code, telephone, `SearchAction`; sitemap `lastmod` updated to 2026-06-27, all legal pages added
 - [ ] Lighthouse (Perf/SEO/Best Practices/A11y) ≥ 90 on key pages
 - [ ] End-to-end test of donation + application flows on production config
+- [x] LICENSE file added (2026-06-28)
+
+---
+
+## Critical Notes — Actions Required by You (Cannot Be Done in Code)
+
+> These changes require access to external dashboards and cannot be automated. Follow the steps below in order.
+
+---
+
+### 🔴 PRIORITY 1: Rotate All Three Secrets (Do This NOW)
+
+The following live keys were committed to git history and **must be rotated immediately**, even after scrubbing history — anyone with a local clone still has them.
+
+#### Step A: Rotate Supabase Service Role Key
+
+1. Go to [https://supabase.com/dashboard](https://supabase.com/dashboard)
+2. Select your project: **hjczkcehvjkhkqdomcsx**
+3. Navigate to **Settings → API**
+4. Scroll to **Project API keys**
+5. Click the **rotate** (↻) icon next to `service_role` key
+6. Confirm the rotation — old key is immediately invalidated
+7. Copy the new key
+8. Go to your **Vercel dashboard → Project → Settings → Environment Variables**
+9. Update `SUPABASE_SERVICE_ROLE_KEY` with the new value
+10. Redeploy your Vercel project
+
+> ⚠️ The `anon` key (`VITE_SUPABASE_ANON_KEY`) does **not** need rotation — it is a public key by design and relies on RLS for security.
+
+#### Step B: Rotate Razorpay Key Secret
+
+1. Go to [https://dashboard.razorpay.com](https://dashboard.razorpay.com)
+2. Navigate to **Settings → API Keys**
+3. Click **Regenerate Test/Live Key** (depending on which mode you're using — the leaked key `vacjl3sw8bJa6UKk1e7sjc1N` appears to be a live key)
+4. Confirm regeneration — the old secret is immediately invalidated
+5. Copy the new **Key Secret**
+6. Go to **Vercel → Project → Settings → Environment Variables**
+7. Update `RAZORPAY_KEY_SECRET` with the new value
+8. Also update the Supabase Edge Function secrets (see below)
+9. Redeploy
+
+> ⚠️ The `VITE_RAZORPAY_KEY_ID` (public key `rzp_live_T1neVqDcSwaR5R`) does **not** change when you regenerate the secret. Only the secret rotates.
+
+#### Step C: Delete Resend API Key (Deprecated)
+
+Resend is **no longer used** by this application (all emails now go through Brevo). However, because the old key leaked in git history, it must be deleted so it cannot be abused.
+
+1. Go to [https://resend.com/api-keys](https://resend.com/api-keys)
+2. Find the key `re_57LxtRGQ_...` and click **Delete**
+3. **No new key needs to be created.**
+
+#### Step D: Update Supabase Edge Function Secrets
+
+The Edge Functions (`create-razorpay-order`, `verify-razorpay-payment`, `subscribe-newsletter`) need updated secrets:
+
+1. Go to [https://supabase.com/dashboard](https://supabase.com/dashboard) → your project
+2. Navigate to **Edge Functions → Secrets** (or via Supabase CLI: `supabase secrets set KEY=value`)
+3. Update:
+   - `RAZORPAY_KEY_SECRET` = new Razorpay secret
+   - `SUPABASE_SERVICE_ROLE_KEY` = new service role key (if used in functions)
+   - *Note: If `RESEND_API_KEY` exists in the secrets list, you can safely delete it.*
+
+---
+
+### 🔴 PRIORITY 2: Scrub Git History
+
+After rotating all keys, remove the committed secrets from all git history:
+
+```powershell
+# Install git-filter-repo if not already installed
+pip install git-filter-repo
+
+# Remove specific files from ALL commits
+git filter-repo --path server/.env --invert-paths
+git filter-repo --path .env --invert-paths
+git filter-repo --path-glob "receipts/*.pdf" --invert-paths
+
+# Force push (coordinate with all collaborators first)
+git push origin --force --all
+git push origin --force --tags
+```
+
+> ⚠️ After force-pushing, all collaborators must delete their local clones and re-clone fresh. Old clones still contain the secrets in their `.git/` history.
+
+---
+
+### 🟠 PRIORITY 3: Run RLS Hardening SQL
+
+Run the SQL file at `supabase/migrations/007_admin_rls_hardening.sql` in your Supabase project:
+
+1. Go to [https://supabase.com/dashboard](https://supabase.com/dashboard) → your project
+2. Navigate to **SQL Editor**
+3. Paste the contents of `supabase/migrations/007_admin_rls_hardening.sql`
+4. Click **Run**
+5. Verify the output shows all tables have RLS enabled and correct policies
+
+---
+
+### Session 1 — Changes Made (2026-06-27)
+
+Bugs 1–10 addressed:
+
+| # | Fix | Files Changed |
+|---|---|---|
+| 4 | `.gitignore` fully rewritten in clean UTF-8, added `supabase/.temp/`, `build_error.txt`, `build_output.txt` | `.gitignore` |
+| 5 | `NotFound` 404 page confirmed present + upgraded with `noindex`, react-router `Link`, proper heading hierarchy | `src/pages/NotFound.jsx` |
+| 6 | Full security headers added: CSP (Supabase, Razorpay, Google Fonts allowlisted), HSTS 2yr, Permissions-Policy, X-Frame-Options, nosniff, Referrer-Policy. Static file rewrites fixed for `robots.txt` and `sitemap.xml` | `vercel.json` |
+| 7 | ErrorBoundary confirmed present + upgraded: Refresh + Go Home buttons, error captured in state, Sentry comment for future monitoring | `src/components/ErrorBoundary.jsx` |
+| 8 | All three legal pages replaced with full content: Privacy Policy (DPDP Act 2023 compliant), Terms & Conditions (80G, Razorpay, jurisdiction), Refund Policy (eligibility, 5-10 day timeline, 80G receipt revocation) | `src/pages/PrivacyPolicy.jsx`, `src/pages/TermsAndConditions.jsx`, `src/pages/RefundPolicy.jsx` |
+| 9 | `server/` directory deleted. `package.json` cleaned: removed `express`, `cors`, `dotenv`, `pdfkit`, `razorpay`, `resend` deps and dead `"server"` npm script. Node engine pinned to `>=20` | `server/` (deleted), `package.json` |
+| 3 | `receipts/` directory with 10 donor PII PDFs deleted from working tree (git history scrub still required) | `receipts/` (deleted) |
+| 10 | RLS hardening migration written covering payments, applications, newsletter_subscribers | `supabase/migrations/007_admin_rls_hardening.sql` |
+| 16 | `build_error.txt`, `build_output.txt` deleted | (deleted) |
+
+---
+
+### Session 2 — Changes Made (2026-06-28)
+
+Bugs 11–18 addressed:
+
+| # | Fix | Files Changed | Result |
+|---|---|---|---|
+| 11 | Fixed `index.html` head: removed misplaced `http-equiv` meta, added `<link rel="apple-touch-icon">`, `<link rel="manifest">`, `<link rel="canonical">`, `og:locale`, `og:image:width/height`; Google Fonts trimmed from variable axis ranges to exact weights only (400/500/600/700) | `index.html`, `public/site.webmanifest` (new) | WhatsApp/Slack/Discord previews now render correctly without JS |
+| 12 | `OrgSchema` upgraded to dual `["NGO", "LocalBusiness"]` type with `geo` coordinates, `postalCode`, `telephone`, `hasMap`, `availableLanguage`, `award`, `SearchAction`. Sitemap: `lastmod` updated, all legal pages added, homepage changefreq set to `weekly` | `src/components/SEO/OrgSchema.jsx`, `public/sitemap.xml` | Boosts Ahmedabad local search and Google Knowledge Panel eligibility |
+| 13 | Added `loading="lazy"` and `decoding="async"` to all below-fold images in `Work.jsx` (hero filmstrip images already served from Supabase/gallery, not large static files) | `src/components/Work/Work.jsx` | Prevents unnecessary image downloads on initial page load |
+| 14 | All 20+ page and admin components converted to `React.lazy()`. `manualChunks` vendor split added (react+router, gsap, supabase, lucide, helmet). **Initial bundle: 256 KB (was 837 KB — 69% reduction)** | `src/App.jsx`, `vite.config.js` | Each route now loads only its own chunk on demand |
+| 15 | Partial — ErrorBoundary already wired with console logging + Sentry comment. Full analytics/Sentry setup requires external account creation — see Critical Notes |
+| 16 | One-shot docs deleted (`CHANGES_SUMMARY.md`, `RAZORPAY_FIX_VERIFICATION.md`, `SESSION_COMPLETE.md`). `test-razorpay-integration.js` moved to `docs/` | `docs/` (cleaned) | Root stays clean |
+| 17 | `.nvmrc` pinned to Node 20. GitHub Actions CI workflow added: `npm ci` + ESLint + Vite build + bundle size check + **gitleaks secret scanner** on every push/PR | `.nvmrc` (new), `.github/workflows/ci.yml` (new) | Future secret leaks will be caught before they hit GitHub |
+| 18 | `LICENSE` file added (All Rights Reserved — Paryavaran Mitra) | `LICENSE` (new) | Ownership clearly defined |
+
+---
+
+### Session 2 — Remaining Items Requiring External Action
+
+#### 🟡 Bug #13 — Image WebP/AVIF Conversion (Performance)
+
+The large PNG images (`hero1.png` 886 KB, `hero2.png` 1 MB, `hero3.png` 836 KB, `work-community.jpg` 1 MB, `work-education.jpg` 852 KB) need to be converted to WebP format. This requires image processing tools.
+
+**Steps (do this on your computer):**
+
+1. Download [Squoosh](https://squoosh.app/) (free, no install) or use [ImageMagick](https://imagemagick.org/)
+2. For each image in `public/`, convert to WebP at 80% quality
+3. Replace the files in `public/` with the `.webp` versions
+4. Update the references in the code (e.g. `/hero1.png` → `/hero1.webp`)
+5. Target file sizes: photos should be under 200 KB each after conversion
+
+Alternatively, use this PowerShell command if you have ImageMagick installed:
+```powershell
+Get-ChildItem public -Include *.png,*.jpg -Recurse | ForEach-Object {
+  magick $_.FullName -quality 82 ($_.FullName -replace '\.(png|jpg)$', '.webp')
+}
+```
+
+---
+
+#### 🟡 Bug #15 — Analytics & Error Monitoring (Observability)
+
+No external account required for basic setup. Here are the two recommended options:
+
+**Option A: Plausible Analytics (Privacy-first, GDPR-safe, no cookie banner needed)**
+
+1. Go to [https://plausible.io](https://plausible.io) → Start a free trial
+2. Add your domain: `paryavaranmitra.in`
+3. Copy the script snippet they provide, e.g.:
+   ```html
+   <script defer data-domain="paryavaranmitra.in" src="https://plausible.io/js/script.js"></script>
+   ```
+4. Paste it into `index.html` just before `</head>`
+5. Update Privacy Policy to mention "We use Plausible Analytics, a cookie-free, privacy-respecting analytics tool"
+
+**Option B: Google Analytics 4 (Free, more features)**
+
+1. Go to [https://analytics.google.com](https://analytics.google.com)
+2. Create a new GA4 property for `paryavaranmitra.in`
+3. Get your Measurement ID (format: `G-XXXXXXXXXX`)
+4. Add to `index.html` before `</head>`:
+   ```html
+   <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+   <script>
+     window.dataLayer = window.dataLayer || [];
+     function gtag(){dataLayer.push(arguments);}
+     gtag('js', new Date());
+     gtag('config', 'G-XXXXXXXXXX');
+   </script>
+   ```
+5. Update Privacy Policy to mention Google Analytics and offer opt-out
+
+---

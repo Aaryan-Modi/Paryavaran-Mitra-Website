@@ -1,0 +1,21 @@
+{
+  "name": "Paryavaran Mitra",
+  "short_name": "PM",
+  "description": "Gujarat-based environmental NGO working on ecological justice since 1997",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#faf9f6",
+  "theme_color": "#3a5a40",
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

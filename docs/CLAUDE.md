@@ -7,7 +7,7 @@ A modern React + Vite redevelopment of [paryavaranmitra.org.in](https://paryavar
 - **React 19** + **Vite 7** (SWC)
 - **React Router v6** for routing
 - **Supabase** — PostgreSQL DB + Auth + Storage + Edge Functions (BaaS)
-- **Resend.com** — transactional email for newsletter OTP
+- **Brevo** — transactional email for newsletter double opt-in
 - **GSAP 3** + ScrollTrigger for horizontal scroll animations (Timeline)
 - **Tailwind CSS v4** (imported via `@import "tailwindcss"` in index.css, utility-first as fallback)
 - **Lucide React** for icons
@@ -103,10 +103,8 @@ supabase/
     002_newsletter_subscribe_fn.sql  — newsletter_subscribe() SECURITY DEFINER RPC
     003_seed_footer_content.sql      — Seeds all 19 footer fields into site_content (MANUAL: run in SQL Editor)
   functions/
-    send-otp/index.ts       — Generates + emails 6-digit OTP via Resend
-    verify-otp/index.ts     — Verifies OTP, marks subscriber as verified
     create-razorpay-order/index.ts — Creates Razorpay order + saves pending payment to DB
-    verify-razorpay-payment/index.ts — Verifies HMAC + updates payment status + sends receipt email
+    verify-razorpay-payment/index.ts — Verifies HMAC + updates payment status
 .env.local.example          — Template for VITE_SUPABASE_URL + VITE_SUPABASE_ANON_KEY
 ```
 
@@ -185,7 +183,7 @@ Site-wide animation layer; all additive, no structural/data changes:
 `address`, `email_primary`, `email_secondary`, `phone_primary`, `phone_secondary`, `facebook_url`, `instagram_url`, `youtube_url`, `linkedin_url`, `human_quote`, `gujarati_quote`, `gujarati_attr`, `reg_number`, `pan`, `g80_cert`, `cert_12aa`, `guidestar_id`, `copyright_year`, `brand_tagline`
 
 ### Newsletter Flow — updated 2026-05-20
-Footer calls `supabase.rpc("newsletter_subscribe", { p_email })` — a `SECURITY DEFINER` PostgreSQL function defined in `supabase/migrations/002_newsletter_subscribe_fn.sql`. **This migration must be run in the Supabase SQL Editor** (Dashboard → SQL Editor → paste and run the file). The function runs as the table owner (postgres role), bypassing the anon role's missing `INSERT` privilege on `newsletter_subscribers` — the root cause of "Could not save your email" errors. The function does `INSERT ... ON CONFLICT (email) DO NOTHING`, so re-subscribing is silent. Email is saved with `verified: false` and appears in AdminSubscribers immediately. Edge functions (`send-otp`, `verify-otp`) and Resend are no longer used but files are preserved.
+Footer calls `supabase.rpc("newsletter_subscribe", { p_email })` — a `SECURITY DEFINER` PostgreSQL function defined in `supabase/migrations/002_newsletter_subscribe_fn.sql`. **This migration must be run in the Supabase SQL Editor** (Dashboard → SQL Editor → paste and run the file). The function runs as the table owner (postgres role), bypassing the anon role's missing `INSERT` privilege on `newsletter_subscribers` — the root cause of "Could not save your email" errors. The function does `INSERT ... ON CONFLICT (email) DO NOTHING`, so re-subscribing is silent. Email is saved with `verified: false` and appears in AdminSubscribers immediately. Edge functions for OTP and Resend are no longer used and have been deleted. The system now uses Brevo for double opt-in confirmation.
 
 ### Routing
 Defined in `src/App.jsx`:
@@ -244,17 +242,16 @@ Compose with the component's own eyebrow class: e.g. `className="whynow__eyebrow
 3. Edge Function creates Razorpay order + saves pending payment to DB
 4. Frontend opens Razorpay checkout modal
 5. After payment, callback calls: `${VITE_SUPABASE_URL}/functions/v1/verify-razorpay-payment`
-6. Edge Function verifies signature + updates `payment_status` to "success" + sends receipt email via Resend
+6. Edge Function verifies signature + updates `payment_status` to "success"
 
 **Edge Functions:**
 - `supabase/functions/create-razorpay-order/index.ts` — Create order via Razorpay API, save to DB
-- `supabase/functions/verify-razorpay-payment/index.ts` — Verify HMAC signature, update payment, send email
+- `supabase/functions/verify-razorpay-payment/index.ts` — Verify HMAC signature, update payment
 
 **Environment Setup:**
 1. Set in Supabase dashboard → Settings → Edge Functions (environment variables):
    - `RAZORPAY_KEY_ID` (from Razorpay dashboard, format: `rzp_test_...`)
    - `RAZORPAY_KEY_SECRET` (from Razorpay dashboard)
-   - `RESEND_API_KEY` (already set for newsletter)
 
 2. Deploy Edge Functions:
    ```bash

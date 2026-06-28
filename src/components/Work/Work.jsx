@@ -145,6 +145,8 @@ export default function Work() {
                   src={block.image}
                   alt={block.imageAlt}
                   className="work__img"
+                  loading="lazy"
+                  decoding="async"
                   onError={(e) => {
                     e.target.style.background = `var(--green-pale)`;
                     e.target.style.opacity = "0.6";

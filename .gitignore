@@ -14,18 +14,26 @@ node_modules
 dist
 dist-ssr
 
-# Environment
+# Environment — NEVER commit real env files
 .env
 .env.*
 !.env.example
 
+# Server env (dead code deleted, but keep rule as guard)
 server/.env
 
 # Local files
 *.local
 
-# Receipts
+# Receipts (PII — must never be tracked)
 receipts/
+
+# Supabase temp
+supabase/.temp/
+
+# Build logs (contain absolute paths and are not source code)
+build_error.txt
+build_output.txt
 
 # Editor directories and files
 .vscode/*
