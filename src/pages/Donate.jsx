@@ -340,8 +340,8 @@ if (!loaded) {
 
       <section className="donate-bank-section">
         <div className="donate-container">
-          <div className="donate-bank-card">
-            <div>
+          <dl className="donate-bank-grid">
+            <div className="donate-bank-intro">
               <span className="donate-eyebrow">
                 Bank Transfer
               </span>
@@ -354,33 +354,31 @@ if (!loaded) {
               </p>
             </div>
 
-            <dl className="donate-bank-list">
-              <div>
-                <dt>Account Name</dt>
-                <dd>Paryavaran Mitra</dd>
-              </div>
+            <div className="donate-bank-item">
+              <dt>Account Name</dt>
+              <dd>Paryavaran Mitra</dd>
+            </div>
 
-              <div>
-                <dt>Account Number</dt>
-                <dd>919010029077212</dd>
-              </div>
+            <div className="donate-bank-item">
+              <dt>Account Number</dt>
+              <dd>919010029077212</dd>
+            </div>
 
-              <div>
-                <dt>IFSC Code</dt>
-                <dd>UTIB0002998</dd>
-              </div>
+            <div className="donate-bank-item">
+              <dt>IFSC Code</dt>
+              <dd>UTIB0002998</dd>
+            </div>
 
-              <div>
-                <dt>Bank Name</dt>
-                <dd>Axis Bank</dd>
-              </div>
+            <div className="donate-bank-item">
+              <dt>Bank Name</dt>
+              <dd>Axis Bank</dd>
+            </div>
 
-              <div>
-                <dt>Branch</dt>
-                <dd>Thaltej Branch</dd>
-              </div>
-            </dl>
-          </div>
+            <div className="donate-bank-item">
+              <dt>Branch</dt>
+              <dd>Thaltej Branch</dd>
+            </div>
+          </dl>
         </div>
       </section>
 
