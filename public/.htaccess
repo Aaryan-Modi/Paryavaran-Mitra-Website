@@ -1,0 +1,16 @@
+Options -MultiViews
+
+RewriteEngine On
+RewriteBase /
+
+# Serve real files and directories directly.
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [END]
+
+# Static asset URLs must never fall through to React's HTML shell.
+RewriteRule ^(?:assets|gallery|images|interns)/ - [R=404,END]
+RewriteRule ^(?:robots\.txt|sitemap\.xml|site\.webmanifest|logo\.png|og-default\.jpg|favicon(?:\.ico|\.svg)?|apple-touch-icon(?:\.png)?|.*\.(?:avif|bmp|css|gif|ico|jpe?g|js|json|map|mjs|mp4|pdf|png|svg|txt|webmanifest|webp|xml))$ - [R=404,END]
+
+# React Router deep links resolve to the SPA entry point.
+RewriteRule ^ index.html [END]

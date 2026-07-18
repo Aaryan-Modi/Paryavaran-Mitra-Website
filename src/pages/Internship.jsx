@@ -36,7 +36,7 @@ const internExperiences = [
     ]
   },
   {
-    img: "/interns/mitchelle-simon.jpg",
+    img: null,
     name: "Mitchelle Simon",
     role: "Christ University, Bangalore",
     duration: "1 month — 10 April to 10 May 2017",
