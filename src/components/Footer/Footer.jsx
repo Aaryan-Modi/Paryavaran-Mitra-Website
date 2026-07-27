@@ -9,7 +9,7 @@ const DEFAULT_FOOTER = {
   email_secondary: "",
   phone_primary: "+91 97148 39280",
   phone_secondary: "+91 94271 73787",
-  facebook_url: "https://www.facebook.com/janvikas.paryavaranmitra",
+  phone_tertiary: "+91 79 4895 0365",
   instagram_url: "https://www.instagram.com/paryavaran__mitra/",
   youtube_url: "https://www.youtube.com/channel/UCnioEwcmpxMU7DeywronzNA",
   linkedin_url:
@@ -208,18 +208,18 @@ export default function Footer() {
                   </a>
                 </p>
               )}
+              {fc("phone_tertiary") && (
+                <p>
+                  <a
+                    href={`tel:${fc("phone_tertiary").replace(/\s/g, "")}`}
+                    className="footer__link"
+                  >
+                    {fc("phone_tertiary")}
+                  </a>
+                </p>
+              )}
             </div>
             <div className="footer__social-links" aria-label="Social links">
-              {fc("facebook_url") && (
-                <a
-                  href={fc("facebook_url")}
-                  className="footer__link"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Facebook
-                </a>
-              )}
               {fc("instagram_url") && (
                 <a
                   href={fc("instagram_url")}

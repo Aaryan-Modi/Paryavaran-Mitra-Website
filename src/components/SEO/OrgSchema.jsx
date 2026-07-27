@@ -43,7 +43,6 @@ export default function OrgSchema() {
           },
         ],
         "sameAs": [
-          "https://www.facebook.com/janvikas.paryavaranmitra",
           "https://www.instagram.com/paryavaran__mitra/",
           "https://www.youtube.com/channel/UCnioEwcmpxMU7DeywronzNA",
           "https://www.linkedin.com/company/paryavaran-mitra/",
