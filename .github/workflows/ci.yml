@@ -46,6 +46,9 @@ jobs:
   secret-scan:
     name: Secret Scanner (gitleaks)
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
