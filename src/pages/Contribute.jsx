@@ -225,6 +225,14 @@ const Contribute = () => {
               students into environmental leaders through creative action,
               eco-clubs, and real-world impact.
             </p>
+            <a
+              className="contribute-gc__link"
+              href="https://greencatalyst.org.in"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Visit greencatalyst.org.in →
+            </a>
             <div className="contribute-gc__stats">
               <div>
                 <strong>50+</strong>

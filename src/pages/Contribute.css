@@ -185,7 +185,24 @@
   font-size: 1.15rem;
   line-height: 1.7;
   color: var(--text-dark);
+  margin-bottom: 1.5rem;
+}
+
+.contribute-gc__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 600;
+  color: var(--green-deep);
+  text-decoration: none;
+  border-bottom: 2px solid var(--green-deep);
+  padding-bottom: 2px;
   margin-bottom: 2.5rem;
+  transition: opacity 0.2s ease;
+}
+
+.contribute-gc__link:hover {
+  opacity: 0.7;
 }
 
 .contribute-gc__stats {

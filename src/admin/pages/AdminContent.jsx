@@ -7,7 +7,7 @@ const FOOTER_FIELDS = [
   { key: "email_secondary", label: "Secondary Email" },
   { key: "phone_primary",   label: "Primary Phone" },
   { key: "phone_secondary", label: "Secondary Phone" },
-  { key: "facebook_url",    label: "Facebook URL" },
+  { key: "phone_tertiary",  label: "Tertiary Phone" },
   { key: "instagram_url",   label: "Instagram URL" },
   { key: "youtube_url",     label: "YouTube URL" },
   { key: "linkedin_url",    label: "LinkedIn URL" },
