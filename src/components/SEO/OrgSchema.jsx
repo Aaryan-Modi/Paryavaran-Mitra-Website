@@ -4,17 +4,17 @@ export default function OrgSchema() {
     "@graph": [
       {
         "@type": ["NGO", "LocalBusiness"],
-        "@id": "https://paryavaranmitra.in/#organization",
+        "@id": "https://paryavaranmitra.org.in/#organization",
         "name": "Paryavaran Mitra",
         "alternateName": "Paryavaran Mitra Environmental Organisation",
-        "url": "https://paryavaranmitra.in",
+        "url": "https://paryavaranmitra.org.in",
         "logo": {
           "@type": "ImageObject",
-          "url": "https://paryavaranmitra.in/logo.png",
+          "url": "https://paryavaranmitra.org.in/logo.png",
           "width": 192,
           "height": 192,
         },
-        "image": "https://paryavaranmitra.in/og-default.jpg",
+        "image": "https://paryavaranmitra.org.in/og-default.jpg",
         "description": "Gujarat-based environmental NGO working on ecological justice, environmental education, and policy advocacy since 1997. Observer organisation to UNFCCC. Special Consultative Status with ECOSOC since 2018.",
         "foundingDate": "1997",
         "foundingLocation": "Ahmedabad, Gujarat, India",
@@ -70,17 +70,17 @@ export default function OrgSchema() {
       },
       {
         "@type": "WebSite",
-        "@id": "https://paryavaranmitra.in/#website",
-        "url": "https://paryavaranmitra.in",
+        "@id": "https://paryavaranmitra.org.in/#website",
+        "url": "https://paryavaranmitra.org.in",
         "name": "Paryavaran Mitra",
         "description": "Official website of Paryavaran Mitra, a Gujarat-based environmental NGO",
-        "publisher": { "@id": "https://paryavaranmitra.in/#organization" },
+        "publisher": { "@id": "https://paryavaranmitra.org.in/#organization" },
         "inLanguage": "en-IN",
         "potentialAction": {
           "@type": "SearchAction",
           "target": {
             "@type": "EntryPoint",
-            "urlTemplate": "https://paryavaranmitra.in/?q={search_term_string}",
+            "urlTemplate": "https://paryavaranmitra.org.in/?q={search_term_string}",
           },
           "query-input": "required name=search_term_string",
         },

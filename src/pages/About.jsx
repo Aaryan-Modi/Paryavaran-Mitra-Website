@@ -88,7 +88,7 @@ export default function About() {
         eyebrow="Since 1997"
         title="About Paryavaran Mitra"
         subtitle="Gujarat-based environmental organization working on governance, public participation, and ecological justice."
-        bgImage="https://paryavaranmitra.org.in/wp-content/uploads/2024/07/01.jpg"
+        bgImage="/gallery/01-gallery.jpg"
       >
         <ul className="about-hero__credentials">
           <li>Observer organization to UNEP and UNFCCC</li>

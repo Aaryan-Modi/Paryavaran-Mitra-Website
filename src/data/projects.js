@@ -34,25 +34,25 @@ export const projectsData = [
       {
         name: "Narendra Kumar Das",
         role: "Chhattisgarh State Coordinator",
-        photoUrl: "https://paryavaranmitra.org.in/wp-content/uploads/2025/03/narendrakumardas.jpg",
+        photoUrl: "", // old WordPress photo no longer exists; add a local file in /public/images to restore
         bio: "Connected with developmental work since 2005, Narendra Kumar Das is from Judwani village in Surguja district, Chhattisgarh. He has postgraduate training in social work and political science, works with Chaupal, and brings experience in rural development issues to the LOCAL to GLOBAL project.",
       },
       {
         name: "Tushar Pancholi",
         role: "Gujarat State Coordinator",
-        photoUrl: "https://paryavaranmitra.org.in/wp-content/uploads/2025/03/tusharpancholi-1.jpg",
+        photoUrl: "", // old WordPress photo no longer exists; add a local file in /public/images to restore
         bio: "Tushar Pancholi is an environmental engineer working on environmental issues since 1990. He initiated Paryavaraniya Vikas Kendra in 1996 and has worked on natural resource management, watershed development, sustainable agriculture, drinking water, fisheries, coastal resources, school environment education, and youth ecological rights.",
       },
       {
         name: "Mangesh Nikam",
         role: "Maharashtra State Coordinator",
-        photoUrl: "https://paryavaranmitra.org.in/wp-content/uploads/2025/03/MangeshNikam-232x300-1.jpg",
+        photoUrl: "", // old WordPress photo no longer exists; add a local file in /public/images to restore
         bio: "Mangesh Nikam has an M.A. in Political Science and a Post Graduate Diploma in Journalism from SPPU Pune University. He previously worked as a Project Associate at Centre for Environment Education, Pune, and works with rural and urban youth on local issues, leadership growth, network building, sanitation, water, sustainable agriculture, drought, nutrition, advocacy, and public awareness.",
       },
       {
         name: "Pankaj Sharma",
         role: "Madhya Pradesh State Coordinator",
-        photoUrl: "https://paryavaranmitra.org.in/wp-content/uploads/2025/03/Pankaj-pic-300x275-1.jpg",
+        photoUrl: "", // old WordPress photo no longer exists; add a local file in /public/images to restore
         bio: "Pankaj Sharma is State Coordinator for Madhya Pradesh and works with youth on environmental issues with support from local organizations.",
       },
     ],

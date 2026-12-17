@@ -61,6 +61,7 @@ export default function Donate() {
   const [selectedAmount, setSelectedAmount] = useState(initialDonation.selectedAmount);
   const [customAmount, setCustomAmount] = useState(initialDonation.customAmount);
   const [formMessage, setFormMessage] = useState("");
+  const [wantsReceipt, setWantsReceipt] = useState(false);
 
   useEffect(() => {
     if (!location.state?.selectedAmount) return;
@@ -97,14 +98,19 @@ export default function Donate() {
   const handleDonate = async (event) => {
     event.preventDefault();
 
+    // Capture the form now: event.currentTarget is null by the time the
+    // Razorpay success handler runs, and calling reset() on it threw, which
+    // replaced "Payment successful" with "Payment verification failed".
+    const form = event.currentTarget;
+
     try {
       setFormMessage("");
 
-      const formData = new FormData(event.currentTarget);
+      const formData = new FormData(form);
       const amount = Number(currentDonationVal);
 
       if (!amount || amount < 100) {
-        setFormMessage("Please enter valid donation amount");
+        setFormMessage("The minimum online donation is Rs. 100.");
         return;
       }
 
@@ -142,7 +148,14 @@ export default function Donate() {
               selectedAmount === "custom"
                 ? "custom"
                 : String(selectedAmount || ""),
-            message: formData.get("address"),
+            // Tax-receipt details are sent as their own fields (the address used
+            // to be stored in a generic "message" field).
+            wants_receipt: wantsReceipt,
+            donor_address: wantsReceipt ? formData.get("address") : "",
+            donor_id_type: wantsReceipt ? formData.get("id_type") : "",
+            donor_id_number: wantsReceipt
+              ? String(formData.get("id_number") || "").trim().toUpperCase()
+              : "",
           }),
         },
       );
@@ -187,7 +200,8 @@ export default function Donate() {
               setFormMessage(
                 "Payment successful! Thank you for supporting Paryavaran Mitra.",
               );
-              event.currentTarget.reset();
+              form.reset();
+              setWantsReceipt(false);
               setSelectedAmount(null);
               setCustomAmount("");
             } else {
@@ -232,7 +246,7 @@ export default function Donate() {
         faqItems={[
           {
             q: "Is my donation to Paryavaran Mitra tax-deductible?",
-            a: "Yes. Donations to Paryavaran Mitra are eligible for tax deduction under Section 80G of the Income Tax Act, India. A receipt will be emailed to you after your contribution is confirmed.",
+            a: "Yes. Donations to Paryavaran Mitra are eligible for tax deduction under Section 80G of the Income Tax Act, India. Tick \"I want a tax-deduction receipt\" and give your email, address and ID number, and the receipt will be emailed to you after your contribution is confirmed.",
           },
           {
             q: "What does my donation fund?",
@@ -240,7 +254,7 @@ export default function Donate() {
           },
           {
             q: "How can I donate to Paryavaran Mitra?",
-            a: "You can donate online via UPI QR code or card payment through our secure donation page. All amounts are accepted - even small contributions sustain our field work.",
+            a: "You can donate online by UPI, debit or credit card, or net banking through Razorpay's secure payment window (online donations start at Rs. 100), or by bank transfer using the details on this page.",
           },
         ]}
       />
@@ -248,7 +262,7 @@ export default function Donate() {
         eyebrow="Make a Difference"
         title="Support Environmental Justice"
         subtitle="Your support can help us move towards a sustainable well-being and climate resilience society."
-        bgImage="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1920"
+        bgImage="/gallery/02-gallery.jpg"
       />
 
       <section className="donate-impact-section">
@@ -282,12 +296,14 @@ export default function Donate() {
 
       <section className="donate-bank-section">
         <div className="donate-container">
-          <dl className="donate-bank-grid">
+          {/* Intro kept inside the grid for layout but outside <dl> semantics. */}
+          <div className="donate-bank-grid">
             <div className="donate-bank-intro">
               <span className="donate-eyebrow">Bank Transfer</span>
               <h2>Direct Bank Transfer Details</h2>
               <p>You can also support Paryavaran Mitra directly through bank transfer.</p>
             </div>
+            <dl style={{ display: "contents" }}>
             <div className="donate-bank-item">
               <dt>Account Name</dt>
               <dd>Paryavaran Mitra</dd>
@@ -308,7 +324,8 @@ export default function Donate() {
               <dt>Branch</dt>
               <dd>Thaltej Branch</dd>
             </div>
-          </dl>
+            </dl>
+          </div>
         </div>
       </section>
 
@@ -323,11 +340,12 @@ export default function Donate() {
 
             <form className="donate-form" onSubmit={handleDonate}>
               <div className="form-group amount-group">
-                <label>Donation Amount (Rs.)</label>
+                <label htmlFor="donate-amount">Donation Amount (Rs.)</label>
                 <input
+                  id="donate-amount"
                   type="number"
                   min="100"
-                  placeholder="Enter amount"
+                  placeholder="Enter amount (minimum Rs. 100)"
                   value={
                     selectedAmount === "custom"
                       ? customAmount
@@ -343,32 +361,77 @@ export default function Donate() {
 
               <div className="form-row">
                 <div className="form-group">
-                  <label>Full Name</label>
-                  <input name="donor_name" type="text" placeholder="Your Name" required />
+                  <label htmlFor="donate-name">Full Name</label>
+                  <input id="donate-name" name="donor_name" type="text" placeholder="Your Name" autoComplete="name" required />
                 </div>
                 <div className="form-group">
-                  <label>Phone Number</label>
-                  <input name="phone" type="tel" placeholder="Your Phone" required />
+                  <label htmlFor="donate-phone">Phone Number</label>
+                  <input id="donate-phone" name="phone" type="tel" placeholder="Your Phone" autoComplete="tel" required />
                 </div>
               </div>
 
               <div className="form-row">
                 <div className="form-group">
-                  <label>
+                  <label htmlFor="donate-email">
                     Email Address
-                    <span className="form-optional">(optional)</span>
+                    {!wantsReceipt ? <span className="form-optional">(optional)</span> : null}
                   </label>
-                  <input name="donor_email" type="email" placeholder="Your Email" />
+                  <input
+                    id="donate-email"
+                    name="donor_email"
+                    type="email"
+                    placeholder="Your Email"
+                    autoComplete="email"
+                    required={wantsReceipt}
+                  />
                 </div>
               </div>
 
               <div className="form-group">
-                <label>
-                  Postal Address
-                  <span className="form-optional">(optional, for 80G receipt)</span>
+                <label htmlFor="donate-wants-receipt" style={{ display: "flex", gap: "0.6rem", alignItems: "flex-start", cursor: "pointer" }}>
+                  <input
+                    id="donate-wants-receipt"
+                    type="checkbox"
+                    checked={wantsReceipt}
+                    onChange={(event) => setWantsReceipt(event.target.checked)}
+                    style={{ width: "auto", marginTop: "0.25rem" }}
+                  />
+                  <span>
+                    I want a tax-deduction (80G) receipt
+                    <span className="form-optional" style={{ display: "block" }}>
+                      We report your donation to the Income Tax department so you can claim the deduction. This needs your email, postal address and one ID number.
+                    </span>
+                  </span>
                 </label>
-                <textarea name="address" placeholder="Enter full address" rows={3}></textarea>
               </div>
+
+              {wantsReceipt ? (
+                <>
+                  <div className="form-group">
+                    <label htmlFor="donate-address">Postal Address</label>
+                    <textarea id="donate-address" name="address" placeholder="Enter full address" rows={3} autoComplete="street-address" required></textarea>
+                  </div>
+                  <div className="form-row">
+                    <div className="form-group">
+                      <label htmlFor="donate-id-type">ID Type</label>
+                      <select id="donate-id-type" name="id_type" defaultValue="PAN" required>
+                        <option value="PAN">PAN</option>
+                        <option value="Aadhaar">Aadhaar</option>
+                        <option value="Passport">Passport</option>
+                        <option value="Driving Licence">Driving Licence</option>
+                        <option value="Voter ID">Voter ID</option>
+                      </select>
+                    </div>
+                    <div className="form-group">
+                      <label htmlFor="donate-id-number">ID Number</label>
+                      <input id="donate-id-number" name="id_number" type="text" autoComplete="off" required style={{ textTransform: "uppercase" }} />
+                    </div>
+                  </div>
+                  <p className="form-optional" style={{ marginTop: "-0.5rem" }}>
+                    Your full name above must match the name on this ID exactly.
+                  </p>
+                </>
+              ) : null}
 
               <button type="submit" className="donate-submit-btn">
                 Donate
@@ -378,12 +441,12 @@ export default function Donate() {
 
               <p className="donate-security-text">
                 <ShieldCheck size={14} strokeWidth={2} />
-                80G tax exemption available. Please share payment details for
-                receipt processing.
+                Secure payment by Razorpay: UPI, cards or net banking. 80G
+                receipt available on request (tick the box above).
               </p>
 
               {formMessage ? (
-                <p className="donate-form-message">{formMessage}</p>
+                <p className="donate-form-message" role="status">{formMessage}</p>
               ) : null}
             </form>
           </div>
@@ -397,7 +460,7 @@ export default function Donate() {
             {[
               {
                 q: "Is my donation to Paryavaran Mitra tax-deductible?",
-                a: "Yes. Donations to Paryavaran Mitra are eligible for tax deduction under Section 80G of the Income Tax Act, India. A receipt will be emailed to you after your contribution is confirmed.",
+                a: "Yes. Donations to Paryavaran Mitra are eligible for tax deduction under Section 80G of the Income Tax Act, India. Tick \"I want a tax-deduction receipt\" and give your email, address and ID number, and the receipt will be emailed to you after your contribution is confirmed.",
               },
               {
                 q: "What does my donation fund?",
@@ -405,7 +468,7 @@ export default function Donate() {
               },
               {
                 q: "How can I donate to Paryavaran Mitra?",
-                a: "You can donate online via UPI QR code or card payment through our secure donation page. All amounts are accepted - even small contributions sustain our field work.",
+                a: "You can donate online by UPI, debit or credit card, or net banking through Razorpay's secure payment window (online donations start at Rs. 100), or by bank transfer using the details on this page.",
               },
             ].map(({ q, a }) => (
               <div className="donate-faq__item" key={q}>

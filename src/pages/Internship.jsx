@@ -135,18 +135,25 @@ export default function Internship() {
 
   async function handleSubmit(event) {
     event.preventDefault();
+    // Capture the form now: React clears event.currentTarget after the await,
+    // which made reset() throw.
+    const form = event.currentTarget;
     setFormStatus("");
-    const { error } = await submitApplication(event.currentTarget, "internship");
+    const { error } = await submitApplication(form, "internship");
     if (error) {
-      setFormStatus("Application could not be saved to the database. Please email us directly if this persists.");
+      setFormStatus(
+        error.code?.startsWith("resume_")
+          ? `${error.message} Your form was not submitted — please try again, or email your CV to us directly.`
+          : "Application could not be saved to the database. Please email us directly if this persists.",
+      );
     } else {
       setFormStatus("Application saved. Thank you for applying.");
-      event.currentTarget.reset();
+      form.reset();
     }
   }
 
   return (
-    <div className="career-subpage in-theme">
+    <main className="career-subpage in-theme">
       <SEO
         title="Internships"
         description="Internship programmes at Paryavaran Mitra. Work on real environmental issues alongside experienced practitioners in Ahmedabad."
@@ -157,7 +164,7 @@ export default function Internship() {
         eyebrow="Internship Program"
         title="Nurturing Future Leaders"
         subtitle="Internships for students across disciplines to learn environmental law, advocacy, education, research, and field documentation."
-        bgImage="https://paryavaranmitra.org.in/wp-content/uploads/2024/07/02.jpg"
+        bgImage="/gallery/02-gallery.jpg"
       >
         <div className="career-hero-features">
           <span><GraduationCap size={15} /> Mentorship</span>
@@ -303,8 +310,8 @@ export default function Internship() {
           <form className="recruitment-form" onSubmit={handleSubmit}>
             {openings.length ? (
               <div className="form-field">
-                <label>Opportunity Applying For</label>
-                <select name="opening_id">
+                <label htmlFor="in-opening_id">Opportunity Applying For</label>
+                <select id="in-opening_id" name="opening_id">
                   <option value="">General internship application</option>
                   {openings.map((opening) => (
                     <option key={opening.id} value={opening.id}>{opening.title}</option>
@@ -314,32 +321,32 @@ export default function Internship() {
             ) : null}
             <div className="form-grid">
               <div className="form-field">
-                <label>Full Name</label>
-                <input name="name" type="text" placeholder="Your full name" required />
+                <label htmlFor="in-name">Full Name</label>
+                <input id="in-name" name="name" type="text" placeholder="Your full name" required />
               </div>
               <div className="form-field">
-                <label>Email Address</label>
-                <input name="email" type="email" placeholder="your@email.com" required />
-              </div>
-            </div>
-            <div className="form-grid">
-              <div className="form-field">
-                <label>Phone Number</label>
-                <input name="phone" type="tel" placeholder="+91 XXXXX XXXXX" />
-              </div>
-              <div className="form-field">
-                <label>College / University</label>
-                <input name="institution" type="text" placeholder="Institution name" required />
+                <label htmlFor="in-email">Email Address</label>
+                <input id="in-email" name="email" type="email" placeholder="your@email.com" required />
               </div>
             </div>
             <div className="form-grid">
               <div className="form-field">
-                <label>Stream / Major</label>
-                <input name="stream" type="text" placeholder="e.g. Environmental Science, Law, Journalism" required />
+                <label htmlFor="in-phone">Phone Number</label>
+                <input id="in-phone" name="phone" type="tel" placeholder="+91 XXXXX XXXXX" />
               </div>
               <div className="form-field">
-                <label>Current Year of Study</label>
-                <select name="study_year" required>
+                <label htmlFor="in-institution">College / University</label>
+                <input id="in-institution" name="institution" type="text" placeholder="Institution name" required />
+              </div>
+            </div>
+            <div className="form-grid">
+              <div className="form-field">
+                <label htmlFor="in-stream">Stream / Major</label>
+                <input id="in-stream" name="stream" type="text" placeholder="e.g. Environmental Science, Law, Journalism" required />
+              </div>
+              <div className="form-field">
+                <label htmlFor="in-study_year">Current Year of Study</label>
+                <select id="in-study_year" name="study_year" required>
                   <option value="">Select year</option>
                   <option>1st Year</option>
                   <option>2nd Year</option>
@@ -351,8 +358,8 @@ export default function Internship() {
             </div>
             <div className="form-grid">
               <div className="form-field">
-                <label>Preferred Duration</label>
-                <select name="duration" required>
+                <label htmlFor="in-duration">Preferred Duration</label>
+                <select id="in-duration" name="duration" required>
                   <option value="">Select duration</option>
                   <option>4-6 weeks</option>
                   <option>2 months</option>
@@ -362,13 +369,13 @@ export default function Internship() {
                 </select>
               </div>
               <div className="form-field">
-                <label>Preferred Start Period</label>
-                <input name="start_period" type="text" placeholder="e.g. June 2026, flexible" />
+                <label htmlFor="in-start_period">Preferred Start Period</label>
+                <input id="in-start_period" name="start_period" type="text" placeholder="e.g. June 2026, flexible" />
               </div>
             </div>
             <div className="form-field">
-              <label>Which area of our work interests you most?</label>
-              <select name="interest_area" required>
+              <label htmlFor="in-interest_area">Which area of our work interests you most?</label>
+              <select id="in-interest_area" name="interest_area" required>
                 <option value="">Select an area</option>
                 <option>Environmental Public Hearings</option>
                 <option>Awareness & Education Programs</option>
@@ -379,21 +386,21 @@ export default function Internship() {
               </select>
             </div>
             <div className="form-field">
-              <label>Have you done any prior environmental or social work?</label>
-              <textarea name="prior_work" rows="2" placeholder="Clubs, projects, volunteer work, research, or informal experience..."></textarea>
+              <label htmlFor="in-prior_work">Have you done any prior environmental or social work?</label>
+              <textarea id="in-prior_work" name="prior_work" rows="2" placeholder="Clubs, projects, volunteer work, research, or informal experience..."></textarea>
             </div>
             <div className="form-field">
-              <label>What specific environmental issue are you most passionate about and why?</label>
-              <textarea name="environmental_issue" rows="4" placeholder="Be honest and specific. We are interested in your thinking and commitment."></textarea>
+              <label htmlFor="in-environmental_issue">What specific environmental issue are you most passionate about and why?</label>
+              <textarea id="in-environmental_issue" name="environmental_issue" rows="4" placeholder="Be honest and specific. We are interested in your thinking and commitment."></textarea>
             </div>
             <div className="form-field">
-              <label>Resume / CV or College Permission Letter <span className="form-field__optional">(optional — PDF or Word, max 5 MB)</span></label>
-              <input name="resume" type="file" accept=".pdf,.doc,.docx" className="form-input-file" />
+              <label htmlFor="in-resume">Resume / CV or College Permission Letter <span className="form-field__optional">(optional — PDF or Word, max 5 MB)</span></label>
+              <input id="in-resume" name="resume" type="file" accept=".pdf,.doc,.docx" className="form-input-file" />
             </div>
             <button type="submit" className="submit-btn in-btn">
               Apply for Internship <Send size={16} />
             </button>
-            {formStatus ? <p className="form-status">{formStatus}</p> : null}
+            {formStatus ? <p className="form-status" role="status">{formStatus}</p> : null}
           </form>
         </div>
       </section>
@@ -408,6 +415,6 @@ export default function Internship() {
           bio: selectedExperience.detail,
         } : null}
       />
-    </div>
+    </main>
   );
 }

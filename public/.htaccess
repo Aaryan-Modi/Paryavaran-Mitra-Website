@@ -3,6 +3,11 @@ Options -MultiViews
 RewriteEngine On
 RewriteBase /
 
+# Unknown URLs get a real 404 status; React still renders its "Page Not Found"
+# screen because index.html is served as the error page. (Previously every
+# unknown URL returned 200, so search engines could index error pages.)
+ErrorDocument 404 /index.html
+
 # Serve real files and directories directly.
 RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d
@@ -12,5 +17,23 @@ RewriteRule ^ - [END]
 RewriteRule ^(?:assets|gallery|images|interns)/ - [R=404,END]
 RewriteRule ^(?:robots\.txt|sitemap\.xml|site\.webmanifest|logo\.png|og-default\.jpg|favicon(?:\.ico|\.svg)?|apple-touch-icon(?:\.png)?|.*\.(?:avif|bmp|css|gif|ico|jpe?g|js|json|map|mjs|mp4|pdf|png|svg|txt|webmanifest|webp|xml))$ - [R=404,END]
 
-# React Router deep links resolve to the SPA entry point.
-RewriteRule ^ index.html [END]
+# Known React Router routes resolve to the SPA entry point with status 200.
+# Keep this list in sync with the <Route> paths in src/App.jsx.
+RewriteRule ^(?:about(?:/(?:vision|thrust-areas|team))?|contribute(?:/(?:full-time|part-time|internships))?|publications|media|newsletter-confirmed|donate|projects|privacy-policy|terms-and-conditions|refund-policy|admin(?:/.*)?)/?$ index.html [END]
+RewriteRule ^$ index.html [END]
+
+# Anything else is a real 404.
+RewriteRule ^ - [R=404,END]
+
+# Security headers (vercel.json defines the same set, but the live site is not
+# hosted on Vercel, so they were never sent).
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=63072000; includeSubDomains"
+  Header always set X-Frame-Options "DENY"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(self)"
+  # Report-Only first: watch the browser console on every page (and one test
+  # donation) for violations, then rename to Content-Security-Policy.
+  Header always set Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self' 'unsafe-inline' https://checkout.razorpay.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.razorpay.com https://lumberjack.razorpay.com; frame-src https://api.razorpay.com https://checkout.razorpay.com; object-src 'none'; base-uri 'self'; form-action 'self';"
+</IfModule>

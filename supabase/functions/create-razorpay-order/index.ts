@@ -24,10 +24,21 @@ serve(async (req) => {
       donor_email,
       donor_phone,
       tier,
-      message,
+      wants_receipt,
+      donor_address,
+      donor_id_type,
+      donor_id_number,
     } = await req.json();
 
-    if (!amount || !donor_name || !donor_phone) {
+    const amountNumber = Number(amount);
+    const receiptRequested = wants_receipt === true;
+    const missingReceiptDetails =
+      receiptRequested && (!donor_email || !donor_address || !donor_id_type || !donor_id_number);
+
+    if (
+      !Number.isFinite(amountNumber) || amountNumber < 100 ||
+      !donor_name || !donor_phone || missingReceiptDetails
+    ) {
 
       return new Response(
         JSON.stringify({
@@ -50,7 +61,7 @@ serve(async (req) => {
     });
 
     const options = {
-      amount: amount * 100,
+      amount: Math.round(amountNumber * 100), // Razorpay needs whole paise
       currency: "INR",
       receipt: `receipt_${Date.now()}`,
     };
@@ -68,20 +79,22 @@ serve(async (req) => {
         donor_name,
         donor_email,
         donor_phone,
-        amount,
+        amount: amountNumber,
         tier,
-        message,
+        wants_receipt: receiptRequested,
+        donor_address: receiptRequested ? String(donor_address).trim() : "",
+        donor_id_type: receiptRequested ? String(donor_id_type) : "",
+        donor_id_number: receiptRequested ? String(donor_id_number).trim().toUpperCase() : "",
         razorpay_order_id: order.id,
         payment_status: "pending",
       });
 
     if (error) {
-
+      console.error("payments insert failed:", error);
       return new Response(
         JSON.stringify({
           success: false,
-          message: "Database insert failed",
-          error,
+          message: "Could not start the payment. Please try again.",
         }),
         {
           headers: {
@@ -105,12 +118,12 @@ serve(async (req) => {
     );
 
   } catch (error) {
+    console.error("create-razorpay-order failed:", error);
 
     return new Response(
       JSON.stringify({
         success: false,
-        message: "Failed to create order",
-        error: error.message,
+        message: "Could not start the payment. Please try again.",
       }),
       {
         headers: {

@@ -50,7 +50,9 @@ serve(async (req) => {
     if (!brevoRes.ok) {
       const errDetail = await brevoRes.json().catch(() => ({}))
       console.error("Brevo API error:", errDetail)
-      return new Response(JSON.stringify({ error: errDetail.message || "Failed to subscribe with Brevo" }), {
+      // Never pass the provider's message to the browser: it can expose account
+      // details (e.g. Brevo's "unrecognised IP address" notice with an admin link).
+      return new Response(JSON.stringify({ error: "Subscription failed" }), {
         status: brevoRes.status,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       })
@@ -61,7 +63,7 @@ serve(async (req) => {
     })
   } catch (err) {
     console.error("Function error:", err)
-    return new Response(JSON.stringify({ error: err.message || "Internal server error" }), {
+    return new Response(JSON.stringify({ error: "Internal server error" }), {
       status: 500,
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     })

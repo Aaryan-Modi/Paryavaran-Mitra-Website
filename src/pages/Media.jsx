@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import PageHero from "../components/PageHero/PageHero";
 import SEO from "../components/SEO/SEO";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
@@ -72,18 +72,56 @@ function ImageViewer({ items, startIndex, onClose }) {
     return () => window.removeEventListener("keydown", handleKey);
   }, [goNext, goPrev, onClose]);
 
+  // Move focus into the dialog on open and give it back to the trigger on close.
+  const closeBtnRef = useRef(null);
   useEffect(() => {
+    const previouslyFocused = document.activeElement;
+    closeBtnRef.current?.focus();
     document.body.style.overflow = "hidden";
-    return () => { document.body.style.overflow = ""; };
+    return () => {
+      document.body.style.overflow = "";
+      if (previouslyFocused && typeof previouslyFocused.focus === "function") {
+        previouslyFocused.focus();
+      }
+    };
   }, []);
+
+  // Keep Tab inside the dialog.
+  const dialogRef = useRef(null);
+  const trapFocus = (e) => {
+    if (e.key !== "Tab" || !dialogRef.current) return;
+    const focusables = dialogRef.current.querySelectorAll("button");
+    if (!focusables.length) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  };
 
   const visibleCount = Math.min(4, items.length);
 
   return (
-    <div className="img-viewer" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <div
+      className="img-viewer"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Image viewer"
+      ref={dialogRef}
+      onKeyDown={trapFocus}
+    >
       <div className="img-viewer__backdrop" onClick={onClose} />
 
-      <button className="img-viewer__close" onClick={onClose} aria-label="Close viewer">
+      <button
+        ref={closeBtnRef}
+        className="img-viewer__close"
+        onClick={onClose}
+        aria-label="Close viewer"
+      >
         <X size={20} />
       </button>
 
@@ -108,7 +146,8 @@ function ImageViewer({ items, startIndex, onClose }) {
                 <div className="img-viewer__card-label">
                   <span>{item.label}</span>
                   <span className="img-viewer__card-counter">
-                    {stackOrder.indexOf(itemIndex) + 1} / {items.length}
+                    {/* The top card is always stackOrder[0]; show the photo's own position. */}
+                    {itemIndex + 1} / {items.length}
                   </span>
                 </div>
               )}
@@ -173,8 +212,8 @@ export default function Media() {
       <PageHero
         eyebrow="Archive"
         title="Media & Gallery"
-        subtitle="Photographs and media assets migrated from Paryavaran Mitra's original public archive."
-        bgImage={galleryItems[0]?.src || "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/01.jpg"}
+        subtitle="Photographs from Paryavaran Mitra's field work, programmes and events across Gujarat."
+        bgImage={galleryItems[0]?.src || "/gallery/01-gallery.jpg"}
       />
 
       <section className="media-gallery-section">

@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 
-Sitemap: https://paryavaranmitra.in/sitemap.xml
+Sitemap: https://paryavaranmitra.org.in/sitemap.xml

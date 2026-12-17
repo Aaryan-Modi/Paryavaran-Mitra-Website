@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { NavLink, Link, useLocation } from "react-router-dom";
 import { ChevronDown, Menu, X } from "lucide-react";
 import "./Navbar.css";
@@ -80,6 +80,37 @@ export default function Navbar() {
     return () => { document.body.style.overflow = ""; };
   }, [mobileOpen]);
 
+  // Keyboard support for the mobile drawer: Escape closes it and returns focus
+  // to the menu button; Tab stays inside the button + drawer while open.
+  const hamburgerRef = useRef(null);
+  const drawerRef = useRef(null);
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKey = (e) => {
+      if (e.key === "Escape") {
+        setMobileOpen(false);
+        hamburgerRef.current?.focus();
+        return;
+      }
+      if (e.key !== "Tab" || !drawerRef.current) return;
+      const items = [
+        hamburgerRef.current,
+        ...drawerRef.current.querySelectorAll("a[href], button"),
+      ].filter(Boolean);
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [mobileOpen]);
+
   const closeMobile = (path) => {
     setMobileOpen(false);
     resetRouteScroll(path);
@@ -87,12 +118,14 @@ export default function Navbar() {
 
   return (
     <>
-      <nav className={`navbar ${scrolled ? "navbar--scrolled" : ""}`}>
+      <nav className={`navbar ${scrolled ? "navbar--scrolled" : ""}`} aria-label="Main">
         {/* Hamburger — mobile only */}
         <button
+          ref={hamburgerRef}
           className="navbar__hamburger"
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileOpen}
+          aria-controls="mobile-menu"
           onClick={() => setMobileOpen((o) => !o)}
         >
           {mobileOpen ? <X size={22} /> : <Menu size={22} />}
@@ -103,7 +136,7 @@ export default function Navbar() {
           className="navbar__brand"
           onClick={() => resetRouteScroll("/")}
         >
-          <img src="/logo.png" alt="Logo" className="navbar__logo" />
+          <img src="/logo.png" alt="" className="navbar__logo" />
           <span>Paryavaran Mitra</span>
         </Link>
 
@@ -206,7 +239,13 @@ export default function Navbar() {
       {mobileOpen && (
         <div className="navbar__mobile-overlay" onClick={() => setMobileOpen(false)} />
       )}
-      <div className={`navbar__mobile-drawer ${mobileOpen ? "navbar__mobile-drawer--open" : ""}`}>
+      <div
+        id="mobile-menu"
+        ref={drawerRef}
+        className={`navbar__mobile-drawer ${mobileOpen ? "navbar__mobile-drawer--open" : ""}`}
+        aria-label="Site menu"
+        inert={!mobileOpen}
+      >
         <nav className="navbar__mobile-nav">
           <NavLink to="/" className={({ isActive }) => isActive ? "mobile-nav__link active" : "mobile-nav__link"} onClick={() => closeMobile("/")}>Home</NavLink>
           <NavLink to="/about" className={({ isActive }) => isActive ? "mobile-nav__link active" : "mobile-nav__link"} onClick={() => closeMobile("/about")}>About Us</NavLink>

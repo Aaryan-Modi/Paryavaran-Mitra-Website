@@ -13,7 +13,7 @@ const DEFAULT_FOOTER = {
   instagram_url: "https://www.instagram.com/paryavaran__mitra/",
   youtube_url: "https://www.youtube.com/channel/UCnioEwcmpxMU7DeywronzNA",
   linkedin_url:
-    "https://www.linkedin.com/company/paryavaran-mitra/?viewAsMember=true",
+    "https://www.linkedin.com/company/paryavaran-mitra/",
   human_quote:
     "We're always open to classrooms, collaborations, and conversations.",
   gujarati_quote: "વણ જોઈતું ન સંગ્રહીએ",
@@ -23,7 +23,6 @@ const DEFAULT_FOOTER = {
   g80_cert: "80G(5)389/PM/2016-17/587",
   cert_12aa: "AACTP8594L/713/15-16/T-917/12AA",
   guidestar_id: "690",
-  copyright_year: "2025",
   brand_tagline: "Gujarat-based environmental NGO working since 1997",
 };
 
@@ -83,16 +82,17 @@ export default function Footer() {
       setNlLoading(false);
 
       if (!res.ok || result.error) {
+        // Keep provider/server errors out of the UI (they can expose internal details).
         console.error("Newsletter subscribe error:", result.error);
         setNlError(
-          result.error || "Could not subscribe email. Please try again.",
+          "Sorry, we couldn't subscribe you right now. Please try again later.",
         );
       } else {
         setNlStep("pending");
       }
     } catch {
       setNlLoading(false);
-      setNlError("Network error. Please try again.");
+      setNlError("Network error. Please check your connection and try again.");
     }
   }
 
@@ -111,9 +111,9 @@ export default function Footer() {
           </div>
           <div className="footer__human-block">
             <p className="footer__human-line">"{fc("human_quote")}"</p>
-            <p className="footer__gujarati-quote">
+            <p className="footer__gujarati-quote" lang="gu">
               {fc("gujarati_quote")}
-              <span className="footer__gujarati-attr">
+              <span className="footer__gujarati-attr" lang="en">
                 {fc("gujarati_attr")}
               </span>
             </p>
@@ -279,8 +279,13 @@ export default function Footer() {
                   className="footer__newsletter-form"
                   onSubmit={handleSubscribe}
                 >
+                  <label htmlFor="footer-nl-email" className="visually-hidden">
+                    Email address
+                  </label>
                   <input
+                    id="footer-nl-email"
                     type="email"
+                    autoComplete="email"
                     placeholder="Email address"
                     value={nlEmail}
                     onChange={(e) => setNlEmail(e.target.value)}
@@ -290,7 +295,11 @@ export default function Footer() {
                     {nlLoading ? "..." : "Subscribe"}
                   </button>
                 </form>
-                {nlError && <p className="footer__nl-error">{nlError}</p>}
+                {nlError && (
+                  <p className="footer__nl-error" role="alert">
+                    {nlError}
+                  </p>
+                )}
               </>
             )}
           </div>
@@ -300,8 +309,8 @@ export default function Footer() {
 
         <div className="footer__bottom">
           <p className="footer__copy">
-            Copyright 1997-{fc("copyright_year")} Paryavaran Mitra. All rights
-            reserved.
+            Copyright 1997-{new Date().getFullYear()} Paryavaran Mitra. All
+            rights reserved.
           </p>
           <div className="footer__legal">
             <a href="/privacy-policy">Privacy Policy</a>
@@ -310,9 +319,6 @@ export default function Footer() {
             {" | "}
             <a href="/refund-policy">Refund Policy</a>
           </div>
-          <a href="/admin/login" className="footer__staff-link">
-            Staff Login
-          </a>
         </div>
       </div>
     </footer>

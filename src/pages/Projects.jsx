@@ -93,7 +93,7 @@ export default function Projects() {
         eyebrow="Our Work"
         title="Projects & Initiatives"
         subtitle="From Ahmedabad to 13 states — grassroots action, collaborative research, and policy advocacy for an ecologically just India."
-        bgImage="https://paryavaranmitra.org.in/wp-content/uploads/2024/07/06.jpg"
+        bgImage="/gallery/06-gallery.jpg"
         align="center"
       />
 

@@ -2,7 +2,7 @@ import { Helmet } from "react-helmet-async";
 
 export default function TermsAndConditions() {
   return (
-    <>
+    <main>
       <Helmet>
         <title>Terms &amp; Conditions – Paryavaran Mitra</title>
         <meta
@@ -165,6 +165,6 @@ export default function TermsAndConditions() {
           </a>
         </address>
       </section>
-    </>
+    </main>
   );
 }

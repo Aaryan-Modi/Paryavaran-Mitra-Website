@@ -11,18 +11,25 @@ export default function PartTime() {
 
   async function handleSubmit(event) {
     event.preventDefault();
+    // Capture the form now: React clears event.currentTarget after the await,
+    // which made reset() throw.
+    const form = event.currentTarget;
     setFormStatus("");
-    const { error } = await submitApplication(event.currentTarget, "part-time");
+    const { error } = await submitApplication(form, "part-time");
     if (error) {
-      setFormStatus("Inquiry could not be saved to the database. Please email us directly if this persists.");
+      setFormStatus(
+        error.code?.startsWith("resume_")
+          ? `${error.message} Your form was not submitted — please try again, or email your CV to us directly.`
+          : "Inquiry could not be saved to the database. Please email us directly if this persists.",
+      );
     } else {
       setFormStatus("Inquiry saved. Thank you for reaching out.");
-      event.currentTarget.reset();
+      form.reset();
     }
   }
 
   return (
-    <div className="career-subpage pt-theme">
+    <main className="career-subpage pt-theme">
       <SEO
         title="Part-Time Opportunities"
         description="Part-time positions at Paryavaran Mitra for environmental advocates, educators, and communicators."
@@ -33,7 +40,7 @@ export default function PartTime() {
         eyebrow="Expertise-Led"
         title="Flexible Contribution"
         subtitle="Designed for consultants, specialists, and advisors who want to drive change on their own terms."
-        bgImage="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1920"
+        bgImage="/gallery/12-gallery.jpg"
       >
         <div className="career-hero-features">
           <span><Clock size={15} /> Flexible Hours</span>
@@ -67,8 +74,8 @@ export default function PartTime() {
           <form className="recruitment-form" onSubmit={handleSubmit}>
             {openings.length ? (
               <div className="form-field">
-                <label>Role Applying For</label>
-                <select name="opening_id">
+                <label htmlFor="pt-opening_id">Role Applying For</label>
+                <select id="pt-opening_id" name="opening_id">
                   <option value="">General part-time inquiry</option>
                   {openings.map((opening) => (
                     <option key={opening.id} value={opening.id}>{opening.title}</option>
@@ -78,27 +85,27 @@ export default function PartTime() {
             ) : null}
             <div className="form-grid">
               <div className="form-field">
-                <label>Full Name</label>
-                <input name="name" type="text" placeholder="Your full name" required />
+                <label htmlFor="pt-name">Full Name</label>
+                <input id="pt-name" name="name" type="text" placeholder="Your full name" required />
               </div>
               <div className="form-field">
-                <label>Email Address</label>
-                <input name="email" type="email" placeholder="your@email.com" required />
+                <label htmlFor="pt-email">Email Address</label>
+                <input id="pt-email" name="email" type="email" placeholder="your@email.com" required />
               </div>
             </div>
             <div className="form-grid">
               <div className="form-field">
-                <label>Phone Number</label>
-                <input name="phone" type="tel" placeholder="+91 XXXXX XXXXX" />
+                <label htmlFor="pt-phone">Phone Number</label>
+                <input id="pt-phone" name="phone" type="tel" placeholder="+91 XXXXX XXXXX" />
               </div>
               <div className="form-field">
-                <label>Professional Title / Role</label>
-                <input name="professional_role" type="text" placeholder="e.g. Environmental Lawyer, GIS Analyst" required />
+                <label htmlFor="pt-professional_role">Professional Title / Role</label>
+                <input id="pt-professional_role" name="professional_role" type="text" placeholder="e.g. Environmental Lawyer, GIS Analyst" required />
               </div>
             </div>
             <div className="form-field">
-              <label>Primary Domain of Expertise</label>
-              <select name="domain" required>
+              <label htmlFor="pt-domain">Primary Domain of Expertise</label>
+              <select id="pt-domain" name="domain" required>
                 <option value="">Select domain</option>
                 <option>Environmental Law</option>
                 <option>GIS / Remote Sensing</option>
@@ -110,20 +117,20 @@ export default function PartTime() {
               </select>
             </div>
             <div className="form-field">
-              <label>What specific contribution do you have in mind?</label>
-              <textarea name="contribution" rows="3" placeholder="e.g. Legal research, curriculum design, documentation, communications..."></textarea>
+              <label htmlFor="pt-contribution">What specific contribution do you have in mind?</label>
+              <textarea id="pt-contribution" name="contribution" rows="3" placeholder="e.g. Legal research, curriculum design, documentation, communications..."></textarea>
             </div>
             <div className="form-field">
-              <label>Resume / CV <span className="form-field__optional">(optional — PDF or Word, max 5 MB)</span></label>
-              <input name="resume" type="file" accept=".pdf,.doc,.docx" className="form-input-file" />
+              <label htmlFor="pt-resume">Resume / CV <span className="form-field__optional">(optional — PDF or Word, max 5 MB)</span></label>
+              <input id="pt-resume" name="resume" type="file" accept=".pdf,.doc,.docx" className="form-input-file" />
             </div>
             <button type="submit" className="submit-btn pt-btn">
               Send Inquiry <Send size={16} />
             </button>
-            {formStatus ? <p className="form-status">{formStatus}</p> : null}
+            {formStatus ? <p className="form-status" role="status">{formStatus}</p> : null}
           </form>
         </div>
       </section>
-    </div>
+    </main>
   );
 }

@@ -86,7 +86,7 @@ const Contribute = () => {
   }, {});
 
   return (
-    <div className="contribute-page">
+    <main className="contribute-page">
       <SEO
         title="Contribute"
         description="Volunteer, intern, or partner with Paryavaran Mitra. Explore open roles and ways to support environmental work in Gujarat."
@@ -97,7 +97,7 @@ const Contribute = () => {
         eyebrow="Get Involved"
         title="Contribute to Environmental Change"
         subtitle="Your time and energy are the catalysts for sustained ecological balance."
-        bgImage="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=1920"
+        bgImage="/gallery/05-gallery.jpg"
       >
         <button
           onClick={() => setIsJoinMenuOpen(true)}
@@ -111,7 +111,7 @@ const Contribute = () => {
       {isJoinMenuOpen && (
         <div className="modal-overlay" onClick={() => setIsJoinMenuOpen(false)}>
           <div className="modal-container modal-container--roles" onClick={(e) => e.stopPropagation()}>
-            <button onClick={() => setIsJoinMenuOpen(false)} className="modal-close">
+            <button onClick={() => setIsJoinMenuOpen(false)} className="modal-close" aria-label="Close">
               <X size={24} />
             </button>
 
@@ -260,14 +260,14 @@ const Contribute = () => {
                 </div>
               ))}
               <div className="gc-nav">
-                <button onClick={prevSlide}><ChevronLeft size={24} /></button>
-                <button onClick={nextSlide}><ChevronRight size={24} /></button>
+                <button onClick={prevSlide} aria-label="Previous slide"><ChevronLeft size={24} /></button>
+                <button onClick={nextSlide} aria-label="Next slide"><ChevronRight size={24} /></button>
               </div>
             </div>
           </div>
         </div>
       </section>
-    </div>
+    </main>
   );
 };
 
