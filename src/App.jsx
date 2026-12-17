@@ -24,6 +24,7 @@ const PartTime           = lazy(() => import("./pages/PartTime"));
 const Internship         = lazy(() => import("./pages/Internship"));
 const Publications       = lazy(() => import("./pages/Publications"));
 const Media              = lazy(() => import("./pages/Media"));
+const News               = lazy(() => import("./pages/News"));
 const NewsletterConfirmed = lazy(() => import("./pages/NewsletterConfirmed"));
 const Donate             = lazy(() => import("./pages/Donate"));
 const Projects           = lazy(() => import("./pages/Projects"));
@@ -43,6 +44,7 @@ const AdminPayments       = lazy(() => import("./admin/pages/AdminPayments"));
 const AdminContent        = lazy(() => import("./admin/pages/AdminContent"));
 const AdminProjects       = lazy(() => import("./admin/pages/AdminProjects"));
 const AdminMedia          = lazy(() => import("./admin/pages/AdminMedia"));
+const AdminNews           = lazy(() => import("./admin/pages/AdminNews"));
 
 // ── Page-level fallback while lazy chunk is fetching ────────────
 function PageFallback() {
@@ -97,6 +99,7 @@ export default function App() {
           <Route path="/contribute/internships"  element={<PublicLayout><Internship /></PublicLayout>} />
           <Route path="/publications"            element={<PublicLayout><Publications /></PublicLayout>} />
           <Route path="/media"                   element={<PublicLayout><Media /></PublicLayout>} />
+          <Route path="/news"                    element={<PublicLayout><News /></PublicLayout>} />
           <Route path="/newsletter-confirmed"    element={<PublicLayout><NewsletterConfirmed /></PublicLayout>} />
           <Route path="/donate"                  element={<PublicLayout><Donate /></PublicLayout>} />
           <Route path="/projects"               element={<PublicLayout><Projects /></PublicLayout>} />
@@ -120,6 +123,7 @@ export default function App() {
             <Route path="content"                element={<AdminContent />} />
             <Route path="projects"               element={<AdminProjects />} />
             <Route path="media"                  element={<AdminMedia />} />
+            <Route path="news"                   element={<AdminNews />} />
           </Route>
 
           {/* ── 404 catch-all ── */}

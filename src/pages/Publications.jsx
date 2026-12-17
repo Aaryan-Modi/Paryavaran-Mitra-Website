@@ -2,7 +2,10 @@ import { useEffect, useState, useMemo } from "react";
 import PageHero from "../components/PageHero/PageHero";
 import { supabase } from "../lib/supabase";
 import SEO from "../components/SEO/SEO";
+import NewsItem from "../components/News/NewsItem";
+import useNews from "../lib/useNews";
 import "./Publications.css";
+import "./News.css";
 
 // Show nothing rather than "No description available." when staff leave it blank.
 const NO_DESCRIPTION_TEXT = "";
@@ -143,6 +146,7 @@ export default function Publications() {
   const [magazines, setMagazines] = useState([]);
   const [loading, setLoading] = useState(true);
   const [dbNotice, setDbNotice] = useState("");
+  const pressItems = useNews({ category: "press" });
 
   const years = useMemo(
     () => [...new Set(magazines.map((issue) => issue.year).filter(Boolean))],
@@ -430,8 +434,24 @@ export default function Publications() {
         </div>
       </section>
 
-
-
+      <section className="pub-press news-section">
+        <div className="pub-section-inner news-section__inner">
+          <h2 className="pub-section-heading">In the press</h2>
+          <p className="pub-press__intro">
+            Our Director, Mahesh Pandya, writes a weekly column, “Paryavaran Mitra”, in the Gujarati daily
+            Navgujarat Samay.
+          </p>
+          {pressItems.length ? (
+            <div className="news-list">
+              {pressItems.map((item) => (
+                <NewsItem key={item.id || item.slug} item={item} />
+              ))}
+            </div>
+          ) : (
+            <p className="pub-empty">No press items have been added yet.</p>
+          )}
+        </div>
+      </section>
     </main>
   );
 }

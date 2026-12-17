@@ -1,0 +1,26 @@
+﻿.news-section {
+  padding: var(--spacing-section) var(--container-padding);
+  background: var(--off-white);
+}
+
+.news-section__inner {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.news-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.news-empty {
+  color: var(--text-light);
+  text-align: center;
+}
+
+.pub-press__intro {
+  font-family: var(--font-sans);
+  color: var(--text-mid);
+  line-height: 1.6;
+  margin: 0 0 8px;
+}

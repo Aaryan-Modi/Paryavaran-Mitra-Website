@@ -19,7 +19,7 @@ RewriteRule ^(?:robots\.txt|sitemap\.xml|site\.webmanifest|logo\.png|og-default\
 
 # Known React Router routes resolve to the SPA entry point with status 200.
 # Keep this list in sync with the <Route> paths in src/App.jsx.
-RewriteRule ^(?:about(?:/(?:vision|thrust-areas|team))?|contribute(?:/(?:full-time|part-time|internships))?|publications|media|newsletter-confirmed|donate|projects|privacy-policy|terms-and-conditions|refund-policy|admin(?:/.*)?)/?$ index.html [END]
+RewriteRule ^(?:about(?:/(?:vision|thrust-areas|team))?|contribute(?:/(?:full-time|part-time|internships))?|publications|media|news|newsletter-confirmed|donate|projects|privacy-policy|terms-and-conditions|refund-policy|admin(?:/.*)?)/?$ index.html [END]
 RewriteRule ^$ index.html [END]
 
 # Anything else is a real 404.

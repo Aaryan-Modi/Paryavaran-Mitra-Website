@@ -147,6 +147,11 @@ export default function Footer() {
                 </a>
               </li>
               <li>
+                <a href="/news" className="footer__link">
+                  News
+                </a>
+              </li>
+              <li>
                 <a href="/projects" className="footer__link">
                   Projects
                 </a>

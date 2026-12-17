@@ -4,6 +4,7 @@ import Hero from "../components/Hero/Hero";
 import WhyNow from "../components/WhyNow/WhyNow";
 import ThrustAreasPreview from "../components/ThrustAreasPreview/ThrustAreasPreview";
 import ImpactNumbers from "../components/ImpactNumbers/ImpactNumbers";
+import HomeNews, { AwardStrip } from "../components/News/HomeNews";
 import SEO from "../components/SEO/SEO";
 import "./Home.css";
 
@@ -23,6 +24,7 @@ export default function Home() {
         path="/"
       />
       <Hero />
+      <AwardStrip />
       <ImpactNumbers />
       <WhyNow />
 
@@ -59,6 +61,7 @@ export default function Home() {
         </div>
       </section>
 
+      <HomeNews />
       <ThrustAreasPreview />
     </main>
   );
