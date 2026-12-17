@@ -21,18 +21,18 @@ import {
 import "./ThrustAreas.css";
 
 const originalMediaImages = [
-  "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/01.jpg",
-  "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/02.jpg",
-  "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/03-610x380-1.jpg",
-  "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/04-610x380-1.jpg",
-  "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/05.jpg",
-  "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/06.jpg",
-  "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/07-610x380-1.jpg",
-  "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/08-610x380-1.jpg",
-  "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/09-610x380-1.jpg",
-  "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/10-610x380-1.jpg",
-  "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/11-610x380-1.jpg",
-  "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/12-610x380-1.jpg",
+  "/gallery/01-gallery.jpg",
+  "/gallery/02-gallery.jpg",
+  "/gallery/03-gallery.jpg",
+  "/gallery/04-gallery.jpg",
+  "/gallery/05-gallery.jpg",
+  "/gallery/06-gallery.jpg",
+  "/gallery/07-gallery.jpg",
+  "/gallery/08-gallery.jpg",
+  "/gallery/09-gallery.jpg",
+  "/gallery/10-gallery.jpg",
+  "/gallery/11-gallery.jpg",
+  "/gallery/12-gallery.jpg",
 ];
 
 const thrustAreas = [
@@ -41,7 +41,7 @@ const thrustAreas = [
     title: "Environmental Public Hearing",
     label: "Environmental clearance and public participation",
     icon: Leaf,
-    image: "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/01.jpg",
+    image: "/gallery/01-gallery.jpg",
     summary:
       "Paryavaran Mitra's Environmental Public Hearing work is rooted in the Environmental Impact Assessment process, local participation and environmental justice across Gujarat.",
     quote:
@@ -93,7 +93,7 @@ const thrustAreas = [
     title: "Awareness Programs",
     label: "Public climate and ecological literacy",
     icon: BookOpen,
-    image: "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/02.jpg",
+    image: "/gallery/02-gallery.jpg",
     summary:
       "Awareness programs create public platforms for environmental discussion through lectures, school sessions and classroom-based ecological learning.",
     quote:
@@ -184,7 +184,7 @@ const thrustAreas = [
     title: "Training & Capacity Building",
     label: "Environmental law, pedagogy and field capacity",
     icon: Users,
-    image: "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/06.jpg",
+    image: "/gallery/06-gallery.jpg",
     summary:
       "Training work builds the capacity of community intermediaries, teachers, B.Ed students and social workers to understand environmental law, EIA processes and public participation.",
     quote:
@@ -292,7 +292,7 @@ const thrustAreas = [
     title: "Advocacy & Policy Intervention",
     label: "Law, policy and accountability",
     icon: Scale,
-    image: "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/07-610x380-1.jpg",
+    image: "/gallery/07-gallery.jpg",
     summary:
       "Advocacy work links local environmental harm with policy processes, legal remedies and public accountability.",
     quote:
@@ -320,6 +320,19 @@ const thrustAreas = [
           },
         ],
       },
+      {
+        title: "Landmark cases",
+        records: [
+          {
+            title: "Nakrawadi landfill, Rajkot (2013–2024)",
+            text: "Paryavaran Mitra petitioned the National Green Tribunal over pollution from the Rajkot municipal landfill at Nakrawadi, which affected the water, farmland and health of about 7,500 people in nearby villages. In December 2013 the Tribunal ordered the operating company to deposit Rs 25 lakh as compensation. On 7 May 2024 the Supreme Court disposed of the company's appeal and directed the Rajkot Collector to distribute the amount to the affected villages.",
+          },
+          {
+            title: "Ranjitnagar fluoride case, Panchmahal (1995)",
+            text: "Farmers of Ranjitnagar filed a public interest litigation in the Gujarat High Court (SCA 5280/1995) against fluoride pollution from a refrigerant gas plant that harmed groundwater and crops. The case showed that affected people need scientific evidence and organised support to win pollution cases, and it led to the founding of Paryavaran Mitra in 1997.",
+          },
+        ],
+      },
     ],
     mediaLabels: ["policy submissions", "legal follow-up", "public accountability records"],
   },
@@ -328,7 +341,7 @@ const thrustAreas = [
     title: "Networking & Collaboration",
     label: "Collective environmental action",
     icon: Network,
-    image: "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/08-610x380-1.jpg",
+    image: "/gallery/08-gallery.jpg",
     summary:
       "Paryavaran Mitra works as a bridge between grassroots groups, civil society organizations, educators, experts and public institutions.",
     quote:
@@ -364,7 +377,7 @@ const thrustAreas = [
     title: "International Engagement",
     label: "SDGs, CDM and climate forums",
     icon: Globe,
-    image: "https://paryavaranmitra.org.in/wp-content/uploads/2024/07/09-610x380-1.jpg",
+    image: "/gallery/09-gallery.jpg",
     summary:
       "International engagement connects local environmental evidence with sustainable development, climate negotiations and carbon-market accountability.",
     quote:
@@ -740,16 +753,6 @@ function ImageStrip({ section }) {
       <figure className="thrust-image-strip__primary">
         <img src={section.image} alt="" loading="lazy" />
       </figure>
-      <div className="thrust-image-strip__notes">
-        <div>
-          <span>Archive format</span>
-          <p>Future archival photographs can be added beside the exact programme or record they document.</p>
-        </div>
-        <div>
-          <span>Image use</span>
-          <p>Hearing, workshop, lecture, training, classroom, consultation and conference photographs have dedicated regions.</p>
-        </div>
-      </div>
     </div>
   );
 }
@@ -859,7 +862,7 @@ export default function ThrustAreas() {
         eyebrow="About / Thrust Areas"
         title="Thrust Areas"
         subtitle="An institutional archive of Paryavaran Mitra's environmental governance, education, training, advocacy, network and global engagement work."
-        bgImage="https://paryavaranmitra.org.in/wp-content/uploads/2024/07/06.jpg"
+        bgImage="/gallery/06-gallery.jpg"
         align="left"
       >
         <div className="thrust-hero__links">
@@ -874,13 +877,13 @@ export default function ThrustAreas() {
           <div className="thrust-intro__copy">
             <span className="thrust-kicker">
               <GraduationCap size={15} strokeWidth={1.7} />
-              Knowledge architecture
+              Our work in detail
             </span>
-            <h2>Archival records organized for careful reading.</h2>
+            <h2>Six areas of work, with records since 1998.</h2>
             <p>
-              The page keeps institutional facts, programme records and yearly
-              archives readable through expandable blocks, responsive timelines
-              and dedicated image regions for future documentation.
+              Environmental public hearings, education, enviro-legal advocacy,
+              training, networks and international participation, with
+              year-wise programme records for each area.
             </p>
           </div>
 

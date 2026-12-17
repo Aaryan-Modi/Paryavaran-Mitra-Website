@@ -2,9 +2,13 @@ import { useEffect, useState, useMemo } from "react";
 import PageHero from "../components/PageHero/PageHero";
 import { supabase } from "../lib/supabase";
 import SEO from "../components/SEO/SEO";
+import NewsItem from "../components/News/NewsItem";
+import useNews from "../lib/useNews";
 import "./Publications.css";
+import "./News.css";
 
-const NO_DESCRIPTION_TEXT = "No description available.";
+// Show nothing rather than "No description available." when staff leave it blank.
+const NO_DESCRIPTION_TEXT = "";
 
 function monthName(value) {
   if (!value) return "";
@@ -142,6 +146,7 @@ export default function Publications() {
   const [magazines, setMagazines] = useState([]);
   const [loading, setLoading] = useState(true);
   const [dbNotice, setDbNotice] = useState("");
+  const pressItems = useNews({ category: "press" });
 
   const years = useMemo(
     () => [...new Set(magazines.map((issue) => issue.year).filter(Boolean))],
@@ -242,7 +247,7 @@ export default function Publications() {
         eyebrow="Knowledge & Advocacy"
         title="Our Publications"
         subtitle="Books, toolkits, and Paryavaran Mitra magazines for environmental education, law, policy, and public awareness."
-        bgImage="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=1920"
+        bgImage="/gallery/09-gallery.jpg"
       />
 
       <section className="pub-magazines">
@@ -279,9 +284,11 @@ export default function Publications() {
                 <h3 className="pub-mag-highlight__title">
                   {latestMagazine.title}
                 </h3>
-                <p className="pub-mag-highlight__desc">
-                  {latestMagazine.description || NO_DESCRIPTION_TEXT}
-                </p>
+                {latestMagazine.description ? (
+                  <p className="pub-mag-highlight__desc">
+                    {latestMagazine.description}
+                  </p>
+                ) : null}
                 <a className="pub-card__cta" href={latestMagazine.href} target="_blank" rel="noreferrer">
                   Read latest issue
                 </a>
@@ -427,8 +434,24 @@ export default function Publications() {
         </div>
       </section>
 
-
-
+      <section className="pub-press news-section">
+        <div className="pub-section-inner news-section__inner">
+          <h2 className="pub-section-heading">In the press</h2>
+          <p className="pub-press__intro">
+            Our Director, Mahesh Pandya, writes a weekly column, “Paryavaran Mitra”, in the Gujarati daily
+            Navgujarat Samay.
+          </p>
+          {pressItems.length ? (
+            <div className="news-list">
+              {pressItems.map((item) => (
+                <NewsItem key={item.id || item.slug} item={item} />
+              ))}
+            </div>
+          ) : (
+            <p className="pub-empty">No press items have been added yet.</p>
+          )}
+        </div>
+      </section>
     </main>
   );
 }

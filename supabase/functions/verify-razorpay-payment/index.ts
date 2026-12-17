@@ -132,20 +132,10 @@ serve(async (req) => {
       .select();
 
     if (error) {
-      return new Response(
-        JSON.stringify({
-          success: false,
-          message: "Failed to update payment",
-          error,
-        }),
-        {
-          headers: {
-            ...corsHeaders,
-            "Content-Type": "application/json",
-          },
-          status: 500,
-        }
-      );
+      // The signature check above already proves the donor paid. Don't tell
+      // them it failed because our own bookkeeping update did; log it so staff
+      // can reconcile the row from the Razorpay dashboard.
+      console.error("payments update failed for order", razorpay_order_id, error);
     }
 
     return new Response(
@@ -162,11 +152,11 @@ serve(async (req) => {
       }
     );
   } catch (error) {
+    console.error("verify-razorpay-payment failed:", error);
     return new Response(
       JSON.stringify({
         success: false,
-        message: "Verification failed",
-        error: error.message,
+        message: "We could not confirm your payment. If money was deducted, please contact us with your payment ID.",
       }),
       {
         headers: {

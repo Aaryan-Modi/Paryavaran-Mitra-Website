@@ -2,7 +2,7 @@ import { useEffect, useState } from "react"
 import { NavLink, Outlet, useNavigate } from "react-router-dom"
 import {
   LayoutDashboard, Leaf, FileText, Briefcase, ClipboardList,
-  HandCoins, PenLine, Users, Image
+  HandCoins, PenLine, Users, Image, Newspaper
 } from "lucide-react"
 import { supabase } from "../lib/supabase"
 import "./AdminLayout.css"
@@ -10,6 +10,7 @@ import "./AdminLayout.css"
 const NAV = [
   { to: "/admin", label: "Dashboard", Icon: LayoutDashboard, end: true },
   { to: "/admin/projects", label: "Projects", Icon: Leaf },
+  { to: "/admin/news", label: "News & Press", Icon: Newspaper },
   { to: "/admin/publications", label: "Publications", Icon: FileText },
   { to: "/admin/openings", label: "Job Openings", Icon: Briefcase },
   { to: "/admin/applications", label: "Applications", Icon: ClipboardList },

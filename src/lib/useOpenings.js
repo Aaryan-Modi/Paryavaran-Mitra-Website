@@ -70,20 +70,38 @@ export function useAllOpenings() {
   return { openings, loading };
 }
 
+const RESUME_MAX_BYTES = 5 * 1024 * 1024;
+const RESUME_TYPES = [
+  "application/pdf",
+  "application/msword",
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+];
+
+// Uploads to the private "resumes" bucket (see migration 008) and returns the
+// storage path. Admins open it through a short-lived signed URL.
 async function uploadResume(file) {
-  if (!supabase || !file || file.size === 0) return "";
+  if (!supabase || !file || file.size === 0) return { path: "" };
+
+  if (file.size > RESUME_MAX_BYTES) {
+    return { error: { code: "resume_too_large", message: "Resume is larger than 5 MB." } };
+  }
+  if (file.type && !RESUME_TYPES.includes(file.type)) {
+    return { error: { code: "resume_bad_type", message: "Resume must be a PDF or Word file." } };
+  }
 
   const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
   const path = `${Date.now()}-${safeName}`;
 
   const { error } = await supabase.storage
     .from("resumes")
-    .upload(path, file, { upsert: false });
+    .upload(path, file, { upsert: false, contentType: file.type || undefined });
 
-  if (error) return "";
+  if (error) {
+    console.error("Resume upload failed:", error);
+    return { error: { code: "resume_upload_failed", message: "Resume could not be uploaded." } };
+  }
 
-  const { data } = supabase.storage.from("resumes").getPublicUrl(path);
-  return data?.publicUrl || "";
+  return { path };
 }
 
 export async function submitApplication(formElement) {
@@ -95,7 +113,14 @@ export async function submitApplication(formElement) {
   const selectedOpening = String(formData.get("opening_id") || "");
   const resumeFile = formData.get("resume");
 
-  const resumeUrl = resumeFile instanceof File ? await uploadResume(resumeFile) : "";
+  // Previously an upload failure was swallowed and the application still showed
+  // "saved". Now the application is not submitted unless the resume is stored.
+  let resumeUrl = "";
+  if (resumeFile instanceof File && resumeFile.size > 0) {
+    const upload = await uploadResume(resumeFile);
+    if (upload.error) return { error: upload.error };
+    resumeUrl = upload.path;
+  }
 
   const coverParts = [];
   for (const [key, value] of formData.entries()) {

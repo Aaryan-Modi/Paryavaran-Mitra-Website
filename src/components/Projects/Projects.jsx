@@ -17,7 +17,7 @@ const projects = [
         id: "green-catalyst",
         title: "Green Catalyst Programme",
         subtitle: "Our flagship youth-led initiative.",
-        body: "We train enthusiastic college students from diverse disciplines to become informed changemakers. Green Catalysts independently design public discussions, community outreach, and environmental observances. In 2017-18, 35 trained students organized 43 environmental awareness programmes in adopted schools and villages.",
+        body: "We train enthusiastic college students from diverse disciplines to become informed changemakers. Green Catalysts independently design public discussions, community outreach, and environmental observances. In 2026 the programme received the Climate Change Award 2026-27 from the Climate Change Department, Government of Gujarat.",
     },
     {
         id: "carbon-markets",

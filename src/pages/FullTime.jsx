@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Send, CheckCircle } from 'lucide-react';
+import { Send } from 'lucide-react';
 import PageHero from '../components/PageHero/PageHero';
 import { submitApplication, useOpenings } from '../lib/useOpenings';
 import SEO from '../components/SEO/SEO';
@@ -11,18 +11,25 @@ export default function FullTime() {
 
   async function handleSubmit(event) {
     event.preventDefault();
+    // Capture the form now: React clears event.currentTarget after the await,
+    // which made reset() throw.
+    const form = event.currentTarget;
     setFormStatus("");
-    const { error } = await submitApplication(event.currentTarget, "full-time");
+    const { error } = await submitApplication(form, "full-time");
     if (error) {
-      setFormStatus("Application could not be saved to the database. Please email us directly if this persists.");
+      setFormStatus(
+        error.code?.startsWith("resume_")
+          ? `${error.message} Your form was not submitted — please try again, or email your CV to us directly.`
+          : "Application could not be saved to the database. Please email us directly if this persists.",
+      );
     } else {
       setFormStatus("Application saved. Thank you for applying.");
-      event.currentTarget.reset();
+      form.reset();
     }
   }
 
   return (
-    <div className="career-subpage ft-theme">
+    <main className="career-subpage ft-theme">
       <SEO
         title="Full-Time Opportunities"
         description="Full-time roles at Paryavaran Mitra — environmental researchers, programme officers, and field coordinators."
@@ -33,13 +40,11 @@ export default function FullTime() {
         eyebrow="Career Path"
         title="Full-Time Impact"
         subtitle="Join our core mission. Dedicated professionals who commit to long-term environmental restoration and community leadership."
-        bgImage="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1920"
+        bgImage="/gallery/06-gallery.jpg"
       >
-        <div className="career-hero-features">
-          <span><CheckCircle size={15} /> Health Benefits</span>
-          <span><CheckCircle size={15} /> Annual Research Grants</span>
-          <span><CheckCircle size={15} /> Paid Impact Leave</span>
-        </div>
+        {/* Benefit badges ("Health Benefits", "Annual Research Grants",
+            "Paid Impact Leave") removed: not confirmed by the NGO. Re-add only
+            benefits the NGO actually offers. */}
       </PageHero>
 
       {openings.length ? (
@@ -67,8 +72,8 @@ export default function FullTime() {
           <form className="recruitment-form" onSubmit={handleSubmit}>
             {openings.length ? (
               <div className="form-field">
-                <label>Role Applying For</label>
-                <select name="opening_id">
+                <label htmlFor="ft-opening_id">Role Applying For</label>
+                <select id="ft-opening_id" name="opening_id">
                   <option value="">General full-time application</option>
                   {openings.map((opening) => (
                     <option key={opening.id} value={opening.id}>{opening.title}</option>
@@ -78,28 +83,28 @@ export default function FullTime() {
             ) : null}
             <div className="form-grid">
               <div className="form-field">
-                <label>Full Name</label>
-                <input name="name" type="text" placeholder="Your full name" required />
+                <label htmlFor="ft-name">Full Name</label>
+                <input id="ft-name" name="name" type="text" placeholder="Your full name" required />
               </div>
               <div className="form-field">
-                <label>Email Address</label>
-                <input name="email" type="email" placeholder="your@email.com" required />
-              </div>
-            </div>
-            <div className="form-grid">
-              <div className="form-field">
-                <label>Phone Number</label>
-                <input name="phone" type="tel" placeholder="+91 XXXXX XXXXX" required />
-              </div>
-              <div className="form-field">
-                <label>Years of Relevant Experience</label>
-                <input name="experience" type="text" placeholder="e.g. 4 years" required />
+                <label htmlFor="ft-email">Email Address</label>
+                <input id="ft-email" name="email" type="email" placeholder="your@email.com" required />
               </div>
             </div>
             <div className="form-grid">
               <div className="form-field">
-                <label>Domain / Specialisation</label>
-                <select name="domain" required>
+                <label htmlFor="ft-phone">Phone Number</label>
+                <input id="ft-phone" name="phone" type="tel" placeholder="+91 XXXXX XXXXX" required />
+              </div>
+              <div className="form-field">
+                <label htmlFor="ft-experience">Years of Relevant Experience</label>
+                <input id="ft-experience" name="experience" type="text" placeholder="e.g. 4 years" required />
+              </div>
+            </div>
+            <div className="form-grid">
+              <div className="form-field">
+                <label htmlFor="ft-domain">Domain / Specialisation</label>
+                <select id="ft-domain" name="domain" required>
                   <option value="">Select your primary domain</option>
                   <option>Environmental Law & Policy</option>
                   <option>Environmental Education</option>
@@ -111,37 +116,37 @@ export default function FullTime() {
                 </select>
               </div>
               <div className="form-field">
-                <label>Current or Most Recent Organisation</label>
-                <input name="organization" type="text" placeholder="Organisation name" />
+                <label htmlFor="ft-organization">Current or Most Recent Organisation</label>
+                <input id="ft-organization" name="organization" type="text" placeholder="Organisation name" />
               </div>
             </div>
             <div className="form-field">
-              <label>LinkedIn / Portfolio URL</label>
-              <input name="portfolio" type="url" placeholder="https://" />
+              <label htmlFor="ft-portfolio">LinkedIn / Portfolio URL</label>
+              <input id="ft-portfolio" name="portfolio" type="url" placeholder="https://" />
             </div>
             <div className="form-field">
-              <label>Preferred Location / Open to Relocation?</label>
-              <input name="location" type="text" placeholder="e.g. Ahmedabad, open to relocation" />
+              <label htmlFor="ft-location">Preferred Location / Open to Relocation?</label>
+              <input id="ft-location" name="location" type="text" placeholder="e.g. Ahmedabad, open to relocation" />
             </div>
             <div className="form-field">
-              <label>Describe one environmental issue in Gujarat you feel is critically under-addressed</label>
-              <textarea name="issue" rows="3" placeholder="Be specific - what is the problem and what needs to happen?"></textarea>
+              <label htmlFor="ft-issue">Describe one environmental issue in Gujarat you feel is critically under-addressed</label>
+              <textarea id="ft-issue" name="issue" rows="3" placeholder="Be specific - what is the problem and what needs to happen?"></textarea>
             </div>
             <div className="form-field">
-              <label>What is your long-term vision for this role?</label>
-              <textarea name="vision" rows="4" placeholder="Tell us how you see your work here contributing to lasting change..."></textarea>
+              <label htmlFor="ft-vision">What is your long-term vision for this role?</label>
+              <textarea id="ft-vision" name="vision" rows="4" placeholder="Tell us how you see your work here contributing to lasting change..."></textarea>
             </div>
             <div className="form-field">
-              <label>Resume / CV <span className="form-field__optional">(optional — PDF or Word, max 5 MB)</span></label>
-              <input name="resume" type="file" accept=".pdf,.doc,.docx" className="form-input-file" />
+              <label htmlFor="ft-resume">Resume / CV <span className="form-field__optional">(optional — PDF or Word, max 5 MB)</span></label>
+              <input id="ft-resume" name="resume" type="file" accept=".pdf,.doc,.docx" className="form-input-file" />
             </div>
             <button type="submit" className="submit-btn ft-btn">
               Submit Application <Send size={16} />
             </button>
-            {formStatus ? <p className="form-status">{formStatus}</p> : null}
+            {formStatus ? <p className="form-status" role="status">{formStatus}</p> : null}
           </form>
         </div>
       </section>
-    </div>
+    </main>
   );
 }

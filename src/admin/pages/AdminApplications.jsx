@@ -10,6 +10,24 @@ const initialFilters = {
   kind: "all",
 }
 
+// New applications store the path inside the private "resumes" bucket;
+// older rows may hold a full URL. Paths are opened through a 10-minute signed URL.
+async function openResume(resumeUrl) {
+  if (/^https?:\/\//.test(resumeUrl)) {
+    window.open(resumeUrl, "_blank", "noopener")
+    return
+  }
+  const win = window.open("", "_blank")
+  const { data, error } = await supabase.storage.from("resumes").createSignedUrl(resumeUrl, 600)
+  if (error || !data?.signedUrl) {
+    if (win) win.close()
+    window.alert("Could not open this resume. It may have been deleted.")
+    return
+  }
+  if (win) win.location.href = data.signedUrl
+  else window.location.href = data.signedUrl
+}
+
 function formatDate(value) {
   if (!value) return "-"
   return new Intl.DateTimeFormat("en-IN", {
@@ -298,7 +316,7 @@ export default function AdminApplications() {
                     </td>
                     <td>
                       {application.resume_url ? (
-                        <a className="admin-link" href={application.resume_url} target="_blank" rel="noreferrer">View PDF</a>
+                        <button type="button" className="admin-link" onClick={() => openResume(application.resume_url)} style={{ background: "none", border: 0, padding: 0, cursor: "pointer" }}>View resume</button>
                       ) : (
                         <span style={{ color: "var(--text-mid)" }}>—</span>
                       )}
@@ -400,15 +418,14 @@ export default function AdminApplications() {
             <div className="admin-modal-section-label">Resume / CV</div>
             {selectedApplication.resume_url ? (
               <div className="admin-detail-block">
-                <a
+                <button
+                  type="button"
                   className="admin-btn admin-btn--primary"
-                  href={selectedApplication.resume_url}
-                  target="_blank"
-                  rel="noreferrer"
-                  style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", textDecoration: "none" }}
+                  onClick={() => openResume(selectedApplication.resume_url)}
+                  style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem" }}
                 >
-                  Open Resume PDF
-                </a>
+                  Open Resume
+                </button>
               </div>
             ) : (
               <p style={{ color: "var(--text-mid)", fontSize: "0.875rem", padding: "0.5rem 0" }}>No resume attached.</p>

@@ -124,8 +124,10 @@ export default function AdminPublications() {
       month: form.month ? Number(form.month) : null,
       description: form.description.trim(),
       pdf_url: normalizedPdfUrl,
-      cover_url: "",
     }
+    // Don't wipe an existing cover when editing (cover_url was reset to "" on
+    // every save). New rows start without a cover.
+    if (!editingPublication) payload.cover_url = ""
 
     const query = editingPublication
       ? supabase.from("publications").update(payload).eq("id", editingPublication.id)

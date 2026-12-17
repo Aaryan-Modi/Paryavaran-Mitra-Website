@@ -2,6 +2,8 @@ import { useRef, useState, useEffect } from "react";
 import { useInView } from "react-intersection-observer";
 import "./ImpactNumbers.css";
 
+const FOUNDING_YEAR = 1997;
+
 const stats = [
   {
     number: 939,
@@ -10,8 +12,9 @@ const stats = [
     micro: "Monitored to ensure community voices are heard and recorded",
   },
   {
-    number: 25,
-    suffix: "+",
+    // Calculated so it never goes stale (was hard-coded "25+").
+    number: new Date().getFullYear() - FOUNDING_YEAR,
+    suffix: "",
     label: "Years of Practice",
     micro: "Of sustained environmental advocacy and action",
   },
@@ -24,12 +27,15 @@ const stats = [
 ];
 
 function useCountUp(target, duration, shouldStart) {
-  const [count, setCount] = useState(0);
+  // Start from the real value so screenshots, crawlers and slow devices never
+  // see "0+"; the count-up runs only as an enhancement once visible.
+  const [count, setCount] = useState(target);
   const hasRun = useRef(false);
 
   useEffect(() => {
     if (!shouldStart || hasRun.current) return;
     hasRun.current = true;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
 
     const start = performance.now();
     const tick = (now) => {

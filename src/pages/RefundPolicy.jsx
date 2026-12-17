@@ -2,7 +2,7 @@ import { Helmet } from "react-helmet-async";
 
 export default function RefundPolicy() {
   return (
-    <>
+    <main>
       <Helmet>
         <title>Refund &amp; Cancellation Policy – Paryavaran Mitra</title>
         <meta
@@ -142,6 +142,6 @@ export default function RefundPolicy() {
           Phone: +91 97148 39280
         </address>
       </section>
-    </>
+    </main>
   );
 }

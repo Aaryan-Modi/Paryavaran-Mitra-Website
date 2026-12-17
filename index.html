@@ -11,43 +11,47 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#3a5a40" />
 
-    <!-- ── Primary SEO ── -->
-    <title>Paryavaran Mitra – Environmental NGO, Ahmedabad</title>
-    <meta
+    <!-- ── Primary SEO ──
+         Static fallbacks for crawlers and link previews that do not run JavaScript.
+         Tags marked data-static-seo are removed in src/main.jsx before React mounts,
+         so react-helmet-async (React 19 hoisting) does not create duplicate
+         <title>/description/canonical/OG tags. -->
+    <title data-static-seo>Paryavaran Mitra – Environmental NGO, Ahmedabad</title>
+    <meta data-static-seo
       name="description"
       content="Paryavaran Mitra is a Gujarat-based environmental NGO working on ecological justice, environmental education, and policy advocacy since 1997. Observer to UNFCCC. ECOSOC Consultative Status."
     />
     <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://paryavaranmitra.in" />
+    <link data-static-seo rel="canonical" href="https://paryavaranmitra.org.in/" />
 
     <!-- ── Open Graph (static defaults — overridden per-page by react-helmet) ── -->
-    <meta property="og:type" content="website" />
+    <meta data-static-seo property="og:type" content="website" />
     <meta property="og:site_name" content="Paryavaran Mitra" />
     <meta property="og:locale" content="en_IN" />
-    <meta property="og:title" content="Paryavaran Mitra – Environmental NGO, Ahmedabad" />
-    <meta
+    <meta data-static-seo property="og:title" content="Paryavaran Mitra – Environmental NGO, Ahmedabad" />
+    <meta data-static-seo
       property="og:description"
       content="Gujarat-based environmental NGO working on ecological justice, environmental education, and sustainability since 1997. Observer to UNFCCC. ECOSOC Consultative Status."
     />
-    <meta
+    <meta data-static-seo
       property="og:image"
-      content="https://paryavaranmitra.in/og-default.jpg"
+      content="https://paryavaranmitra.org.in/og-default.jpg"
     />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:url" content="https://paryavaranmitra.in" />
+    <meta data-static-seo property="og:image:width" content="1200" />
+    <meta data-static-seo property="og:image:height" content="630" />
+    <meta data-static-seo property="og:url" content="https://paryavaranmitra.org.in/" />
 
     <!-- ── Twitter / X Card (static defaults) ── -->
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta data-static-seo name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@ParyavaranMitra" />
-    <meta name="twitter:title" content="Paryavaran Mitra – Environmental NGO, Ahmedabad" />
-    <meta
+    <meta data-static-seo name="twitter:title" content="Paryavaran Mitra – Environmental NGO, Ahmedabad" />
+    <meta data-static-seo
       name="twitter:description"
       content="Gujarat-based environmental NGO working on ecological justice, environmental education, and sustainability since 1997."
     />
-    <meta
+    <meta data-static-seo
       name="twitter:image"
-      content="https://paryavaranmitra.in/og-default.jpg"
+      content="https://paryavaranmitra.org.in/og-default.jpg"
     />
 
     <!-- ── Google Fonts — trimmed weights to what's actually used ── -->

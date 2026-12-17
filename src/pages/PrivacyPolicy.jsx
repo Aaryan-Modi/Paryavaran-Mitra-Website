@@ -2,7 +2,7 @@ import { Helmet } from "react-helmet-async";
 
 export default function PrivacyPolicy() {
   return (
-    <>
+    <main>
       <Helmet>
         <title>Privacy Policy – Paryavaran Mitra</title>
         <meta
@@ -32,7 +32,7 @@ export default function PrivacyPolicy() {
           India (Registration No. E/20934/Ahmedabad). We are committed to
           protecting the personal information of everyone who interacts with our
           website at{" "}
-          <a href="https://paryavaranmitra.in">paryavaranmitra.in</a> ("
+          <a href="https://paryavaranmitra.org.in">paryavaranmitra.org.in</a> ("
           <strong>Site</strong>"). This Policy is framed in accordance with
           India's{" "}
           <strong>Digital Personal Data Protection Act 2023 (DPDP Act)</strong>{" "}
@@ -271,6 +271,6 @@ export default function PrivacyPolicy() {
           Phone: +91 97148 39280
         </address>
       </section>
-    </>
+    </main>
   );
 }

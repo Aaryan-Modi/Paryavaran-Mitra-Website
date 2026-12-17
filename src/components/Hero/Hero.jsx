@@ -41,7 +41,13 @@ export default function Hero() {
         <div className="hero__filmstrip">
           {[...images, ...images].map((img, i) => (
             <div className="hero__film-frame" key={i}>
-              <img src={img.src} alt={img.alt} />
+              {/* Decorative strip (aria-hidden). Only the first frames load up front. */}
+              <img
+                src={img.src}
+                alt=""
+                loading={i < 4 ? "eager" : "lazy"}
+                decoding="async"
+              />
             </div>
           ))}
         </div>

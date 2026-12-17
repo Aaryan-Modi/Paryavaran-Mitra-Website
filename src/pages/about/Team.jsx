@@ -144,20 +144,8 @@ const advisorsData = [
   },
 ];
 
-const contributorsData = [
-  {
-    name: "Contributors / Team",
-    role: "Programme contributors, volunteers, interns, and collaborators",
-    tagline: "Original page currently lists this category without individual names",
-    photoUrl: "",
-    hidePhoto: true,
-    bio: [
-      "The original Contributors / Team page is present in the navigation but does not publish an individual roster in the available page content.",
-      "This section is reserved for verified programme contributors, staff, volunteers, interns, and collaborators once their names, roles, and permissions are confirmed.",
-      "Until then, the page avoids adding placeholder staff identities.",
-    ],
-  },
-];
+// Contributors are shown only when real people are added in the admin (team_members table).
+
 
 export default function Team() {
   const [selectedPerson, setSelectedPerson] = useState(null);
@@ -190,7 +178,8 @@ export default function Team() {
           role: member.role || "Team Member",
           tagline: member.role || "Paryavaran Mitra",
           photoUrl: member.photo_url || "",
-          hidePhoto: true,
+          // Show uploaded photos (previously always hidden).
+          hidePhoto: !member.photo_url,
           bio: member.bio
             ? member.bio.split(/\n{2,}/).map((paragraph) => paragraph.trim()).filter(Boolean)
             : [`${member.name} is listed as ${member.role || "a team member"} in the database.`],
@@ -220,7 +209,7 @@ export default function Team() {
       directors: directors.length ? directors : directorData,
       trustees: trustees.length ? trustees : trusteesData,
       advisors: advisors.length ? advisors : advisorsData,
-      contributors: contributors.length ? contributors : contributorsData,
+      contributors,
     };
   }, [dbMembers]);
 
@@ -232,8 +221,11 @@ export default function Team() {
         path="/about/team"
         breadcrumbs={[{ name: "Home", url: "/" }, { name: "About", url: "/about" }, { name: "Our Team", url: "/about/team" }]}
       />
-      <div className="team-page__print-area">
-        <h1>Paryavaran Mitra - Governance, Advisors & Team</h1>
+      {/* Print-only heading: not an <h1>, so the page keeps a single H1. */}
+      <div className="team-page__print-area" aria-hidden="true">
+        <p style={{ fontSize: "1.6rem", fontWeight: 700, margin: 0 }}>
+          Paryavaran Mitra - Governance, Advisors & Team
+        </p>
       </div>
 
       <header className="team-page__header">
@@ -260,7 +252,7 @@ export default function Team() {
                 className="team-governance__print"
                 onClick={() => window.print()}
               >
-                Download PDF
+                Print / Save as PDF
               </button>
             </div>
 
@@ -281,7 +273,7 @@ export default function Team() {
             <TeamCarousel
               members={dynamicTeam.directors}
               onMemberClick={(person) => setSelectedPerson(person)}
-              showPhotos={false}
+              showPhotos={dynamicTeam.directors.some((m) => m.photoUrl && !m.hidePhoto)}
             />
           </div>
 
@@ -300,7 +292,7 @@ export default function Team() {
             <TeamCarousel
               members={dynamicTeam.trustees}
               onMemberClick={(person) => setSelectedPerson(person)}
-              showPhotos={false}
+              showPhotos={dynamicTeam.trustees.some((m) => m.photoUrl && !m.hidePhoto)}
             />
           </div>
 
@@ -311,28 +303,23 @@ export default function Team() {
             <TeamCarousel
               members={dynamicTeam.advisors}
               onMemberClick={(person) => setSelectedPerson(person)}
-              showPhotos={false}
+              showPhotos={dynamicTeam.advisors.some((m) => m.photoUrl && !m.hidePhoto)}
             />
           </div>
 
-          <hr className="team-divider" />
-
-          <div className="team-section team-contributors">
-            <h2 className="team-section__title">Contributors / Team</h2>
-            {!dbMembers.length ? <div className="team-contributors__note">
-              <p>
-                The original website includes a Contributors / Team page, but
-                the available page content does not publish individual names.
-                This section is therefore kept as a verified category rather
-                than filled with placeholder staff.
-              </p>
-            </div> : null}
-            <TeamCarousel
-              members={dynamicTeam.contributors}
-              onMemberClick={(person) => setSelectedPerson(person)}
-              showPhotos={false}
-            />
-          </div>
+          {dynamicTeam.contributors.length > 0 ? (
+            <>
+              <hr className="team-divider" />
+              <div className="team-section team-contributors">
+                <h2 className="team-section__title">Contributors / Team</h2>
+                <TeamCarousel
+                  members={dynamicTeam.contributors}
+                  onMemberClick={(person) => setSelectedPerson(person)}
+                  showPhotos={dynamicTeam.contributors.some((m) => m.photoUrl && !m.hidePhoto)}
+                />
+              </div>
+            </>
+          ) : null}
         </div>
       </section>
 
