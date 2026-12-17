@@ -28,7 +28,7 @@ export default function News() {
           {items.length ? (
             <div className="news-list">
               {items.map((item) => (
-                <NewsItem key={item.id || item.slug} item={item} />
+                <NewsItem key={item.id || item.slug} item={item} headingLevel={2} />
               ))}
             </div>
           ) : (

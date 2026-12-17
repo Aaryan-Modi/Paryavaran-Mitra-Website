@@ -11,12 +11,13 @@ function localNews(category, limit) {
 
 /**
  * Published news items, newest first.
- * Reads the `news` table (RLS lets the public see only status = 'published');
- * falls back to src/data/news.js when Supabase is not configured, the table
- * does not exist yet, or it has no rows.
+ * Reads the `news` table (RLS lets the public see only status = 'published').
+ * Falls back to src/data/news.js only when Supabase is not configured or the
+ * query fails (e.g. migration 009 not run yet). An empty result is respected,
+ * so unpublishing or deleting items in /admin/news really hides them.
  */
 export default function useNews({ category, limit } = {}) {
-  const [items, setItems] = useState(() => localNews(category, limit))
+  const [items, setItems] = useState(() => (supabase ? [] : localNews(category, limit)))
 
   useEffect(() => {
     let isCurrent = true
@@ -34,8 +35,8 @@ export default function useNews({ category, limit } = {}) {
       if (limit) query = query.limit(limit)
 
       const { data, error } = await query
-      if (!isCurrent || error || !data?.length) return
-      setItems(data)
+      if (!isCurrent) return
+      setItems(error ? localNews(category, limit) : data || [])
     }
 
     fetchNews()

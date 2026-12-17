@@ -213,7 +213,13 @@ export default function AdminNews() {
 
             <label className="admin-form-field">
               <span>Image URL (optional; upload in Media Manager and paste its URL)</span>
-              <input className="admin-input" type="url" name="image_url" value={form.image_url} onChange={handleChange} />
+              <input
+                className="admin-input"
+                name="image_url"
+                value={form.image_url}
+                onChange={handleChange}
+                placeholder="https://... or /gallery/01-gallery.jpg"
+              />
             </label>
 
             <label className="admin-form-field">
