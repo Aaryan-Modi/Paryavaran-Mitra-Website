@@ -1,6 +1,19 @@
 import { useEffect, useState } from "react"
 import { supabase } from "../../lib/supabase"
 import { formatNewsDate } from "../../lib/useNews"
+import compressImage from "../../lib/compressImage"
+
+const hintStyle = {
+  fontWeight: 400,
+  fontSize: "0.78rem",
+  color: "var(--text-mid)",
+  textTransform: "none",
+  letterSpacing: "normal",
+}
+
+function Hint({ children }) {
+  return <small style={hintStyle}>{children}</small>
+}
 
 const CATEGORIES = [
   { value: "news", label: "News" },
@@ -27,6 +40,8 @@ export default function AdminNews() {
   const [deletingId, setDeletingId] = useState(null)
   const [error, setError] = useState("")
   const [success, setSuccess] = useState("")
+  const [savedStatus, setSavedStatus] = useState("")
+  const [uploading, setUploading] = useState(false)
 
   async function fetchItems() {
     if (!supabase) {
@@ -69,6 +84,28 @@ export default function AdminNews() {
     setForm((current) => ({ ...current, [name]: value }))
   }
 
+  async function handlePhoto(event) {
+    const file = event.target.files?.[0]
+    event.target.value = ""
+    if (!file || !supabase) return
+
+    setUploading(true)
+    setError("")
+    try {
+      const webp = await compressImage(file)
+      const path = `news/${Date.now()}-${webp.name.replace(/[^\w.-]+/g, "-")}`
+      const { error: uploadError } = await supabase.storage
+        .from("media")
+        .upload(path, webp, { cacheControl: "3600", upsert: false })
+      if (uploadError) throw uploadError
+      const { data } = supabase.storage.from("media").getPublicUrl(path)
+      setForm((current) => ({ ...current, image_url: data.publicUrl }))
+    } catch (uploadError) {
+      setError(`Photo upload failed: ${uploadError.message || uploadError}`)
+    }
+    setUploading(false)
+  }
+
   function handleEdit(item) {
     setEditingId(item.id)
     setForm({
@@ -94,6 +131,7 @@ export default function AdminNews() {
     event.preventDefault()
     setError("")
     setSuccess("")
+    setSavedStatus("")
 
     if (!supabase) {
       setError("Supabase is not configured.")
@@ -122,6 +160,7 @@ export default function AdminNews() {
       setError(response.error.message)
     } else {
       setSuccess(editingId ? "Item updated." : "Item created.")
+      setSavedStatus(form.status)
       resetForm()
       await fetchItems()
     }
@@ -159,7 +198,16 @@ export default function AdminNews() {
       </p>
 
       {error && <div className="admin-alert admin-alert--error">{error}</div>}
-      {success && <div className="admin-alert admin-alert--success">{success}</div>}
+      {success && (
+        <div className="admin-alert admin-alert--success">
+          {success}{" "}
+          {savedStatus === "published" ? (
+            <a href="/news" target="_blank" rel="noreferrer">View it on the website ↗</a>
+          ) : savedStatus === "draft" ? (
+            "It is a draft, so the public cannot see it yet. Change Status to Published when it is ready."
+          ) : null}
+        </div>
+      )}
 
       <section className="admin-panel">
         <h2 className="admin-section-title">{editingId ? "Edit Item" : "Add Item"}</h2>
@@ -168,6 +216,7 @@ export default function AdminNews() {
             <label className="admin-form-field admin-form-field--full">
               <span>Title</span>
               <input className="admin-input" name="title" value={form.title} onChange={handleChange} required />
+              <Hint>Short headline, e.g. “Tree plantation with school students in Ahmedabad”.</Hint>
             </label>
 
             <label className="admin-form-field">
@@ -180,6 +229,7 @@ export default function AdminNews() {
                 onChange={handleChange}
                 required
               />
+              <Hint>The day the event happened or the article was printed. Newest dates show first.</Hint>
             </label>
 
             <label className="admin-form-field">
@@ -189,6 +239,7 @@ export default function AdminNews() {
                   <option key={c.value} value={c.value}>{c.label}</option>
                 ))}
               </select>
+              <Hint>“In the press” = a newspaper article, TV or radio piece. Everything else is News.</Hint>
             </label>
 
             <label className="admin-form-field admin-form-field--full">
@@ -202,25 +253,56 @@ export default function AdminNews() {
             </label>
 
             <label className="admin-form-field">
-              <span>Source (e.g. Navgujarat Samay)</span>
+              <span>Source (optional)</span>
               <input className="admin-input" name="source" value={form.source} onChange={handleChange} />
+              <Hint>Who published it, e.g. Navgujarat Samay, Instagram. Leave empty for our own news.</Hint>
             </label>
 
             <label className="admin-form-field">
-              <span>Link (post, article, video)</span>
+              <span>Link (optional)</span>
               <input className="admin-input" type="url" name="link" value={form.link} onChange={handleChange} />
+              <Hint>Copy the address of the Instagram post, article or YouTube video and paste it here. It must start with https://</Hint>
             </label>
 
-            <label className="admin-form-field">
-              <span>Image URL (optional; upload in Media Manager and paste its URL)</span>
+            <div className="admin-form-field admin-form-field--full">
+              <span>Photo (optional)</span>
               <input
                 className="admin-input"
-                name="image_url"
-                value={form.image_url}
-                onChange={handleChange}
-                placeholder="https://... or /gallery/01-gallery.jpg"
+                type="file"
+                accept="image/*"
+                onChange={handlePhoto}
+                disabled={uploading || saving}
+                aria-label="Upload photo"
               />
-            </label>
+              <Hint>
+                {uploading
+                  ? "Uploading photo..."
+                  : "Choose a photo from your computer or phone. It is made smaller automatically."}
+              </Hint>
+              {form.image_url && (
+                <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
+                  <img src={form.image_url} alt="" style={{ width: 96, height: 64, objectFit: "cover", borderRadius: 6 }} />
+                  <button
+                    className="admin-btn admin-btn--ghost"
+                    type="button"
+                    onClick={() => setForm((current) => ({ ...current, image_url: "" }))}
+                  >
+                    Remove photo
+                  </button>
+                </div>
+              )}
+              <details>
+                <summary style={hintStyle}>Advanced: paste an image address instead</summary>
+                <input
+                  className="admin-input"
+                  name="image_url"
+                  value={form.image_url}
+                  onChange={handleChange}
+                  placeholder="https://... or /gallery/01-gallery.jpg"
+                  aria-label="Image address"
+                />
+              </details>
+            </div>
 
             <label className="admin-form-field">
               <span>Status</span>
@@ -228,11 +310,12 @@ export default function AdminNews() {
                 <option value="draft">Draft (hidden)</option>
                 <option value="published">Published</option>
               </select>
+              <Hint>Draft = saved but hidden. Published = visible on the website straight away.</Hint>
             </label>
           </div>
 
           <div className="admin-form-actions">
-            <button className="admin-btn admin-btn--primary" type="submit" disabled={saving}>
+            <button className="admin-btn admin-btn--primary" type="submit" disabled={saving || uploading}>
               {saving ? "Saving..." : editingId ? "Update Item" : "Add Item"}
             </button>
             {editingId && (

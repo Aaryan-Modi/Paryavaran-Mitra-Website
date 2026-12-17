@@ -1,58 +1,8 @@
 import { useState, useEffect } from "react";
 import { UploadCloud, Trash2, Image as ImageIcon } from "lucide-react";
 import { supabase } from "../../lib/supabase";
+import compressImage from "../../lib/compressImage";
 import "./AdminMedia.css";
-
-const MAX_WIDTH = 1400;
-const WEBP_QUALITY = 0.8;
-
-// Client-side image compression to WebP
-function compressImage(file) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.readAsDataURL(file);
-    reader.onload = (event) => {
-      const img = new Image();
-      img.src = event.target.result;
-      img.onload = () => {
-        let width = img.width;
-        let height = img.height;
-
-        if (width > MAX_WIDTH) {
-          height = Math.round((height * MAX_WIDTH) / width);
-          width = MAX_WIDTH;
-        }
-
-        const canvas = document.createElement("canvas");
-        canvas.width = width;
-        canvas.height = height;
-
-        const ctx = canvas.getContext("2d");
-        ctx.drawImage(img, 0, 0, width, height);
-
-        canvas.toBlob(
-          (blob) => {
-            if (!blob) {
-              reject(new Error("Canvas to Blob failed"));
-              return;
-            }
-            // Replace extension with .webp
-            const newName = file.name.replace(/\.[^/.]+$/, "") + ".webp";
-            const newFile = new File([blob], newName, {
-              type: "image/webp",
-              lastModified: Date.now(),
-            });
-            resolve(newFile);
-          },
-          "image/webp",
-          WEBP_QUALITY
-        );
-      };
-      img.onerror = (err) => reject(err);
-    };
-    reader.onerror = (err) => reject(err);
-  });
-}
 
 export default function AdminMedia() {
   const [items, setItems] = useState([]);
