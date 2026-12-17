@@ -320,6 +320,19 @@ const thrustAreas = [
           },
         ],
       },
+      {
+        title: "Landmark cases",
+        records: [
+          {
+            title: "Nakrawadi landfill, Rajkot (2013–2024)",
+            text: "Paryavaran Mitra petitioned the National Green Tribunal over pollution from the Rajkot municipal landfill at Nakrawadi, which affected the water, farmland and health of about 7,500 people in nearby villages. In December 2013 the Tribunal ordered the operating company to deposit Rs 25 lakh as compensation. On 7 May 2024 the Supreme Court disposed of the company's appeal and directed the Rajkot Collector to distribute the amount to the affected villages.",
+          },
+          {
+            title: "Ranjitnagar fluoride case, Panchmahal (1995)",
+            text: "Farmers of Ranjitnagar filed a public interest litigation in the Gujarat High Court (SCA 5280/1995) against fluoride pollution from a refrigerant gas plant that harmed groundwater and crops. The case showed that affected people need scientific evidence and organised support to win pollution cases, and it led to the founding of Paryavaran Mitra in 1997.",
+          },
+        ],
+      },
     ],
     mediaLabels: ["policy submissions", "legal follow-up", "public accountability records"],
   },
